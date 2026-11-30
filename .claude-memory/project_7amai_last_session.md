@@ -5,12 +5,17 @@ metadata:
   node_type: memory
   type: project
   originSessionId: b8e3a230-7b07-4e90-9530-645548d14765
-  modified: 2026-11-23T21:11:10.985Z
+  modified: 2026-11-30T16:22:08.807Z
 ---
 
-# 7am AI: handoff (seneste: 25. nov. 2026, tjek + to rettelser)
+# 7am AI: handoff (seneste: 30. nov. 2026, tjek + oprydning af to-do)
 
-Detaljer i [[project-7amai-todo]] (afsnit UGEGRÆNSEN STOPPER UDGAVEN). Overskriv denne fil ved hver sessions afslutning.
+Detaljer i [[project-7amai-todo]]; gammel historik i [[project-7amai-todo-arkiv]]. Overskriv denne fil ved hver sessions afslutning.
+
+## 30/11 (side-session fra HQ)
+- Ugegrænsen igen: ingen udgave 29/11 (udkast stoppet 04:34 under research, intet gemt) og 30/11 (stoppet efter 1 sek.). 25-28/11 sendt. Stabilitetsperioden brudt på dag 5; LinkedIn venter stadig.
+- To-do ryddet op: alt afsluttet og al historik flyttet til arkivet, det aktive er Nu / Venter på dato / Afventer Jespers valg / Jesper selv / Backlog. Overblik: https://claude.ai/artifact/AyURuWds7Y452EfXHAz9QH
+- Næste: Jespers valg om ugekvoten (Max, ekstra forbrug eller billigere udkast) og ny dag 1; derefter mål mail-besøg ca. 2/12.
 
 ## 25/11 (fra marketing-mappen)
 - Udgaven sendt 07:09, opstart uden afvisning. Rettet i INSTRUCTIONS: Pillow altid via venv, ærlig grund når sikkerhedsfilteret stopper en historie (proteindesign blev stoppet 25/11).
