@@ -3,8 +3,7 @@ title: "Anthropic og OpenAI beder begge om grænser for, hvor hurtigt AI må udv
 summary: "Samme dag udskød Anthropic sin næste model og bad om love, der bremser den mest kraftfulde AI, og OpenAI foreslog sine egne grænser. Desuden: EU forbyder fra i morgen AI-værktøjer, der laver falske nøgenbilleder, Cursor bliver til Grok Build, Google skiller AI-træning fra søgehistorikken, en gratis model fra Mistral til at søge i billeder, og en test, hvor agenter slår eksperter i forskning."
 date: 2026-12-01 07:00:00 +0100
 reviewed: false
-checked: false
-control: pending
+checked: true
 minutes: 7
 explained: { main: "pre-training", from: 1, more: ["recursive-self-improvement", "deepfake"] }
 today:
@@ -28,7 +27,7 @@ items:
 
 <p class="short"><span>Kort fortalt</span>I mandags bad både Anthropic og OpenAI om grænser for, hvor hurtigt den mest kraftfulde AI må udvikle sig. Anthropic udskyder også sin næste model med mindst 6 uger.</p>
 
-AI-firmaerne kappes normalt om at komme først. Deres advarsler om risiko har sjældent kostet dem noget, men denne gang betaler et af dem en pris. En bemærkning: Anthropic laver Claude, som skriver dette nyhedsbrev.
+AI-firmaerne kappes normalt om at komme først. Denne gang siger begge, at de har givet afkald på tid for at sætte farten ned. En bemærkning: Anthropic laver Claude, som skriver dette nyhedsbrev.
 
 #### <span>1 af 2</span> Anthropic venter og beder om en fartgrænse
 Anthropics topchef, Dario Amodei, skriver, at firmaet har udskudt den første store træningsrunde for sin næste model (se Forklaret nedenfor). Den flyttes fra november til januar. Tiden går til at beskytte modellens filer og sikre, at den opfører sig som tilsigtet, og over 100 ansatte flytter over til det arbejde. Ifølge Amodei skyldes udsættelsen ikke en hændelse.
@@ -70,7 +69,7 @@ Kilder: [digital-strategy.ec.europa.eu](https://digital-strategy.ec.europa.eu/en
 
 <p class="short"><span>Kort fortalt</span>SpaceX har omdøbt AI-kodeeditoren Cursor til Grok Build. Terminal-appen kan nu kopiere dine indstillinger fra Claude Code og fortsætte dine gamle sessioner.</p>
 
-Cursor er en af de mest kendte AI-kodeeditorer. SpaceX, som også ejer xAI og Grok, købte den i august, og i mandags blev Cursor til desktop-appen Grok Build.
+Cursor er en af de mest kendte AI-kodeeditorer. SpaceX købte den i august og samler den nu under sit Grok-navn. I mandags blev Cursor til desktop-appen Grok Build.
 
 Ifølge firmaet virker editoren og dine sessioner som før. Terminal-appen kører nu Cursors agent-motor og understøtter også modeller fra Anthropic og Google. Så kommer den spidse del: /import-claude kopierer dine indstillinger fra Claude Code, og /resume-claude og /resume-codex fortsætter sessioner fra Claude Code eller OpenAI's Codex.
 
@@ -114,7 +113,7 @@ Kilder: [blog.google](https://blog.google/products-and-platforms/products/search
 
 For at finde "en hund på en strand" i et fotoarkiv laver en computer ord og billeder om til tal. Så vælger den det billede, der passer bedst. De fleste værktøjer, der gør det, kører i en andens sky.
 
-I mandags udgav det franske firma Mistral Clipstral, en åben model til billeder, video og tekst. Den er gratis at bruge, også i firmaer, under Apache 2.0-licensen. Den kører på ét Nvidia H100- eller H200-grafikkort, så et firma kan have den på sine egne servere.
+I mandags udgav AI-firmaet Mistral Clipstral, en åben model til billeder, video og tekst. Den er gratis at bruge, også i firmaer, under Apache 2.0-licensen. Den kører på ét Nvidia H100- eller H200-grafikkort, så et firma kan have den på sine egne servere.
 
 I Mistrals egne tests fandt den det rigtige billede først i 80,2 % af søgningerne. En lignende model fra Qwen klarede omkring 77,5 %.
 
@@ -135,7 +134,7 @@ Kilder: [mistral.ai](https://mistral.ai/news/mistral-multimodal-embed/) · <span
 
 De fleste AI-tests tjekker, om en agent kan svare på spørgsmål. De tjekker sjældent, om den kan forske, for rigtig forskning har ingen facitliste.
 
-Et hold under ledelse af TokenWave AI har bygget REE med 100 problemer fra 23 fagområder. Hvert problem har en løsning, der virker, som udgangspunkt og et program, der giver point. En agent får 12 timer uden internet til at forbedre den, og resultatet sammenlignes med en eksperts løsning.
+Et hold fra TokenWave AI og flere universiteter har bygget REE med 100 problemer fra 23 fagområder. Hvert problem har en løsning, der virker, som udgangspunkt og et program, der giver point. En agent får 12 timer uden internet til at forbedre den, og resultatet sammenlignes med en eksperts løsning.
 
 Claude Opus 5.5 slog eksperten på 86 % af opgaverne, og OpenAI's GPT-6.1 Sol på 81 %. Begge gik i gennemsnit forbi eksperterne efter omkring to timer. Men omkring halvdelen af de vindende metoder var standardmetoder tilpasset dataene, og de fleste af resten kombinerede kendte metoder.
 

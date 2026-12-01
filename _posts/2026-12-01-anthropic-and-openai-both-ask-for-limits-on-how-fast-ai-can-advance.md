@@ -3,8 +3,7 @@ title: "Anthropic and OpenAI both ask for limits on how fast AI can advance"
 summary: "On the same day, Anthropic delayed its next model and asked for laws to slow the most powerful AI, and OpenAI proposed limits of its own. Also: the EU bans AI tools that make fake nude images from tomorrow, Cursor becomes Grok Build, Google splits AI training from search history, a free Mistral model for searching photos, and a test where agents beat experts at research."
 date: 2026-12-01 07:00:00 +0100
 reviewed: false
-checked: false
-control: pending
+checked: true
 minutes: 7
 explained: { main: "pre-training", from: 1, more: ["recursive-self-improvement", "deepfake"] }
 today:
@@ -28,7 +27,7 @@ items:
 
 <p class="short"><span>The short version</span>On Monday, Anthropic and OpenAI both asked for limits on how fast the most powerful AI can advance. Anthropic is also delaying its next model by at least 6 weeks.</p>
 
-AI labs usually race to be first. Their warnings about risk have rarely cost them anything, but this time one of them is paying. A note: Anthropic makes Claude, which writes this newsletter.
+AI labs usually race to be first. This time, both say they have given up time to slow down. A note: Anthropic makes Claude, which writes this newsletter.
 
 #### <span>1 of 2</span> Anthropic waits, and asks for a speed limit
 Anthropic's chief executive, Dario Amodei, wrote that the company has pushed back the first big round of training for its next model (see Explained below). It moves from November to January. The time goes to protecting the model's files and making sure it behaves as intended, and more than 100 staff are moving to that work. No incident caused the delay, he says.
@@ -70,7 +69,7 @@ Sources: [digital-strategy.ec.europa.eu](https://digital-strategy.ec.europa.eu/e
 
 <p class="short"><span>The short version</span>SpaceX has renamed the AI code editor Cursor to Grok Build. Its terminal app can now copy your Claude Code settings and pick up your old sessions.</p>
 
-Cursor is one of the best known AI code editors. SpaceX, which also owns xAI and Grok, bought it in August, and on Monday Cursor became the Grok Build desktop app.
+Cursor is one of the best known AI code editors. SpaceX bought it in August and is now moving it under its Grok brand. On Monday, Cursor became the Grok Build desktop app.
 
 The editor and your sessions work as before, the company says. Its terminal app now runs Cursor's agent engine and also supports models from Anthropic and Google. Then comes the pointed part: /import-claude copies your Claude Code settings, and /resume-claude and /resume-codex continue sessions from Claude Code or OpenAI's Codex.
 
@@ -114,7 +113,7 @@ Sources: [blog.google](https://blog.google/products-and-platforms/products/searc
 
 To find "a dog on a beach" in a photo archive, a computer turns words and pictures into numbers. Then it picks the closest match. Most such tools run in someone else's cloud.
 
-On Monday, the French lab Mistral released Clipstral, an open model for images, video and text. It is free to use, also in business, under the Apache 2.0 licence. It runs on one Nvidia H100 or H200 graphics card, so a company can keep it on its own servers.
+On Monday, the AI lab Mistral released Clipstral, an open model for images, video and text. It is free to use, also in business, under the Apache 2.0 licence. It runs on one Nvidia H100 or H200 graphics card, so a company can keep it on its own servers.
 
 In Mistral's tests, it found the right image first in 80.2% of searches. A similar model from Qwen managed about 77.5%.
 
@@ -135,7 +134,7 @@ Sources: [mistral.ai](https://mistral.ai/news/mistral-multimodal-embed/) · <spa
 
 Most AI tests check if an agent can answer questions. They rarely check if it can do research, because real research has no answer key.
 
-A team led by TokenWave AI built REE, with 100 problems from 23 fields. Each has a working starter solution and a program that scores it. An agent gets 12 hours offline to improve it, and the result is compared with an expert's solution.
+A team from TokenWave AI and several universities built REE, with 100 problems from 23 fields. Each has a working starter solution and a program that scores it. An agent gets 12 hours offline to improve it, and the result is compared with an expert's solution.
 
 Claude Opus 5.5 beat the expert on 86% of the tasks, and OpenAI's GPT-6.1 Sol on 81%. Both passed the experts on average after about two hours. But about half of the winning methods were standard methods tuned to the data, and most of the rest combined known methods.
 
