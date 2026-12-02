@@ -31,7 +31,7 @@ items:
 Firmaer, der bruger AI-agenter, sender meget igennem dem: kode, dokumenter, planer. Nogle frygter, at modellens ejer lærer af den trafik. Indtil nu kom de bedste åbne kodemodeller mest fra kinesiske laboratorier som Moonshot.
 
 #### <span>1 af 2</span> Ergo, åben og lavet til agenter
-På sin årlige cloud-konference tirsdag udgav Amazon Ergo. Det er den første åbne model, Amazon selv har bygget, skriver TechCrunch. Den har 1,1 billion parametre, men kun en lille del arbejder på hvert ord. Licensen er gratis og tillader kommerciel brug.
+Tirsdag udgav Amazon Ergo. Det er den første åbne model, Amazon selv har bygget, skriver TechCrunch. Den har 1,1 billion parametre, men kun en lille del arbejder på hvert ord. Licensen er gratis og tillader kommerciel brug.
 
 En vicedirektør hos Amazon forklarede TechCrunch hvorfor. Firmaerne "vil være sikre på, at deres prompts er private, og at ingen ser dem". Med Ergo kan de køre modellen på deres egne servere. Eller de kan leje den på Amazon Bedrock for 1 dollar pr. million tokens ind og 3 dollar ud.
 
@@ -59,7 +59,7 @@ Tirsdag lancerede Gray Swan sin Frontier Hazard Tracker. Den kører nye modeller
 Oversigten tester også prompt injection, hvor skjult tekst narrer en agent. Nvidias åbne model Nemotron 3.5 Super VL blev brudt 94,3 % af gangene inden for 15 angreb.
 
 #### <span>2 af 2</span> Åbne test til alle
-Samme dag udgav Nvidia og Microsoft Model Risk Bench, en gratis samling sikkerhedstest på GitHub. Gray Swan bidrager med et dusin af sine test.
+Samme dag udgav Nvidia Model Risk Bench, en samling sikkerhedstest på GitHub, bygget på fælles arbejde med Microsoft. Gray Swan bidrager med et dusin af sine test.
 
 Fangsten: testene er Gray Swans egne, og oversigten er helt ny.
 
@@ -114,7 +114,7 @@ Kilde: [astral.sh](https://astral.sh/blog/ty-1.0) · <span class="tag tag-offici
 <p class="item-meta"><span class="signal signal-worth">Værd at vide</span><span class="track">Build</span><span class="track">Europa</span><span class="track">1 min</span></p>
 <div class="number"><b>17,52 $</b><span>i søgeudgifter til at træne Ai2's åbne researchagent, mod 4.548 $ på det rigtige net</span></div>
 
-<p class="short"><span>Kort fortalt</span>Det almennyttige laboratorium Ai2 har udgivet DR Tulu 2, en lille åben agent, der søger på nettet, læser og skriver en rapport. Den kører på ét grafikkort.</p>
+<p class="short"><span>Kort fortalt</span>AI-laboratoriet Ai2 har udgivet DR Tulu 2, en lille åben agent, der søger på nettet, læser og skriver en rapport. Den kører på ét grafikkort.</p>
 
 "Deep research"-værktøjer søger på mange sider og skriver en rapport til dig. De fleste kører i et stort firmas sky, så dine spørgsmål havner også der.
 
@@ -139,7 +139,7 @@ Kilder: [huggingface.co/blog](https://huggingface.co/blog/allenai/dr-tulu2) · <
 
 Kodeagenter bliver som regel bedømt på, hvor mange test deres kode består. Det lyder fair, men en funktion kan bestå nogle test og stadig være i stykker.
 
-Et hold fra flere universiteter har bygget NL2Repo-Pro. Den har 150 opgaver baseret på rigtige biblioteker i fem programmeringssprog, med en median på 74.000 linjer kode hver. En agent får en beskrivelse og skal skrive biblioteket. Derefter tæller en funktion kun, hvis alle dens test består.
+Et hold på 15 forskere har bygget NL2Repo-Pro. Den har 150 opgaver baseret på rigtige biblioteker i fem programmeringssprog, med en median på 74.000 linjer kode hver. En agent får en beskrivelse og skal skrive biblioteket. Derefter tæller en funktion kun, hvis alle dens test består.
 
 Det bedste system, Claude Opus 5.5, bestod 87,2 % af testene. Men kun 61,7 % af funktionerne blev godkendt, og kun 7 af 150 biblioteker blev helt færdige. De tre andre systemer nåede 22,5 % til 47,1 %.
 

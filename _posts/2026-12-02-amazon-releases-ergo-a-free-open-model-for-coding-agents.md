@@ -31,7 +31,7 @@ items:
 Firms that use AI agents send a lot through them: code, documents, plans. Some worry that the model maker learns from that traffic. Until now, the best open models for coding came mostly from Chinese labs such as Moonshot.
 
 #### <span>1 of 2</span> Ergo, open and built for agents
-At its yearly cloud conference on Tuesday, Amazon released Ergo. It is the first open model Amazon built itself, TechCrunch reports. It has 1.1 trillion parameters, but only a small part works on each word. The licence is free and allows commercial use.
+On Tuesday, Amazon released Ergo. It is the first open model Amazon built itself, TechCrunch reports. It has 1.1 trillion parameters, but only a small part works on each word. The licence is free and allows commercial use.
 
 An Amazon vice president told TechCrunch why. Firms "want to make sure that their prompts are private and no one sees their prompts". With Ergo, they can run the model on their own servers. Or they can rent it on Amazon Bedrock for $1 per million tokens in and $3 out.
 
@@ -59,7 +59,7 @@ On Tuesday, Gray Swan launched its Frontier Hazard Tracker. It runs new models t
 The tracker also tests prompt injection, where hidden text tricks an agent. Nvidia's open model Nemotron 3.5 Super VL was broken 94.3% of the time within 15 attacks.
 
 #### <span>2 of 2</span> Open tests for everyone
-The same day, Nvidia and Microsoft released Model Risk Bench, a free set of safety tests on GitHub. Gray Swan adds a dozen of its tests to it.
+The same day, Nvidia released Model Risk Bench, a set of safety tests on GitHub built on joint work with Microsoft. Gray Swan adds a dozen of its tests to it.
 
 The catch: the tests are Gray Swan's own, and the tracker is brand new.
 
@@ -114,7 +114,7 @@ Source: [astral.sh](https://astral.sh/blog/ty-1.0) · <span class="tag tag-offic
 <p class="item-meta"><span class="signal signal-worth">Worth knowing</span><span class="track">Build</span><span class="track">Europe</span><span class="track">1 min</span></p>
 <div class="number"><b>$17.52</b><span>in search costs to train Ai2's open research agent, against $4,548 on the live web</span></div>
 
-<p class="short"><span>The short version</span>The nonprofit lab Ai2 has released DR Tulu 2, a small open agent that searches the web, reads and writes a report. It runs on one graphics card.</p>
+<p class="short"><span>The short version</span>The AI lab Ai2 has released DR Tulu 2, a small open agent that searches the web, reads and writes a report. It runs on one graphics card.</p>
 
 "Deep research" tools search many pages and write a report for you. Most run in a big company's cloud, so your questions go there too.
 
@@ -139,7 +139,7 @@ Sources: [huggingface.co/blog](https://huggingface.co/blog/allenai/dr-tulu2) · 
 
 Coding agents are usually graded by how many tests their code passes. That sounds fair, but a feature can pass some tests and still be broken.
 
-A team from several universities built NL2Repo-Pro. It has 150 tasks based on real libraries in five programming languages, with a median of 74,000 lines of code each. An agent gets a description and has to write the library. Then each feature counts only if all its tests pass.
+A team of 15 researchers built NL2Repo-Pro. It has 150 tasks based on real libraries in five programming languages, with a median of 74,000 lines of code each. An agent gets a description and has to write the library. Then each feature counts only if all its tests pass.
 
 The best system, Claude Opus 5.5, passed 87.2% of the tests. But only 61.7% of its features were accepted, and only 7 of 150 libraries were fully done. The three other systems reached 22.5% to 47.1%.
 
