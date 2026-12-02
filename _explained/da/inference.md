@@ -9,11 +9,11 @@ read_more:
   - { label: "Google Machine Learning Crash Course: Static vs. dynamic inference (engelsk)", url: "https://developers.google.com/machine-learning/crash-course/production-ml-systems/static-vs-dynamic-inference" }
   - { label: "Hugging Face: Inference Providers (engelsk)", url: "https://huggingface.co/docs/inference-providers/index" }
 short: |
-  Inference er, når en færdigtrænet AI-model bliver sat i arbejde. Du sender den et spørgsmål, og den laver et svar. Træningen sker én gang. Inference sker, hver gang nogen bruger modellen.
+  Inference er, når en færdigtrænet AI-model bliver sat i arbejde. Du sender den et spørgsmål, og den laver et svar. Træningen sker, før modellen bliver udgivet. Inference sker, hver gang nogen bruger modellen.
 
   Derfor er det inference, du betaler for pr. token, og derfor betyder hastighed noget. En model, der svarer hurtigere eller på billigere chips, gør hver opgave billigere.
 ---
-Inference er trinnet, hvor en færdigtrænet AI-model bliver brugt. Du giver den noget nyt, og den regner et svar ud. Googles kursus i maskinlæring siger det enkelt: inference er at lave forudsigelser ved at bruge en trænet model på nye eksempler.
+Inference er trinnet, hvor en færdigtrænet AI-model bliver brugt. Du giver den noget nyt, og den regner et svar ud. Googles kursus i maskinlæring definerer det som at lave forudsigelser med en trænet model på eksempler uden facit. Det er nye data, hvor ingen har givet svaret.
 
 En AI-model går gennem to faser. Først bliver den trænet. Det er langsomt og dyrt, og det sker én eller få gange. Derefter bliver den brugt, igen og igen, af alle, der spørger den om noget. Den anden fase er inference.
 

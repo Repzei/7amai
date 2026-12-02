@@ -9,11 +9,11 @@ read_more:
   - { label: "Google Machine Learning Crash Course: Static vs. dynamic inference", url: "https://developers.google.com/machine-learning/crash-course/production-ml-systems/static-vs-dynamic-inference" }
   - { label: "Hugging Face docs: Inference Providers", url: "https://huggingface.co/docs/inference-providers/index" }
 short: |
-  Inference is when a trained AI model is put to work. You send it a question, and it produces an answer. Training happens once. Inference happens every time someone uses the model.
+  Inference is when a trained AI model is put to work. You send it a question, and it produces an answer. Training happens before the model is released. Inference happens every time someone uses the model.
 
   That is why inference is what you pay for per token, and why speed matters. A model that answers faster or on cheaper chips makes every task cheaper.
 ---
-Inference is the step where a trained AI model is used. You give it something new, and it works out an answer. Google's course on machine learning puts it simply: inference is making predictions by applying a trained model to new examples.
+Inference is the step where a trained AI model is used. You give it something new, and it works out an answer. Google's course on machine learning defines it as making predictions by applying a trained model to unlabeled examples. Those are new data where nobody has given the answer.
 
 An AI model goes through two phases. First it is trained. That is slow and expensive, and it happens once or a few times. Then it is used, again and again, by everyone who asks it something. That second phase is inference.
 
