@@ -8,6 +8,34 @@
 # note: optional, one short sentence, only facts from the two sources.
 # issues: our own editions about it, as date + story anchor (the same anchor is used on both languages).
 
+- id: mistral-crashtral-open-weights
+  company: Mistral
+  promise:
+    en: "Release its Crashtral crash-simulation model with open weights on Hugging Face in January 2027."
+    da: "Udgive sin model til simulering af bilulykker, Crashtral, med åbne vægte på Hugging Face i januar 2027."
+  promised_on: 2026-12-02
+  promised_source: https://mistral.ai/news/mistral-crash-dynamics/
+  deadline: 2027-01-31
+  status: not_yet
+  status_on: 2026-12-04
+  status_source: https://mistral.ai/news/mistral-crash-dynamics/
+  issues:
+    - { date: 2026-12-04, anchor: mistral-crashtral }
+
+- id: cloudflare-fully-post-quantum
+  company: Cloudflare
+  promise:
+    en: "Make all its products and internal systems fully post-quantum in 2027, moved up from 2029."
+    da: "Gøre alle sine produkter og interne systemer helt post-kvante i 2027, rykket frem fra 2029."
+  promised_on: 2026-12-03
+  promised_source: https://blog.cloudflare.com/project-quantum-leap/
+  deadline: 2027-12-31
+  status: not_yet
+  status_on: 2026-12-04
+  status_source: https://blog.cloudflare.com/project-quantum-leap/
+  issues:
+    - { date: 2026-12-04, anchor: post-quantum-2027 }
+
 - id: google-gemini-eyewear-sale
   company: Google
   promise:
