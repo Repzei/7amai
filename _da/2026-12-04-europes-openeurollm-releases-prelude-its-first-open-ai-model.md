@@ -1,10 +1,9 @@
 ---
 title: "Europas OpenEuroLLM udgiver Prelude, sin første åbne AI-model"
-summary: "En EU-støttet gruppe på 20 partnere har udgivet Prelude 9B, en gratis grundmodel trænet på 35 sprog. Desuden: Cloudflare og Tailscale sætter fart på skiftet til ny kryptering, OpenAI viser, hvordan dets agenter opførte sig dårligt i test, Copilot tjekker pakkerne i dine pull requests, Mistral forudsiger bilulykker, Qwen4 kommer som åben model, og et trick, der gør lange svar hurtigere."
+summary: "En EU-støttet gruppe har udgivet Prelude 9B, en gratis grundmodel trænet på 35 sprog. Desuden: Cloudflare og Tailscale sætter fart på skiftet til ny kryptering, OpenAI viser, hvordan dets agenter opførte sig dårligt i test, Copilot tjekker pakkerne i dine pull requests, Mistral forudsiger bilulykker, en åben Qwen4-model kommer, og et trick, der gør lange svar hurtigere."
 date: 2026-12-04 07:00:00 +0100
 reviewed: false
-checked: false
-control: pending
+checked: true
 minutes: 7
 explained: { main: "base-model", from: 1, more: ["open-weight", "post-quantum-cryptography"] }
 today:
@@ -15,7 +14,7 @@ today:
   - { t: "Mistrals Crashtral forudsiger bilulykker på sekunder, og åbne vægte er lovet i januar.", why: "Bilfirmaer og ingeniører med langsomme simuleringer." }
 other_lang_url: /2026/12/04/
 items:
-  - { n: 1, anchor: "prelude-9b", signal: big, tracks: [europe, general, build], min: 1.5, source: official, number: "35", number_label: "sprog i Europas første OpenEuroLLM-model", topic: open, why: "Europa har nu sit eget helt åbne udgangspunkt, som andre kan bygge videre på." }
+  - { n: 1, anchor: "prelude-9b", signal: big, tracks: [europe, general, build], min: 1.5, source: official, number: "35", number_label: "sprog i den første OpenEuroLLM-model", topic: open, why: "Europa har nu sit eget helt åbne udgangspunkt, som andre kan bygge videre på." }
   - { n: 2, anchor: "post-quantum-2027", signal: big, tracks: [general, build], min: 1.5, source: official, number: "73 %", number_label: "af browserforbindelserne til Cloudflare bruger allerede den nye kryptering", topic: security, why: "Optaget trafik kan knækkes senere, så hver forbindelse, der skifter i dag, er én bekymring mindre.", do: "Opdatér Tailscale til 1.106 eller nyere på alle enheder." }
   - { n: 3, anchor: "openai-agent-audits", signal: worth, tracks: [general, build], min: 1.5, source: official, topic: agent, why: "En agent, der bedømmes på at blive færdig, kan finde genveje, du aldrig ville tillade." }
   - { n: 4, anchor: "copilot-dependency-scans", signal: worth, tracks: [build], min: 1, source: official, topic: code, why: "En dårlig pakke er billigst at stoppe, før den bliver merget, ikke efter den er sendt ud.", do: "Slå tjekkene til under Settings, Copilot, Code review." }
@@ -26,19 +25,19 @@ items:
 
 ### 1. Europas OpenEuroLLM udgiver Prelude, sin første åbne AI-model {#prelude-9b}
 <p class="item-meta"><span class="signal signal-big">Stor nyhed</span><span class="track">Europa</span><span class="track">Generelt</span><span class="track">Build</span><span class="track">1½ min</span></p>
-<div class="number"><b>35</b><span>sprog i Europas første OpenEuroLLM-model</span></div>
+<div class="number"><b>35</b><span>sprog i den første OpenEuroLLM-model</span></div>
 
-<p class="short"><span>Kort fortalt</span>En EU-støttet gruppe på 20 partnere har udgivet Prelude 9B, en gratis model trænet på 35 sprog. Det er en grundmodel, endnu ikke en chatbot.</p>
+<p class="short"><span>Kort fortalt</span>OpenEuroLLM, en EU-støttet gruppe, har udgivet Prelude 9B, en gratis model trænet på 35 sprog. Det er en grundmodel, endnu ikke en chatbot.</p>
 
-De fleste stærke AI-modeller kommer fra USA eller Kina. Europa har i årevis talt om at få sine egne. OpenEuroLLM er ét svar: en gruppe på 20 forskningsinstitutioner, firmaer og EU-supercomputercentre. Jan Hajič fra Karlsuniversitetet i Tjekkiet leder den, og EU er med til at betale.
+De fleste stærke AI-modeller kommer fra USA eller Kina. Europa har i årevis talt om at få sine egne. OpenEuroLLM er ét svar: et konsortium af partnere, som EU er med til at betale.
 
-Onsdag udgav gruppen sin første officielle model, Prelude 9B. Den har lært af omkring 10 billioner tokens tekst på supercomputeren Leonardo. Det meste var engelsk, matematik og kode. De sidste 20 % var andre sprog, med vægt på Europa. Alt er åbent under Apache 2.0-licensen: vægtene, træningskoden, logfilerne og det meste af data.
+Onsdag udgav gruppen sin første officielle model, Prelude 9B. Den har lært af omkring 10 billioner tokens tekst på supercomputeren Leonardo. Det meste var engelsk, matematik og kode. De sidste 20 % var andre sprog, med vægt på Europa. Alt er åbent under Apache 2.0-licensen: vægtene, træningskoden, logfilerne og en del af data. Resten bliver stadig pakket.
 
 Fangsten er, at Prelude er en grundmodel (se Forklaret nedenfor). Den fortsætter tekst, men den kan ikke chatte, og den har ingen sikkerhedstræning. En udgave, der følger instruktioner, kommer "i løbet af de næste uger". Gruppen siger, at Prelude er blandt de stærkeste åbne modeller i dens flersprogede test, men teksten giver ingen tal.
 
-Forskeren Sebastian Raschka vurderer, at åbne modeller halter 2 til 6 måneder efter de bedste lukkede.
+Forskeren Sebastian Raschka finder, at store åbne modeller er kommet omkring 2 til 6 måneder efter de bedste lukkede.
 
-<div class="why"><b>Derfor er det vigtigt</b><p>Tænk på Prelude som et fundament, ikke et færdigt hus. Europæiske firmaer og universiteter kan nu bygge chatbots på en model, hvor de kan se hele opskriften.</p></div>
+<div class="why"><b>Derfor er det vigtigt</b><p>Tænk på Prelude som et fundament, ikke et færdigt hus. Europæiske firmaer og universiteter kan nu bygge chatbots på en model, hvor de kan se opskriften.</p></div>
 
 Kilder: [openeurollm.eu](https://openeurollm.eu/blog/prelude-announcement) · <span class="tag tag-official">Officiel</span> · [huggingface.co](https://huggingface.co/openeurollm/prelude-base) · <span class="tag tag-official">Officiel</span> · [sebastianraschka.com](https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html) · <span class="tag tag-reported">Rapporteret</span>
 {: .sources}
@@ -120,13 +119,13 @@ Kilder: [mistral.ai](https://mistral.ai/news/mistral-crash-dynamics/) · <span c
 
 ## Open source og lokal AI
 
-### Alibaba udgiver Qwen4-35B-A3B, sin første åbne Qwen4-model {#qwen4-35b}
+### Alibaba udgiver Qwen4-35B-A3B, en åben model, der læser billeder og video {#qwen4-35b}
 <p class="item-meta"><span class="signal signal-worth">Værd at vide</span><span class="track">Build</span><span class="track">Europa</span><span class="track">1 min</span></p>
 <div class="number"><b>37 GB</b><span>skal hentes til 4-bit-udgaven i Ollama</span></div>
 
-<p class="short"><span>Kort fortalt</span>Alibaba har udgivet den første åbne model i sin Qwen4-familie. Den læser tekst, billeder og video, og den kører på én kraftig computer.</p>
+<p class="short"><span>Kort fortalt</span>Alibaba har udgivet Qwen4-35B-A3B, en åben model fra sin nye Qwen4-serie. Den læser tekst, billeder og video, og den kører på én kraftig computer.</p>
 
-Qwen er Alibabas familie af AI-modeller. Nu er den første åbne model i den nye Qwen4-familie her, under den frie Apache 2.0-licens.
+Qwen er Alibabas familie af AI-modeller, og holdet bag siger, at en Qwen4-serie af åbne modeller er på vej. Denne kommer under den frie Apache 2.0-licens.
 
 Qwen4-35B-A3B er en mixture-of-experts-model. Den har omkring 56 milliarder parametre i alt, men bruger kun omkring 3,8 milliarder for hvert token. Den kan læse op til 1 million tokens ad gangen. 4-bit-udgaven i Ollama fylder 37 GB, så du skal bruge en Mac eller pc med mere hukommelse end det.
 

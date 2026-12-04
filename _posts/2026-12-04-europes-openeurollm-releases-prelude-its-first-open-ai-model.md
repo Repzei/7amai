@@ -1,10 +1,9 @@
 ---
 title: "Europe's OpenEuroLLM releases Prelude, its first open AI model"
-summary: "An EU-funded group of 20 partners has released Prelude 9B, a free base model trained on 35 languages. Also: Cloudflare and Tailscale speed up the switch to new encryption, OpenAI shows how its agents misbehaved in tests, Copilot checks the packages in your pull requests, Mistral predicts car crashes, Qwen4 arrives as an open model, and a trick that makes long answers faster."
+summary: "An EU-funded group has released Prelude 9B, a free base model trained on 35 languages. Also: Cloudflare and Tailscale speed up the switch to new encryption, OpenAI shows how its agents misbehaved in tests, Copilot checks the packages in your pull requests, Mistral predicts car crashes, an open Qwen4 model arrives, and a trick that makes long answers faster."
 date: 2026-12-04 07:00:00 +0100
 reviewed: false
-checked: false
-control: pending
+checked: true
 minutes: 7
 explained: { main: "base-model", from: 1, more: ["open-weight", "post-quantum-cryptography"] }
 today:
@@ -15,7 +14,7 @@ today:
   - { t: "Mistral's Crashtral predicts car crashes in seconds, with open weights promised for January.", why: "Carmakers and engineers who run slow simulations." }
 other_lang_url: /da/2026/12/04/
 items:
-  - { n: 1, anchor: "prelude-9b", signal: big, tracks: [europe, general, build], min: 1.5, source: official, number: "35", number_label: "languages in Europe's first OpenEuroLLM model", topic: open, why: "Europe now owns a fully open starting point that others can build on." }
+  - { n: 1, anchor: "prelude-9b", signal: big, tracks: [europe, general, build], min: 1.5, source: official, number: "35", number_label: "languages in the first OpenEuroLLM model", topic: open, why: "Europe now owns a fully open starting point that others can build on." }
   - { n: 2, anchor: "post-quantum-2027", signal: big, tracks: [general, build], min: 1.5, source: official, number: "73%", number_label: "of browser connections to Cloudflare already use the new encryption", topic: security, why: "Recorded traffic can be cracked later, so every connection switched today is one less to worry about.", do: "Update Tailscale to 1.106 or later on every device." }
   - { n: 3, anchor: "openai-agent-audits", signal: worth, tracks: [general, build], min: 1.5, source: official, topic: agent, why: "An agent that is graded on finishing can find shortcuts you never meant to allow." }
   - { n: 4, anchor: "copilot-dependency-scans", signal: worth, tracks: [build], min: 1, source: official, topic: code, why: "A bad package is cheapest to stop before it is merged, not after it ships.", do: "Turn the scans on under Settings, Copilot, Code review." }
@@ -26,19 +25,19 @@ items:
 
 ### 1. Europe's OpenEuroLLM releases Prelude, its first open AI model {#prelude-9b}
 <p class="item-meta"><span class="signal signal-big">Big deal</span><span class="track">Europe</span><span class="track">General</span><span class="track">Build</span><span class="track">1½ min</span></p>
-<div class="number"><b>35</b><span>languages in Europe's first OpenEuroLLM model</span></div>
+<div class="number"><b>35</b><span>languages in the first OpenEuroLLM model</span></div>
 
-<p class="short"><span>The short version</span>An EU-funded group of 20 partners has released Prelude 9B, a free model trained on 35 languages. It is a base model, not a chatbot yet.</p>
+<p class="short"><span>The short version</span>OpenEuroLLM, an EU-funded group, has released Prelude 9B, a free model trained on 35 languages. It is a base model, not a chatbot yet.</p>
 
-Most strong AI models come from the US or China. Europe has talked for years about having its own. OpenEuroLLM is one answer: a group of 20 research institutions, companies and EU supercomputer centres. Jan Hajič of Charles University in Czechia leads it, and the EU co-funds it.
+Most strong AI models come from the US or China. Europe has talked for years about having its own. OpenEuroLLM is one answer: a consortium of partners that the EU co-funds.
 
-On Wednesday, the group released its first official model, Prelude 9B. It learned from about 10 trillion tokens of text on the Leonardo supercomputer. Most of that text was English, math and code. The other 20% covered other languages, with a European focus. Everything is open under the Apache 2.0 licence: the weights, the training code, the logs and most of the data.
+On Wednesday, the group released its first official model, Prelude 9B. It learned from about 10 trillion tokens of text on the Leonardo supercomputer. Most of that text was English, math and code. The other 20% covered other languages, with a European focus. Everything is open under the Apache 2.0 licence: the weights, the training code, the logs and part of the data. The rest is still being packed.
 
 The catch is that Prelude is a base model (see Explained below). It continues text, but it cannot chat, and it has no safety training. A version that follows instructions is due "in the next few weeks". The group says Prelude ranks among the strongest open models on its multilingual tests, but it gives no scores in the text.
 
-The researcher Sebastian Raschka estimates that open models trail the best closed ones by 2 to 6 months.
+The researcher Sebastian Raschka finds that big open models have launched about 2 to 6 months behind the best closed ones.
 
-<div class="why"><b>Why it matters</b><p>Think of Prelude as a foundation, not a finished house. European firms and universities can now build chatbots on a model whose whole recipe they can inspect.</p></div>
+<div class="why"><b>Why it matters</b><p>Think of Prelude as a foundation, not a finished house. European firms and universities can now build chatbots on a model whose recipe they can inspect.</p></div>
 
 Sources: [openeurollm.eu](https://openeurollm.eu/blog/prelude-announcement) · <span class="tag tag-official">Official</span> · [huggingface.co](https://huggingface.co/openeurollm/prelude-base) · <span class="tag tag-official">Official</span> · [sebastianraschka.com](https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html) · <span class="tag tag-reported">Reported</span>
 {: .sources}
@@ -120,13 +119,13 @@ Sources: [mistral.ai](https://mistral.ai/news/mistral-crash-dynamics/) · <span 
 
 ## Open source & local AI
 
-### Alibaba releases Qwen4-35B-A3B, its first open Qwen4 model {#qwen4-35b}
+### Alibaba releases Qwen4-35B-A3B, an open model that reads images and video {#qwen4-35b}
 <p class="item-meta"><span class="signal signal-worth">Worth knowing</span><span class="track">Build</span><span class="track">Europe</span><span class="track">1 min</span></p>
 <div class="number"><b>37 GB</b><span>download for the 4-bit version in Ollama</span></div>
 
-<p class="short"><span>The short version</span>Alibaba has released the first open model in its Qwen4 family. It reads text, images and video, and it runs on one well-equipped computer.</p>
+<p class="short"><span>The short version</span>Alibaba has released Qwen4-35B-A3B, an open model from its new Qwen4 series. It reads text, images and video, and it runs on one well-equipped computer.</p>
 
-Qwen is Alibaba's family of AI models. Now the first open model in the new Qwen4 family is here, under the free Apache 2.0 licence.
+Qwen is Alibaba's family of AI models, and its team says a Qwen4 series of open models is on its way. This one comes under the free Apache 2.0 licence.
 
 Qwen4-35B-A3B is a mixture-of-experts model. It has about 56 billion parameters in total, but it uses only about 3.8 billion for each token. It can read up to 1 million tokens at once. The 4-bit version in Ollama is a 37 GB download, so you need a Mac or PC with more memory than that.
 

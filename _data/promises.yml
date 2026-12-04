@@ -13,7 +13,7 @@
   promise:
     en: "Release its Crashtral crash-simulation model with open weights on Hugging Face in January 2027."
     da: "Udgive sin model til simulering af bilulykker, Crashtral, med åbne vægte på Hugging Face i januar 2027."
-  promised_on: 2026-12-03
+  promised_on: 2026-12-02
   promised_source: https://mistral.ai/news/mistral-crash-dynamics/
   deadline: 2027-01-31
   status: not_yet
