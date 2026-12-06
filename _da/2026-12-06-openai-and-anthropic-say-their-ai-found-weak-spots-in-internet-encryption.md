@@ -3,8 +3,7 @@ title: "OpenAI og Anthropic: Vores AI fandt svage punkter i internettets krypter
 summary: "Under test af modeller, der ikke er udgivet, fandt begge firmaer svagheder i matematikken bag noget af nutidens kryptering. De kalder det ingen akut trussel, men skifter selv til ny kryptering i 2027. Desuden: MiniMax' billige kæmpemodel, Googles hurtigere liveoversættelse, YouTube stopper betaling til AI-musik, Datatilsynet om AI på jobbet, en robotmodel til små computere og en vagt til AI-agenter."
 date: 2026-12-06 07:00:00 +0100
 reviewed: false
-checked: false
-control: pending
+checked: true
 minutes: 7
 explained: { main: "public-key-cryptography", from: 1, more: ["post-quantum-cryptography", "mixture-of-experts"] }
 today:
@@ -32,7 +31,7 @@ items:
 
 Onsdag opfordrede den amerikanske sikkerhedstjeneste NSA til et hurtigt skifte til ny kryptering og henviste til opdagelser hos AI-firmaer. Lørdag fortalte to af firmaerne lidt mere.
 
-Forskere i hvert af de to firmaer fandt hver for sig svagheder i noget af den kryptering, der beskytter internettet. Fejlene ligger "i den underliggende matematik" og har altid været der. De nye post-kvante-standarder fra den amerikanske standardorganisation NIST er ikke ramt, fordi de bygger på en anden slags matematik. Begge firmaer fortalte det først til den amerikanske regering og har begrænset adgangen til fundene.
+Forskere i hvert af de to firmaer fandt hver for sig svagheder i noget af den kryptering, der beskytter internettet. Fejlene ligger "i den underliggende matematik" og har altid været der. De nye post-kvante-standarder fra den amerikanske standardorganisation NIST er ikke ramt, fordi de bygger på en anden slags matematik. Begge firmaer meldte fundene til den amerikanske regering og har begrænset adgangen til dem.
 
 Firmaerne siger ikke, hvilke metoder der er ramt. Cloudflares topchef, Matthew Prince, skrev, at man bør gå ud fra, at alt, der bruger RSA eller elliptisk kurve-kryptografi, kan være berørt, skriver TechCrunch. Begge er former for offentlig nøgle-kryptografi (se Forklaret). 9 techfirmaer, fra Apple til Meta, bakker op om et hurtigere skifte.
 
@@ -64,7 +63,7 @@ Kilder: [minimax.io](https://minimax.io/blog/m4) · <span class="tag tag-officia
 
 <p class="short"><span>Kort fortalt</span>Googles Gemini 4 Live Translate begynder at oversætte tale på under to sekunder i stedet for over tre. Den virker på over 70 sprog i Oversæt-appen med et hvilket som helst headset.</p>
 
-Tirsdag udgav Google to stemmemodeller. Gemini 4 Live Translate skærer ventetiden, før en oversættelse starter, fra over tre sekunder til under to. Den findes nu i Google Oversæt-appen på Android og iOS og i Google Meet for nogle betalende abonnenter. Den anden model, Gemini 4 Live, er på vej ud i den talende assistent i Gemini-appen. Google siger, at den begynder at svare på 0,39 sekunder, over tre gange hurtigere end før. Udviklere kan prøve begge i en testudgave.
+Onsdag udgav Google to stemmemodeller. Gemini 4 Live Translate skærer ventetiden, før en oversættelse starter, fra over tre sekunder til under to. Den findes nu i Google Oversæt-appen på Android og iOS og i Google Meet for nogle betalende abonnenter. Den anden model, Gemini 4 Live, er på vej ud i den talende assistent i Gemini-appen. Google siger, at den begynder at svare på 0,39 sekunder, over tre gange hurtigere end før. Udviklere kan allerede bygge med begge.
 
 Fangsten: Hastighedstallene er Googles egne, og Google har endnu ingen pris for udviklere.
 
@@ -82,7 +81,7 @@ Kilde: [blog.google](https://blog.google/innovation-and-ai/models-and-research/g
 
 Når du betaler for musik på YouTube, bliver pengene delt mellem de sange, folk spiller. Derfor kan billige AI-sange tage en bid.
 
-Torsdag sagde YouTube, at det er ved at indføre ændringer, så sange, der er "helt AI", ikke længere får del i abonnementsudbetalingerne. Kunstnere, der tilmelder sig, får også et værktøj, der genkender deres stemme. Det leder YouTube igennem efter AI-sange, der efterligner deres sangstemme, og kunstneren beslutter, om de skal fjernes.
+Fredag sagde YouTube, at det er ved at indføre ændringer, så sange, der er "helt AI", ikke længere får del i abonnementsudbetalingerne. Kunstnere, der tilmelder sig, får også et værktøj, der genkender deres stemme. Det leder YouTube igennem efter AI-sange, der efterligner deres sangstemme, og kunstneren beslutter, om de skal fjernes.
 
 Fangsten: YouTube definerer ikke "helt AI" og giver ingen startdato. AI-musik bliver ikke forbudt, og ændringen siger intet om reklamepenge, bemærker TechCrunch.
 

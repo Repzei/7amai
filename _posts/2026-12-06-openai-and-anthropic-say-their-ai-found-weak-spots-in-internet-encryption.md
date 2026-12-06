@@ -3,8 +3,7 @@ title: "OpenAI and Anthropic say their AI found weak spots in internet encryptio
 summary: "Unreleased models at both labs found weaknesses in the math behind some of today's encryption. They call it no immediate threat, but will finish their own switch to new encryption in 2027. Also: MiniMax's cheap giant model, Google's faster live translation, YouTube's AI music cut, a Danish warning on AI at work, a robot model for small boards, and a guard for AI agents."
 date: 2026-12-06 07:00:00 +0100
 reviewed: false
-checked: false
-control: pending
+checked: true
 minutes: 7
 explained: { main: "public-key-cryptography", from: 1, more: ["post-quantum-cryptography", "mixture-of-experts"] }
 today:
@@ -32,7 +31,7 @@ items:
 
 On Wednesday, the US security agency NSA urged a fast move to new encryption, citing discoveries by AI companies. On Saturday, two of those labs said a little more.
 
-While testing unreleased models, researchers at each lab separately found weaknesses in some of the cryptography that protects the internet. The flaws sit "in the underlying mathematics" and have always existed. The new post-quantum standards from the US standards body NIST are not affected, because they rest on different math. Both labs told the US government first and limited access to the findings.
+While testing unreleased models, researchers at each lab separately found weaknesses in some of the cryptography that protects the internet. The flaws sit "in the underlying mathematics" and have always existed. The new post-quantum standards from the US standards body NIST are not affected, because they rest on different math. Both labs reported them to the US government and limited access to the findings.
 
 The labs do not say which methods are hit. Cloudflare's CEO, Matthew Prince, wrote that people should assume anything using RSA or elliptic-curve cryptography could be affected, TechCrunch reports. Both are kinds of public-key cryptography (see Explained). 9 tech firms, from Apple to Meta, back a faster switch.
 
@@ -64,7 +63,7 @@ Sources: [minimax.io](https://minimax.io/blog/m4) · <span class="tag tag-offici
 
 <p class="short"><span>The short version</span>Google's Gemini 4 Live Translate starts translating speech in under two seconds, not over three. It works in more than 70 languages in the Translate app, with any headphones.</p>
 
-On Tuesday, Google released two voice models. Gemini 4 Live Translate cuts the wait before a translation starts from over three seconds to under two. It is now in the Google Translate app on Android and iOS, and in Google Meet for some paying subscribers. The other model, Gemini 4 Live, is rolling out in the talking assistant in the Gemini app. Google says it starts answering in 0.39 seconds, over three times faster than before. Developers can try both in preview.
+On Wednesday, Google released two voice models. Gemini 4 Live Translate cuts the wait before a translation starts from over three seconds to under two. It is now in the Google Translate app on Android and iOS, and in Google Meet for some paying subscribers. The other model, Gemini 4 Live, is rolling out in the talking assistant in the Gemini app. Google says it starts answering in 0.39 seconds, over three times faster than before. Developers can already build with both.
 
 The catch: the speed numbers are Google's own, and Google gives no price for developers yet.
 
@@ -82,7 +81,7 @@ Source: [blog.google](https://blog.google/innovation-and-ai/models-and-research/
 
 When you pay for music on YouTube, the money is shared among the songs people play, so cheap AI songs can take a slice.
 
-On Thursday, YouTube said it is rolling out changes to exclude tracks that are "fully AI" from subscription payouts. Artists who sign up also get voice likeness detection. It scans YouTube for AI songs that copy their singing voice, and the artist decides whether to ask for removal.
+On Friday, YouTube said it is rolling out changes to exclude tracks that are "fully AI" from subscription payouts. Artists who sign up also get voice likeness detection. It scans YouTube for AI songs that copy their singing voice, and the artist decides whether to ask for removal.
 
 The catch: YouTube does not define "fully AI" or give a start date. AI music is not banned, and the change says nothing about ad money, TechCrunch notes.
 
