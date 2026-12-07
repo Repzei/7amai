@@ -23,6 +23,6 @@ De største tjenester får ekstra pligter. En "meget stor onlineplatform" har ov
 
 Hvem holder øje? Europa-Kommissionen holder øje med de største platforme og søgemaskiner. Nationale myndigheder, én i hvert EU-land, holder øje med resten. Kommissionen kan sende en platform formelle spørgsmål. Det gjorde den 2. december, da den spurgte Google Play, Apples App Store, Google Search og Meta om AI-apps, der laver falske nøgenbilleder.
 
-DSA er ikke en AI-lov. EU's AI-forordning bestemmer, hvilke AI-systemer der er tilladt. DSA bestemmer, hvad de store platforme skal gøre ved det, folk finder og spreder hos dem, uanset om det er lavet af AI eller ej.
+DSA er ikke en AI-lov. EU's AI-forordning bestemmer, hvilke AI-systemer der er tilladt. DSA bestemmer, hvad platformene skal gøre ved det, folk finder og spreder hos dem, uanset om det er lavet af AI. De største skal gøre mest.
 
-**Hvad betyder det for dig:** Forestil dig, at noget skadeligt er let at finde i en app-butik eller på et socialt medie. DSA er den lov, der lader EU spørge platformen hvorfor og presse den til at handle.
+**Hvad betyder det for dig:** Forestil dig, at noget ulovligt eller farligt er let at finde i en app-butik eller på et socialt medie. DSA er den lov, der lader EU spørge platformen hvorfor og presse den til at handle.

@@ -23,6 +23,6 @@ The biggest services get extra duties. A "very large online platform" has over 4
 
 Who checks? The European Commission watches the biggest platforms and search engines. National authorities, one in each EU country, watch the rest. The Commission can send a platform formal questions. It did so on 2 December. It asked Google Play, Apple's App Store, Google Search and Meta about AI apps that make fake nude images.
 
-The DSA is not an AI law. The EU's AI Act decides which AI systems are allowed. The DSA decides what the big platforms must do about what people find and spread there, AI-made or not.
+The DSA is not an AI law. The EU's AI Act decides which AI systems are allowed. The DSA decides what platforms must do about what people find and spread there, AI-made or not, and the biggest must do the most.
 
-**Why it matters to you:** say something harmful is easy to find in an app store or on social media. The DSA is the law that lets the EU ask the platform why, and push it to act.
+**Why it matters to you:** say something illegal or dangerous is easy to find in an app store or on social media. The DSA is the law that lets the EU ask the platform why, and push it to act.
