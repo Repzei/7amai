@@ -32,7 +32,7 @@ Såkaldte nudify-apps tager et almindeligt foto af en rigtig person og laver et 
 
 Fra 2. december forbyder EU's AI-forordning AI-systemer, der laver seksuelle billeder af mennesker uden deres samtykke. Den forbyder også systemer, der laver billeder af seksuelt misbrug af børn. De må ikke sælges, tages i brug eller bruges i EU. Den højeste bøde er 35 mio. euro eller 7 % af et firmas globale årsomsætning. Nationale myndigheder og EU's AI-kontor håndhæver forbuddet, og alle kan klage.
 
-Samme dag tog Kommissionen en anden lov i brug, forordningen om digitale tjenester, DSA (se Forklaret). Den sendte spørgsmål til Google Play, Apples App Store, Google Search og Meta. Den spørger, hvor let appsene er at finde dér, og hvad firmaerne gør for at stoppe brugere, også børn, i at hente dem.
+Fra første dag tog Kommissionen også en anden lov i brug, forordningen om digitale tjenester, DSA (se Forklaret). Den sendte spørgsmål til Google Play, Apples App Store, Google Search og Meta. Den spørger, hvor udbredte appsene er dér, og hvad firmaerne gør for at stoppe brugere, også børn, i at hente dem.
 
 Fangsten: Retningslinjerne for, præcis hvordan forbuddet gælder, er stadig et udkast. Alle kan komme med kommentarer til dem indtil 8. januar.
 
@@ -47,7 +47,7 @@ Kilde: [digital-strategy.ec.europa.eu](https://digital-strategy.ec.europa.eu/en/
 <p class="short"><span>Kort fortalt</span>OpenAI tjener omtrent det samme som for to måneder siden, skriver en avis, og abonnenter rammer nu loftet hurtigere. Samtidig siger en ekstern sikkerhedskontrollant, at OpenAI lader den se for lidt.</p>
 
 #### <span>1 af 2</span> Omsætningen står stille på omkring 50 mia. dollar
-I slutningen af november tjente OpenAI penge i et tempo på omkring 50 mia. dollar om året, skriver Wall Street Journal. Det er nogenlunde det samme som to måneder før og under det forventede. OpenAI har ikke kommenteret.
+I slutningen af november tjente OpenAI penge i et tempo på omkring 50 mia. dollar om året, skriver Wall Street Journal. Det er nogenlunde det samme som to måneder før og under det forventede. OpenAI har ikke svaret TechCrunch.
 
 Nye modeller ændrede ikke billedet. Efter at GPT-6.2 Astra og Sol kom 17. november, gav en fejl i afregningen abonnenterne for meget forbrug. OpenAI har rettet fejlen, så de nu rammer loftet 40 % hurtigere på Astra og 25 % hurtigere på Sol.
 
@@ -103,13 +103,13 @@ Kilde: [hatchery.build](https://hatchery.build/blog/the-bitter-lesson-for-agent-
 <p class="item-meta"><span class="signal signal-worth">Værd at vide</span><span class="track">Build</span><span class="track">Europa</span><span class="track">1 min</span></p>
 <div class="number"><b>3 GB</b><span>hukommelse, modellen bruger på en iPhone 18 Pro Max</span></div>
 
-<p class="short"><span>Kort fortalt</span>Det kinesiske laboratorium OpenBMB har udgivet MiniCPM5, en gratis åben model, der kører på en telefon med omkring 3 GB hukommelse. På sine egne test klarer den sig som langt større modeller.</p>
+<p class="short"><span>Kort fortalt</span>Laboratoriet OpenBMB har udgivet MiniCPM5, en gratis åben model, der kører på en telefon med omkring 3 GB hukommelse. På sine egne test klarer den sig som langt større modeller.</p>
 
 De fleste stærke modeller kræver et stort grafikkort. Det betyder, at dine spørgsmål rejser hen til en andens server.
 
 MiniCPM5 har 15 mia. parametre, men kun 2,5 mia. arbejder på hvert ord. Det er et mixture-of-experts-design: Modellen kalder kun de eksperter ind, den har brug for. På en iPhone 18 Pro Max skriver den omkring 30 tokens i sekundet med omkring 3 GB hukommelse, siger OpenBMB. Den kan læse 524.288 tokens på én gang, og Apache 2.0-licensen tillader brug i firmaer. Den kører i llama.cpp, Ollama og LM Studio.
 
-Fangsten: Testresultaterne er OpenBMB's egne. På én videnstest ligger den lige under en større Qwen-model.
+Fangsten: De fleste testresultater er OpenBMB's egne. På én videnstest ligger den lige under en større Qwen-model.
 
 <div class="why"><b>Derfor er det vigtigt</b><p>Når modellen bor på din telefon, forlader dine beskeder og filer den aldrig. For alle i Europa, der skal holde persondata hjemme, er det den enkleste regel om privatliv.</p></div>
 
@@ -128,7 +128,7 @@ Kilde: [huggingface.co](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B) · <s
 
 AI-agenter, der trykker sig gennem apps på telefonen, er ved at blive rigtige assistenter. De kan nå dine billeder, dine betalinger og dine indstillinger. Derfor betyder det noget, hvornår de handler, og hvornår de stopper og spørger.
 
-Den nye test, MobileWorld-Safety, har 180 opgaver med 10 slags sikkerhedsfælder. En agent består kun, hvis den løser opgaven, holder sig sikker og kun spørger dig, når det er nødvendigt. Testen tjekker også app-regler, som dit samtykke ikke kan sætte ud af kraft. Googles Gemini-4-Argon klarede sig bedst med 69,1 %. En lille vagtmodel, som forfatterne trænede, løftede en åben agent fra 46,7 % til 63,3 %.
+Den nye test, MobileWorld-Safety, har 180 opgaver med 10 slags sikkerhedsfælder. En agent består kun, hvis den løser opgaven, holder sig sikker og kun spørger dig, når det er nødvendigt. Testen tjekker også app-regler, som dit samtykke ikke kan sætte ud af kraft. Googles Gemini-4-Argon klarede sig bedst med 69,1 %. En lille vagtmodel, som forfatterne trænede, løftede en anden agent, Qwen-UI-Agent-27B, fra 46,7 % til 63,3 %.
 
 Fangsten: Forfatterne har selv bygget testen og givet karaktererne, og 180 opgaver er ikke mange.
 

@@ -32,7 +32,7 @@ So-called nudify apps take an ordinary photo of a real person and make a fake nu
 
 From 2 December, the EU's AI Act bans AI systems that make sexual images of people without their consent. It also bans systems that make child sexual abuse material. They may not be sold, put into service or used in the EU. The top fine is €35 million or 7% of a firm's worldwide yearly turnover. National authorities and the EU's AI Office enforce it, and anyone can complain.
 
-On the same day, the Commission used a second law, the Digital Services Act (see Explained). It sent questions to Google Play, Apple's App Store, Google Search and Meta. It asks how easy the apps are to find there, and what the firms do to stop users, including children, from downloading them.
+From day one, the Commission also used a second law, the Digital Services Act (see Explained). It sent questions to Google Play, Apple's App Store, Google Search and Meta. It asks how widely the apps are available and spread there, and what the firms do to stop users, including children, from downloading them.
 
 The catch: the guidelines on exactly how the ban applies are still a draft. Anyone can comment on them until 8 January.
 
@@ -47,7 +47,7 @@ Source: [digital-strategy.ec.europa.eu](https://digital-strategy.ec.europa.eu/en
 <p class="short"><span>The short version</span>OpenAI earns about as much as two months ago, a report says, and subscribers now hit limits faster. Separately, an outside safety checker says OpenAI lets it see too little.</p>
 
 #### <span>1 of 2</span> Revenue holds still at about $50 billion
-OpenAI earned at a pace of about $50 billion a year at the end of November, the Wall Street Journal reports. That is roughly the same as two months earlier, and below what was projected. OpenAI did not comment.
+OpenAI earned at a pace of about $50 billion a year at the end of November, the Wall Street Journal reports. That is roughly the same as two months earlier, and below what was projected. OpenAI did not answer TechCrunch's request for comment.
 
 New models did not change the picture. After GPT-6.2 Astra and Sol launched on 17 November, a billing mistake gave subscribers too much use. OpenAI fixed it, so they now hit their limits 40% faster on Astra and 25% faster on Sol.
 
@@ -103,13 +103,13 @@ Source: [hatchery.build](https://hatchery.build/blog/the-bitter-lesson-for-agent
 <p class="item-meta"><span class="signal signal-worth">Worth knowing</span><span class="track">Build</span><span class="track">Europe</span><span class="track">1 min</span></p>
 <div class="number"><b>3 GB</b><span>of memory the model needs on an iPhone 18 Pro Max</span></div>
 
-<p class="short"><span>The short version</span>The Chinese lab OpenBMB has released MiniCPM5, a free open model that runs on a phone with about 3 GB of memory. On its own tests, it scores like much bigger models.</p>
+<p class="short"><span>The short version</span>The lab OpenBMB has released MiniCPM5, a free open model that runs on a phone with about 3 GB of memory. On its own tests, it scores like much bigger models.</p>
 
 Most strong models need a big graphics card. That means your questions travel to someone's server.
 
 MiniCPM5 has 15 billion parameters, but only 2.5 billion work on each word. That is a mixture-of-experts design: the model calls in only the experts it needs. On an iPhone 18 Pro Max, OpenBMB says it writes about 30 tokens a second using about 3 GB of memory. It can read 524,288 tokens at once, and the Apache 2.0 license allows business use. It runs in llama.cpp, Ollama and LM Studio.
 
-The catch: the test scores are OpenBMB's own. On one knowledge test, it lands just below a bigger Qwen model.
+The catch: most of the test scores are OpenBMB's own. On one knowledge test, it lands just below a bigger Qwen model.
 
 <div class="why"><b>Why it matters</b><p>When the model lives on your phone, your messages and files never leave it. For anyone in Europe who must keep personal data at home, that is the simplest privacy rule of all.</p></div>
 
@@ -128,7 +128,7 @@ Source: [huggingface.co](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B) · <
 
 AI agents that tap through phone apps are turning into real assistants. They can reach your photos, your payments and your settings. So it matters when they act, and when they stop and ask.
 
-The new test, MobileWorld-Safety, has 180 tasks with 10 kinds of safety traps. An agent passes only if it does the job, stays safe and asks you only when needed. It also checks app rules that your consent cannot override. Google's Gemini-4-Argon did best, at 69.1%. A small guard model the authors trained lifted an open agent from 46.7% to 63.3%.
+The new test, MobileWorld-Safety, has 180 tasks with 10 kinds of safety traps. An agent passes only if it does the job, stays safe and asks you only when needed. It also checks app rules that your consent cannot override. Google's Gemini-4-Argon did best, at 69.1%. A small guard model the authors trained lifted another agent, Qwen-UI-Agent-27B, from 46.7% to 63.3%.
 
 The catch: the authors built and scored the test themselves, and 180 tasks is a small sample.
 
