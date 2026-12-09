@@ -3,8 +3,7 @@ title: "HashiCorp finds attackers in the systems that build its software"
 summary: "HashiCorp, the maker of Terraform and Vault, found attackers in the systems that build its software and asks users to pause automatic upgrades. Also: Google's Nano Banana 3 edits images in layers, Microsoft asks for laws on the most dangerous AI, Anthropic and OpenAI set new rules for AI in security work, Copilot Fusion picks models for you, a big vLLM release, and a paper on chasing benchmark scores."
 date: 2026-12-09 07:00:00 +0100
 reviewed: false
-checked: false
-control: pending
+checked: true
 minutes: 7
 explained: { main: "code-signing", from: 1, more: ["supply-chain-attack", "benchmark"] }
 today:
@@ -33,7 +32,7 @@ Many companies set up their cloud servers with Terraform and keep their password
 
 On 5 December, HashiCorp detected malicious activity in its CI systems (the machines that build and test code automatically). The big question is whether the attackers reached the keys that sign HashiCorp's software (see code signing in Explained). That signature is how your computer knows a download is real.
 
-So far the news is calm. HashiCorp found no sign that its main signing key was stolen, and no unauthorised signing between 4 and 8 December. It is limiting new releases for now as a precaution.
+So far the news is calm. HashiCorp found no sign that its signing key was stolen, and no unauthorised signing between 4 and 8 December. It is limiting new releases for now as a precaution.
 
 The catch: the investigation is not finished. HashiCorp is still checking other credentials, with Terraform providers and Vault first.
 
@@ -128,16 +127,16 @@ Source: [github.com/vllm-project](https://github.com/vllm-project/vllm/releases/
 
 ## Paper of the day
 
-### Training a model to win tests made it better and also more annoying {#benchmaxxing}
+### Training a model to win tests raised its scores but can hurt daily use {#benchmaxxing}
 <p class="item-meta"><span class="signal signal-worth">Worth knowing</span><span class="track">Build</span><span class="track">General</span><span class="track">1 min</span></p>
 
-<p class="short"><span>The short version</span>A team trained an open model to fix the gaps that public tests revealed. Its scores went up, but the model also got slower and wordier to work with.</p>
+<p class="short"><span>The short version</span>A team trained an open model to fix the gaps that public tests revealed. Its scores went up, but the team warns that this can make a model slower and wordier to work with.</p>
 
 AI makers often train their models to do well on public tests, sometimes called "benchmaxxing". That can make a model look better on paper than it is in use.
 
 The ZGCM team tried it openly. They started from Qwen3.8-27B, found where it failed, and built new practice tasks from those failures. The result beat two much larger models on tests close to its training, and kept up with GLM-5.2 on new tests. They released the weights, data and code.
 
-But one of their lessons is the warning. Higher scores came with longer reasoning, extra tool calls, and more runs that filled the model's context window before it gave an answer.
+But one of their lessons is a warning. Higher scores can come with longer reasoning, extra tool calls, and more runs that filled the model's context window before it gave an answer.
 
 <div class="why"><b>Why it matters</b><p>It is like a student who learns to ace exams but writes three pages where one would do. A test score shows only part of what it is like to use a model every day.</p></div>
 

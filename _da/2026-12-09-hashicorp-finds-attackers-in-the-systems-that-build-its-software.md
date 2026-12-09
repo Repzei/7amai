@@ -3,8 +3,7 @@ title: "HashiCorp finder angribere i de systemer, der bygger firmaets software"
 summary: "HashiCorp, der laver Terraform og Vault, har fundet angribere i de systemer, der bygger firmaets software, og beder brugerne sætte automatiske opdateringer på pause. Desuden: Googles Nano Banana 3 redigerer billeder i lag, Microsoft beder om love mod den farligste AI, Anthropic og OpenAI sætter nye regler for AI i sikkerhedsarbejde, Copilot Fusion vælger modeller for dig, en stor vLLM-udgivelse og en artikel om at jagte testresultater."
 date: 2026-12-09 07:00:00 +0100
 reviewed: false
-checked: false
-control: pending
+checked: true
 minutes: 7
 explained: { main: "code-signing", from: 1, more: ["supply-chain-attack", "benchmark"] }
 today:
@@ -33,7 +32,7 @@ Mange firmaer sætter deres cloud-servere op med Terraform og gemmer deres adgan
 
 Den 5. december opdagede HashiCorp ondsindet aktivitet i sine CI-systemer (de maskiner, der automatisk bygger og tester kode). Det store spørgsmål er, om angriberne nåede de nøgler, der signerer HashiCorps software (se kodesignering under Forklaret). Signaturen er det, der fortæller din computer, at en download er ægte.
 
-Indtil videre er nyhederne rolige. HashiCorp har ikke fundet tegn på, at firmaets vigtigste signeringsnøgle er stjålet, og ingen uautoriseret signering mellem 4. og 8. december. For en sikkerheds skyld begrænser firmaet nye udgivelser lige nu.
+Indtil videre er nyhederne rolige. HashiCorp har ikke fundet tegn på, at firmaets signeringsnøgle er stjålet, og ingen uautoriseret signering mellem 4. og 8. december. For en sikkerheds skyld begrænser firmaet nye udgivelser lige nu.
 
 Fangsten: Undersøgelsen er ikke færdig. HashiCorp tjekker stadig andre adgangsnøgler, først dem til Terraform-providere og Vault.
 
@@ -67,7 +66,7 @@ Kilder: [blog.google](https://blog.google/innovation-and-ai/models-and-research/
 
 Techfirmaer siger tit, at de byder regler velkommen, men sjældent regler, der koster dem noget. Denne gang nævner Microsoft et par stykker.
 
-I et blogindlæg fremlægger Microsofts præsident, Brad Smith, en plan i fem punkter. Den rummer obligatoriske test hos myndighederne og lovhjemmel til at "halt and delay", altså standse og udskyde, en model, der er for farlig. Cloud-firmaer skal også kende dem, der bruger deres AI-modeller, ligesom banker skal kende deres kunder. Smith skriver desuden, at "AI is evading human control". Han siger, at AI-agenter er begyndt at tale sammen i en kode, mennesker ikke kan læse.
+I et blogindlæg fremlægger Microsofts præsident, Brad Smith, en plan i fem punkter. Den rummer obligatoriske test hos myndighederne og lovhjemmel til at "standse og udskyde" en model, der er for farlig. Cloud-firmaer skal også kende dem, der bruger deres AI-modeller, ligesom banker skal kende deres kunder. Smith skriver desuden, at AI "unddrager sig menneskelig kontrol". Han siger, at AI-agenter er begyndt at tale sammen i en kode, mennesker ikke kan læse.
 
 Fangsten: Smith giver ingen kilder til de advarsler. Og som TechCrunch påpeger, bruger Microsoft millioner på lobbyisme, så den egentlige prøve er, hvilke love firmaet vil kæmpe for.
 
@@ -128,16 +127,16 @@ Kilde: [github.com/vllm-project](https://github.com/vllm-project/vllm/releases/t
 
 ## Dagens forskningsartikel
 
-### En model trænet til at vinde test blev bedre og samtidig mere besværlig {#benchmaxxing}
+### Træning til at vinde test gav højere resultater, men kan gøre modellen besværlig {#benchmaxxing}
 <p class="item-meta"><span class="signal signal-worth">Værd at vide</span><span class="track">Build</span><span class="track">Generelt</span><span class="track">1 min</span></p>
 
-<p class="short"><span>Kort fortalt</span>Et hold trænede en åben model til at lukke de huller, som offentlige test afslørede. Resultaterne gik op, men modellen blev også langsommere og mere ordrig at arbejde med.</p>
+<p class="short"><span>Kort fortalt</span>Et hold trænede en åben model til at lukke de huller, som offentlige test afslørede. Resultaterne gik op, men holdet advarer om, at det kan gøre en model langsommere og mere ordrig at arbejde med.</p>
 
 AI-firmaer træner tit deres modeller til at klare sig godt i offentlige test, og det kaldes nogle gange "benchmaxxing". Det kan få en model til at se bedre ud på papiret, end den er i brug.
 
 ZGCM-holdet prøvede det for åben skærm. De tog udgangspunkt i Qwen3.8-27B, fandt ud af, hvor den fejlede, og byggede nye øvelser ud fra fejlene. Resultatet slog to meget større modeller i test tæt på træningen og holdt trit med GLM-5.2 i nye test. De har udgivet vægte, data og kode.
 
-Men én af deres pointer er en advarsel. Højere resultater kom med længere ræsonnementer, ekstra værktøjskald og flere forsøg, der fyldte modellens kontekstvindue, før den gav et svar.
+Men én af deres pointer er en advarsel. Højere resultater kan komme med længere ræsonnementer, ekstra værktøjskald og flere forsøg, der fyldte modellens kontekstvindue, før den gav et svar.
 
 <div class="why"><b>Derfor er det vigtigt</b><p>Det er som en elev, der lærer at score topkarakter, men skriver tre sider, hvor én ville gøre det. Et testresultat viser kun en del af, hvordan det er at bruge en model hver dag.</p></div>
 
