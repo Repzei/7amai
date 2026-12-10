@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 357a3ff8-508a-4843-b7a6-d890875d466e
-  modified: 2026-12-10T21:05:54.286Z
+  modified: 2026-12-10T21:50:05.966Z
 ---
 
 # 7am AI: to-do (START HER, status opdateret 2026-12-10)
@@ -20,6 +20,8 @@ Gainfully har sin egen to-do ([[gainfully-todo-liste-status]]); bland dem ikke. 
   - Huller i alt siden 12/10: 14-16/11, 23/11, 29-30/11 = 6 dage.
   - 29-30/11 (ugegrænsen) og detaljer om stop-mønstret: se arkivet/handoff 30/11.
 
+- [ ] **"Historien der sælger 7am AI" (Jesper 10/12):** forside/velkomst siger kun fakta ("7 minutter, primærkilder"); Jesper vil have en historie, hvor læseren genkender sit besvær og ser lettelsen (ikke fakta). Læseren afgøres i idérunden. Idérunde startet 10/12 (Sonnet, 3 vinkler: A læseren først, B morgenritualet, C smerten skarpt). C færdig: noter i side-session-notes `7amai-historie-iderunde-C.md` (bedste: "Vi lover ikke, at du bliver ekspert" og "Mødet kl. 10 / Du skal bare ikke blive overrasket"). A og B kørte, da sessionen sluttede. Næste: saml A+B (kør igen med `scratchpad/historie/brief.md`-indholdet, hvis de mangler), kritiker mod slop-listen, skitser side om side til Jesper, derefter mockup af forsidens top + velkomst + evt. LinkedIn-tekst (begge sprog).
+
 ## Venter på dato
 - [ ] **ca. 2/12 (forfalden, ikke gjort pr. 10/12):** besøg fra "Mailen" på dashboardet. 25/11: 0 besøg 18-25/11 (før 12 besøg 16/10-17/11; ?ref=mail-links tjekket rigtige). Samtidig tilmeldte (26/11: 3, EN 3, DA 0, 1 afmeldt; uændret siden 11/11).
 - [ ] **ca. 10/12:** Search Console: visninger/klik på de 5 nye danske Explained-sider (3ec253f, 26/11: datacenter, LLM, finjustering, AI-forordningen, AGI). Virker det: flere i samme stil (inferens, hallucination, RAG). AI-forordningssiden tjekkes igen, hvis Kommissionen flytter datoer.
@@ -29,7 +31,7 @@ Gainfully har sin egen to-do ([[gainfully-todo-liste-status]]); bland dem ikke. 
 
 ## Afventer Jespers valg
 - [ ] **Ugekvoten (afgør stabiliteten, 30/11; 10/12: holdt uge 49, risiko 13-14/12):** Pro-planens ugekvote rækker ikke altid til 7 udgaver + lokale sessioner. Muligheder: Max-plan (Jesper overvejer), ekstra forbrug slået til, eller billigere udkast (fx færre/billigere specialister). 85 %-reglen i HQ er uændret (Jesper 24/11). Forbrugstal for lokale sessioner står i HQ-to-do'en.
-- [ ] **Ny dag 1 for stabilitetsperioden:** forslag 10/12 = dag 1 er 1/12 (ingen huller siden), så dag 14 = 14/12, hvis weekenden 13-14/12 holder. Afventer Jespers ja.
+- BESLUTTET 10/12 (Jesper): dag 1 for stabilitetsperioden = 1/12; dag 14 = 14/12, LinkedIn tidligst 15/12, hvis 11-14/12 sendes. Ugekvoten: intet køb nu (Jesper "ved ikke om nødvendigt"); forslag: tjek kvoten lør 13/12, over ca. 85 % = ekstra forbrug med lille loft.
 - Sen afsendelse 30/11 blev ikke kørt (udløb samme dag). Sen afsendelse er stadig aldrig prøvet i drift.
 - [ ] **Synlig Anthropic-oplysning** på /how-we-work/ (fra 11/11), fx "7am AI skrives med Claude, lavet af Anthropic; derfor højst ...". Balancereglen virker: 12-28/11 kun én Anthropic-lead (21/11).
 - [ ] **Læsertest 23/10, forslag 2-5** (ikke bygget; detaljer i arkivet): 2 fagord-regel (engelsk fagterm + kort forklaring første gang), 3 præcision i redaktørkontrollen, 4 "Hvem skal vide det?"-linje, 5 analogier højst én sætning.
