@@ -1,63 +1,62 @@
 ---
-title: "An open model hacks test networks as well as Claude Mythos 5"
-summary: "UK testers found that Kimi K3.1 Pro, a model anyone can download, breaks into small test networks about as well as Anthropic's Mythos 5. Also: HashiCorp shuts down HCP Terraform after a break-in, ChatGPT can now end chats over violence, Nvidia lists new risks, a US senator wants a pause on data centers, adapters that help open models use agent tools, and why voice agents mishear phone numbers."
+title: "An open model hacks about as well as Claude Mythos 5 in UK tests"
+summary: "UK testers found that Kimi K3.1 Pro, a model anyone can download, breaks into small test networks about as well as Anthropic's Mythos 5. Also: HashiCorp suspends HCP Terraform after unauthorized access, ChatGPT can now end chats over violence, Nvidia lists new risks, a US senator wants a pause on data centers, adapters that help open models use agent tools, and why voice agents mishear phone numbers."
 date: 2026-12-10 07:00:00 +0100
 reviewed: false
-checked: false
-control: pending
+checked: true
 minutes: 7
 explained: { main: "cyber-range", from: 1, more: ["open-weight", "supply-chain-attack"] }
 today:
-  - { t: "UK testers found an open model hacks small test networks as well as Mythos 5.", why: "Anyone who runs a company network." }
-  - { t: "HashiCorp shut down HCP Terraform after finding intruders inside it.", why: "Teams that manage their cloud with HCP Terraform." }
+  - { t: "UK testers found an open model hacks small test networks about as well as Mythos 5.", why: "Anyone who runs a company network." }
+  - { t: "HashiCorp suspended HCP Terraform after finding unauthorized access in it.", why: "Teams that manage their cloud with HCP Terraform." }
   - { t: "ChatGPT can now warn, end chats or pause accounts when users fixate on violence.", why: "Everyone who uses ChatGPT, and parents of teens." }
   - { t: "Nvidia's list of business risks grew from 3 to 11, including its Hugging Face deal.", why: "Anyone who follows the chips and tools AI depends on." }
   - { t: "Senator Hawley wants a one-year pause on new AI data centers.", why: "Anyone who follows the power and land fights behind AI." }
 other_lang_url: /da/2026/12/10/
 items:
-  - { n: 1, anchor: "kimi-cyber-ranges", signal: big, tracks: [general, build], min: 1.5, source: official, number: "$42", number_label: "average cost of each successful break-in by Kimi K3.1 Pro", topic: security, why: "Attack skills that were locked inside one lab in June can now be downloaded by anyone.", do: "Check that your network has the basics in place: patches, strong logins and antivirus.", bars: { title: "Full break-ins on the Doing Life range, out of 10 tries", max: 10, rows: [{ l: "Mythos 5", v: 2, t: "2" }, { l: "Kimi K3.1 Pro", v: 3, t: "3", hl: true }] } }
-  - { n: 2, anchor: "hcp-terraform-suspended", signal: big, tracks: [build], min: 1, source: official, topic: security, why: "The break-in reached a service customers use every day, not just the factory behind the downloads.", do: "Follow HashiCorp's status updates, and keep pinning Terraform dependencies with lock files." }
+  - { n: 1, anchor: "kimi-cyber-ranges", signal: big, tracks: [general, build], min: 1.5, source: official, number: "$42", number_label: "average cost of each full break-in by Kimi, failed tries not counted", topic: security, why: "Hacking skills that only top closed models had in June are now in a model anyone can download.", do: "Check that your network has the basics in place: patches, strong logins and antivirus." }
+  - { n: 2, anchor: "hcp-terraform-suspended", signal: big, tracks: [build], min: 1, source: official, topic: security, why: "The unauthorized access reached a service customers use every day, not just the factory behind the downloads.", do: "Follow HashiCorp's status updates, pin Terraform dependencies with lock files and avoid automatic upgrades." }
   - { n: 3, anchor: "chatgpt-violence", signal: worth, tracks: [general], min: 1, source: official, topic: news, why: "ChatGPT now acts on worrying patterns over many chats, not just on a single bad question." }
-  - { n: 4, anchor: "nvidia-risks", signal: worth, tracks: [general, build], min: 1, source: reported, topic: chips, why: "Nvidia, the AI chip maker, now warns that rules against open models could hurt it.", bars: { title: "Risk factors in Nvidia's quarterly report", max: 11, rows: [{ l: "Last quarter", v: 3, t: "3" }, { l: "Now", v: 11, t: "11", hl: true }] } }
+  - { n: 4, anchor: "nvidia-risks", signal: worth, tracks: [general, build], min: 1, source: reported, topic: chips, why: "Nvidia now warns that efforts to limit open models could hurt its Hugging Face deal.", bars: { title: "Risk factors in Nvidia's quarterly report", max: 11, rows: [{ l: "Last quarter", v: 3, t: "3" }, { l: "Now", v: 11, t: "11", hl: true }] } }
   - { n: 5, anchor: "hawley-data-centers", signal: worth, tracks: [general], min: 1, source: reported, number: "1 in 9", number_label: "Americans support building data centers near them", topic: law, why: "Anger over data centers has moved from local meetings to the US Senate." }
   - { n: 6, anchor: "harness-adapters", signal: worth, tracks: [build, europe], min: 1, source: official, topic: local, why: "A small add-on can teach a model one tool, so a local model gets better at agent work cheaply." }
   - { n: 7, anchor: "cekura-bench", signal: worth, tracks: [build, general], min: 1, source: official, topic: voice, why: "A voice agent can sound right and still pass the wrong number on to the system behind it." }
 ---
 
-### 1. An open model hacks test networks as well as Claude Mythos 5 {#kimi-cyber-ranges}
+### 1. An open model hacks about as well as Claude Mythos 5 in UK tests {#kimi-cyber-ranges}
 <p class="item-meta"><span class="signal signal-big">Big deal</span><span class="track">General</span><span class="track">Build</span><span class="track">1½ min</span></p>
 
-<p class="short"><span>The short version</span>UK testers found that Kimi K3.1 Pro, a model anyone can download, breaks into small test networks about as well as Anthropic's Mythos 5. That skill reached open models in months.</p>
+<p class="short"><span>The short version</span>UK testers found that Kimi K3.1 Pro, a model anyone can download, breaks into small test networks about as well as Anthropic's Mythos 5. Mythos 5 came out in June, so open models caught up in months.</p>
 
-The strongest AI models are now good at hacking. So the labs keep them behind their own doors, where they can block misuse. That only works while open models lag far behind.
+The strongest AI models are now good at hacking. A lab can block misuse of a model it runs on its own servers. But once a model is released openly, AISI notes, its safeguards can be removed and it cannot be recalled.
 
-The UK's AI Security Institute (AISI) has now measured that gap. It built three practice networks, called cyber ranges (see Explained).
+The UK's AI Security Institute (AISI) built three practice networks, called cyber ranges (see Explained). On the first, Kimi K3.1 Pro from Moonshot broke in fully in 3 of 10 tries, and Mythos 5 in 2 of 10. On the second, harder one, Kimi succeeded once.
 
-On the first range, Kimi K3.1 Pro from Moonshot broke in fully in 3 of 10 tries. Mythos 5 managed 2 of 10. Each of Kimi's successful break-ins cost about $42 on average. Kimi also never refused a task, and AISI did not need any tricks to make it help.
+Kimi's four full break-ins cost about $42 each on average, not counting failed tries. It also never refused a task.
 
-The catch: the networks had no defenders watching, and setting off an alarm cost nothing. On the hardest range, with no planned way in, neither model got through.
+The catch: with only 10 to 12 tries per range, AISI cannot rule out modest differences between the two. The networks had no defenders, and Mythos 5 was tested with its safeguards turned off. On the hardest range, neither model got through, but OpenAI's GPT-6 Astra models did.
 
-<div class="why"><b>Why it matters</b><p>Think of a lock-picking skill that only one locksmith had in June. Now anyone can download it, and it cannot be taken back. So basic security matters more than ever.</p></div>
+<div class="why"><b>Why it matters</b><p>Think of a lock-picking skill that only a few locksmiths had in June. Now anyone can download it, and nobody can call it back. So the basics matter more, because AISI's test network followed only common baseline advice.</p></div>
 
 <p class="todo"><b>Do this:</b> Check that your company network has the basics in place: up-to-date patches, strong logins and working antivirus.</p>
 
 Source: [aisi.gov.uk](https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges) · <span class="tag tag-official">Official</span>
 {: .sources}
 
-### 2. HashiCorp shuts down HCP Terraform after finding intruders inside {#hcp-terraform-suspended}
+### 2. HashiCorp suspends HCP Terraform after finding unauthorized access {#hcp-terraform-suspended}
 <p class="item-meta"><span class="signal signal-big">Big deal</span><span class="track">Build</span><span class="track">1 min</span></p>
 
 <p class="short"><span>The short version</span>HashiCorp found unauthorized access inside HCP Terraform, its cloud service for managing servers, and suspended the service. The tools customers run themselves are not affected.</p>
 
-Yesterday we wrote that attackers got into the systems that build HashiCorp's software. On Wednesday, HashiCorp found "unauthorized access" inside HCP Terraform, the hosted version of Terraform that many teams use every day. To contain it, HashiCorp suspended the service.
+Yesterday we wrote about malicious activity in the systems that build HashiCorp's software. On Wednesday, HashiCorp found "unauthorized access" inside HCP Terraform, the hosted version of Terraform that many teams use every day. To contain it, HashiCorp suspended the service.
 
 Self-managed products such as Vault, Terraform and Consul are not affected. HashiCorp also says the releases on its official download site are authentic.
 
-The catch: HashiCorp has not said what the intruders reached. It promises to tell customers if their data was affected.
+The catch: HashiCorp has not said what was accessed. It promises to tell customers if their data was affected.
 
-<div class="why"><b>Why it matters</b><p>Until now, the worry was the factory that makes the downloads. Now the break-in reached a service customers log into every day. That is a bit like learning the burglar was not only in the warehouse but also in the shop.</p></div>
+<div class="why"><b>Why it matters</b><p>Until now, the worry was the factory that makes the downloads. Now someone got into a service customers log into every day. That is a bit like learning the burglar was not only near the warehouse but also in the shop.</p></div>
 
-<p class="todo"><b>Do this:</b> If your team uses HCP Terraform, follow HashiCorp's status updates. Keep pinning Terraform dependencies with lock files, and avoid automatic upgrades for now.</p>
+<p class="todo"><b>Do this:</b> If your team uses HCP Terraform, follow HashiCorp's status updates. Keep pinning Terraform dependencies with lock files, get providers only from official channels, and avoid automatic upgrades of HashiCorp software for now.</p>
 
 Source: [discuss.hashicorp.com](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844) · <span class="tag tag-official">Official</span>
 {: .sources}
@@ -87,13 +86,13 @@ Source: [openai.com](https://openai.com/index/violence-interventions-in-chatgpt/
 
 Much of today's AI runs on Nvidia's chips. So when Nvidia lists what could go wrong, the whole AI industry should pay attention.
 
-The report came on Wednesday, after a delay. Nvidia repeats that its internal financial controls "should no longer be relied upon". It can also no longer sell its H200 chips to China, after selling $2.4 billion of them there.
+The report came on Wednesday, after a delay. Nvidia repeats that its internal financial controls "should no longer be relied upon". It can also no longer sell its H200 chips to China, after earning $2.4 billion from them there.
 
 For the first time, Nvidia also warns about open source. Its pending $12.93 billion purchase of Hugging Face could suffer if governments restrict open models, and Nvidia says others are lobbying for that.
 
 The catch: a risk list is written by lawyers to cover everything. Not every risk will happen.
 
-<div class="why"><b>Why it matters</b><p>Hugging Face is where most open models are shared. When Nvidia says rules against open models could hurt it, it shows how much money now rides on models anyone can download.</p></div>
+<div class="why"><b>Why it matters</b><p>Nvidia is paying $12.93 billion for Hugging Face, a hub for open models. When it warns that limits on open models could hurt that deal, it shows how much money now rides on models anyone can download.</p></div>
 
 Source: [techcrunch.com](https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/) · <span class="tag tag-reported">Reported</span>
 {: .sources}
@@ -109,7 +108,7 @@ Hawley's Moratorium on AI Data Centers Act puts that anger into a bill. A data c
 
 The catch: it is one senator's bill, and TechCrunch names no co-sponsors. Many in Hawley's own party disagree with him.
 
-<div class="why"><b>Why it matters</b><p>Until now, fights over data centers were mostly local, one town hall at a time. A bill in the Senate, from the party that usually backs building, shows the anger has moved up a level.</p></div>
+<div class="why"><b>Why it matters</b><p>Until now, fights over data centers were mostly local, one town hall at a time. A bill in the Senate, and the first from a Republican, shows the anger has moved up a level.</p></div>
 
 Source: [techcrunch.com](https://techcrunch.com/2026/12/09/senator-hawley-introduces-a-data-center-moratorium-bill-the-first-from-a-republican/) · <span class="tag tag-reported">Reported</span>
 {: .sources}

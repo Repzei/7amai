@@ -7,6 +7,7 @@ minutes: 2
 other_lang_url: /da/explained/cyber-range/
 read_more:
   - { label: "NIST / NICE: The Cyber Range, a guide", url: "https://www.nist.gov/document/cyber-range" }
+  - { label: "UK AI Security Institute: Kimi K3.1 Pro on our new cyber ranges", url: "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges" }
 short: |
   A cyber range is a practice network built only for training and testing. It looks like a real company network, with computers, servers and security tools, but nothing real is at stake.
 
@@ -18,8 +19,8 @@ A guide from the US standards agency NIST and its NICE programme describes cyber
 
 > **Think of it like this:** a cyber range is a flight simulator for security. A pilot can crash the simulator a hundred times and learn from each crash. A real plane is never at risk.
 
-Ranges come in different kinds. Some only simulate a network in software. Others run real programs on virtual machines, or connect to real hardware. A range can be easy, with a planned way in, or hard and patched like a well-run company.
+The NIST guide lists four kinds: simulation, overlay, emulation and hybrid ranges. Some only simulate a network in software, while others are built on real equipment. A range can be easy, with a planted way in, or hard, with no known way in at all.
 
-Ranges are now also used to test AI. A tester puts an AI model inside a range, gives it a goal, and watches how far it gets on its own. Because the network is fake, the test is safe. But the result still says something about real networks. The catch is that most ranges lack the people who watch and respond to alarms in a real company.
+Ranges are now also used to test AI. A tester puts an AI model inside a range, gives it a goal, and watches how far it gets on its own. Because the network is fake, the test is safe. But the result still says something about real networks. The catch: ranges used to test AI often have no defenders. The UK's AI Security Institute says so about its own.
 
-**Why it matters to you:** when you read that an AI "broke into a network", it was almost always a cyber range. That tells you the skill is real, but it was shown in a practice network, not against a defended company.
+**Why it matters to you:** when an AI "broke into a network", ask if it was a practice range or a real company. A range shows that the skill is real, but not how it would do against people fighting back.

@@ -7,6 +7,7 @@ minutes: 2
 other_lang_url: /explained/cyber-range/
 read_more:
   - { label: "NIST / NICE: The Cyber Range, a guide (engelsk)", url: "https://www.nist.gov/document/cyber-range" }
+  - { label: "UK AI Security Institute: Kimi K3.1 Pro on our new cyber ranges (engelsk)", url: "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges" }
 short: |
   En cyber range er et øvelsesnetværk, der kun er bygget til træning og test. Det ligner et rigtigt firmanetværk med computere, servere og sikkerhedsværktøjer, men intet ægte står på spil.
 
@@ -18,8 +19,8 @@ En vejledning fra den amerikanske standardmyndighed NIST og dens NICE-program be
 
 > **Tænk på det sådan her:** En cyber range er en flysimulator for sikkerhed. En pilot kan styrte simulatoren hundrede gange og lære af hvert styrt. Et rigtigt fly er aldrig i fare.
 
-Der findes forskellige slags. Nogle simulerer kun et netværk i software. Andre kører rigtige programmer på virtuelle maskiner eller kobler sig på rigtig hardware. En range kan være let, med en planlagt vej ind, eller svær og opdateret som et velkørt firma.
+NIST-vejledningen nævner fire slags: simulation, overlay, emulation og hybrid. Nogle simulerer kun et netværk i software, mens andre er bygget på rigtigt udstyr. En range kan være let, med en indbygget vej ind, eller svær, helt uden en kendt vej ind.
 
-I dag bruges de også til at teste AI. En tester sætter en AI-model ind i netværket, giver den et mål og ser, hvor langt den selv kommer. Fordi netværket er falsk, er testen sikker. Men resultatet siger stadig noget om rigtige netværk. Fangsten er, at de fleste øvelsesnetværk mangler de mennesker, der holder øje med alarmer og reagerer i et rigtigt firma.
+I dag bruges de også til at teste AI. En tester sætter en AI-model ind i netværket, giver den et mål og ser, hvor langt den selv kommer. Fordi netværket er falsk, er testen sikker. Men resultatet siger stadig noget om rigtige netværk. Fangsten: Øvelsesnetværk til AI-test har ofte ingen forsvarere. Det britiske AI Security Institute siger det selv om sine egne.
 
-**Hvad betyder det for dig:** Når du læser, at en AI "brød ind i et netværk", var det næsten altid en cyber range. Det fortæller, at evnen er ægte, men den blev vist i et øvelsesnetværk, ikke mod et firma med forsvarere.
+**Hvad betyder det for dig:** Når en AI "brød ind i et netværk", så spørg, om det var et øvelsesnetværk eller et rigtigt firma. Et øvelsesnetværk viser, at evnen er ægte, men ikke hvordan den klarer sig mod folk, der kæmper imod.
