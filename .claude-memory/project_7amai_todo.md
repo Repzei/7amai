@@ -5,33 +5,32 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 357a3ff8-508a-4843-b7a6-d890875d466e
-  modified: 2026-11-30T16:21:17.777Z
+  modified: 2026-12-10T21:05:54.286Z
 ---
 
-# 7am AI: to-do (START HER, ryddet op 2026-11-30)
+# 7am AI: to-do (START HER, status opdateret 2026-12-10)
 
 Beslutninger og strategi: [[project-7amai]] (fuld strategi i `MitProjekt/7amai/STRATEGI.md`). Drift og ID'er: [[project-7amai-infra]]. Faldgruber: [[feedback-7amai-lessons]]. Handoff: [[7amai-last-session]].
 Historik, mockup-links og byggedetaljer til og med 26/11: [[project-7amai-todo-arkiv]] (læs kun ved behov).
 Gainfully har sin egen to-do ([[gainfully-todo-liste-status]]); bland dem ikke. Marketing (Bluesky/Threads) er sit eget projekt.
 
 ## Nu
-- [ ] **Stabilitetsperioden brudt 29/11 (dag 5 af 14).** Tjekket 30/11 (routine-log + sent.log + PR'er): 25/11-28/11 sendt (PR 42-45, "Sendt"-commits). **29/11 og 30/11: ingen udgave.**
-  - 29/11: udkastet stoppede kl. 04:34 dansk tid under research (specialisterne var færdige, intet skrevet) med "You've hit your weekly limit · resets Nov 30, 7am (UTC)". Intet gemt: ingen `issue/2026-11-29`-branch, fordi U5d først gemmer efter skrivningen. Afsendelsen 06:07 og 07:07 stoppede også.
-  - 30/11: udkast 04:32 og afsendelse 06:08/07:08 stoppede efter 1 sek. (samme grænse; ugekvoten nulstilles mandag kl. 08 dansk tid, altså efter begge routines).
-  - Prognosen fra 24-25/11 (100 % ca. lør 28/11 kl. 22-23) holdt. Huller i alt: 14-16/11, 23/11, 29-30/11 = 6 dage siden 12/10.
-  - Med samme forbrug sker det igen ca. 6-7/12 og hver weekend, så 14-dages-kriteriet kan ikke nås uden en ændring (se Afventer Jespers valg).
+- [ ] **Stabilitetsperioden kører igen: dag 10 af 14 den 10/12 (dag 1 = 1/12, dag 14 = sø 14/12).** Tjekket 10/12 (sent.log, "Sendt"-commits, git log): 1/12-10/12 alle sendt, PR 46-55, ingen huller. Ugekvoten ramte IKKE 6-7/12 (prognosen fra 30/11 holdt ikke; planen er stadig Pro, ingen ekstra forbrug).
+  - Risiko i weekenden 13-14/12: kl. ca. 22 den 10/12 var ugekvoten 56 % brugt efter ca. 3,6 dage (nulstilles man 14/12 kl. 08 dansk tid, efter routines). Samme tempo (ca. 15 %/dag) giver 100 % ca. sø 13/12, så 13/12 og især 14/12 kan falde ud. Under ca. 11 %/dag resten af ugen er nok til at holde.
+  - Huller i alt siden 12/10: 14-16/11, 23/11, 29-30/11 = 6 dage.
+  - 29-30/11 (ugegrænsen) og detaljer om stop-mønstret: se arkivet/handoff 30/11.
 
 ## Venter på dato
-- [ ] **ca. 2/12:** besøg fra "Mailen" på dashboardet. 25/11: 0 besøg 18-25/11 (før 12 besøg 16/10-17/11; ?ref=mail-links tjekket rigtige). Samtidig tilmeldte (26/11: 3, EN 3, DA 0, 1 afmeldt; uændret siden 11/11).
+- [ ] **ca. 2/12 (forfalden, ikke gjort pr. 10/12):** besøg fra "Mailen" på dashboardet. 25/11: 0 besøg 18-25/11 (før 12 besøg 16/10-17/11; ?ref=mail-links tjekket rigtige). Samtidig tilmeldte (26/11: 3, EN 3, DA 0, 1 afmeldt; uændret siden 11/11).
 - [ ] **ca. 10/12:** Search Console: visninger/klik på de 5 nye danske Explained-sider (3ec253f, 26/11: datacenter, LLM, finjustering, AI-forordningen, AGI). Virker det: flere i samme stil (inferens, hallucination, RAG). AI-forordningssiden tjekkes igen, hvis Kommissionen flytter datoer.
 - [ ] **Efter 14 dage uden hul:** LinkedIn-lanceringen (Jesper poster én gang + 20-30 beskeder; tekster skrevet i marketing 11/11). BESLUTTET 24/11: venter til driften kører 100 %. Kriterium godkendt 25/11: 14 dage i træk uden hul. Ny dag 1 afhænger af valget om ugekvoten.
 - [ ] **Første gang en udgave har `## Corrections`/`## Rettelser`:** tjek listen på /how-we-work/ (aldrig prøvet med en rigtig rettelse).
 - [ ] **Første `late` i `_data/promises.yml`:** farven er kun testet kunstigt.
 
 ## Afventer Jespers valg
-- [ ] **Ugekvoten (afgør stabiliteten, 30/11):** Pro-planens ugekvote rækker ikke til 7 udgaver + lokale sessioner. Muligheder: Max-plan (Jesper overvejer), ekstra forbrug slået til, eller billigere udkast (fx færre/billigere specialister). 85 %-reglen i HQ er uændret (Jesper 24/11). Forbrugstal for lokale sessioner står i HQ-to-do'en.
-- [ ] **Ny dag 1 for stabilitetsperioden** efter ændringen (fx dag 1 = 1/12 giver dag 14 = 14/12, men kun hvis kvoten er løst før 6/12).
-- [ ] **Sen afsendelse 30/11?** Mulig i dag efter kl. 08 (A0: kun samme dag): kør "7am AI · udkast", derefter "SEN AFSENDELSE (manuel)". Ikke startet; aldrig prøvet i drift.
+- [ ] **Ugekvoten (afgør stabiliteten, 30/11; 10/12: holdt uge 49, risiko 13-14/12):** Pro-planens ugekvote rækker ikke altid til 7 udgaver + lokale sessioner. Muligheder: Max-plan (Jesper overvejer), ekstra forbrug slået til, eller billigere udkast (fx færre/billigere specialister). 85 %-reglen i HQ er uændret (Jesper 24/11). Forbrugstal for lokale sessioner står i HQ-to-do'en.
+- [ ] **Ny dag 1 for stabilitetsperioden:** forslag 10/12 = dag 1 er 1/12 (ingen huller siden), så dag 14 = 14/12, hvis weekenden 13-14/12 holder. Afventer Jespers ja.
+- Sen afsendelse 30/11 blev ikke kørt (udløb samme dag). Sen afsendelse er stadig aldrig prøvet i drift.
 - [ ] **Synlig Anthropic-oplysning** på /how-we-work/ (fra 11/11), fx "7am AI skrives med Claude, lavet af Anthropic; derfor højst ...". Balancereglen virker: 12-28/11 kun én Anthropic-lead (21/11).
 - [ ] **Læsertest 23/10, forslag 2-5** (ikke bygget; detaljer i arkivet): 2 fagord-regel (engelsk fagterm + kort forklaring første gang), 3 præcision i redaktørkontrollen, 4 "Hvem skal vide det?"-linje, 5 analogier højst én sætning.
 
