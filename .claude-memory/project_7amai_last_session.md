@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: b8e3a230-7b07-4e90-9530-645548d14765
-  modified: 2026-12-10T21:50:06.189Z
+  modified: 2026-12-10T21:50:33.140Z
 ---
 
 # 7am AI: handoff (seneste: 10. dec. 2026, statustjek)
@@ -16,7 +16,7 @@ Detaljer i [[project-7amai-todo]]; gammel historik i [[project-7amai-todo-arkiv]
 - 1/12-10/12 alle sendt (PR 46-55, "Sendt"-commits, sent.log). Ingen huller. Ugegrænsen ramte ikke 6-7/12.
 - Ugekvoten 56 % ca. kl. 22 den 10/12, nulstilles man 14/12 kl. 08. Samme tempo giver 100 % ca. sø 13/12: risiko for 13/12 og 14/12.
 - Jesper: dag 1 = 1/12 (ja). Ugekvoten: intet køb nu; tjek lør 13/12.
-- Ny opgave fra Jesper: "historien der sælger 7am AI" (hvilket besvær den fjerner, fortalt som historie, ikke fakta). Idérunde startet; C færdig (noter i side-session-notes), A og B kørte ved sessionens slut. Næste: saml, kritiker, skitser side om side. Se to-do "Nu".
+- Ny opgave fra Jesper: "historien der sælger 7am AI" (hvilket besvær den fjerner, fortalt som historie, ikke fakta). Idérunde A, B, C færdig (noter i side-session-notes, sti i to-do); kritiker ikke kørt endnu. Næste: saml, kritiker, skitser side om side. Se to-do "Nu".
 - Ikke gjort: Search Console-tjekket af de 5 danske Explained-sider (dato 10/12) og mail-besøg (2/12).
 
 ## 30/11 (side-session fra HQ)

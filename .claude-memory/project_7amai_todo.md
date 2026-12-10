@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 357a3ff8-508a-4843-b7a6-d890875d466e
-  modified: 2026-12-10T21:50:05.966Z
+  modified: 2026-12-10T21:50:32.912Z
 ---
 
 # 7am AI: to-do (START HER, status opdateret 2026-12-10)
@@ -20,7 +20,7 @@ Gainfully har sin egen to-do ([[gainfully-todo-liste-status]]); bland dem ikke. 
   - Huller i alt siden 12/10: 14-16/11, 23/11, 29-30/11 = 6 dage.
   - 29-30/11 (ugegrænsen) og detaljer om stop-mønstret: se arkivet/handoff 30/11.
 
-- [ ] **"Historien der sælger 7am AI" (Jesper 10/12):** forside/velkomst siger kun fakta ("7 minutter, primærkilder"); Jesper vil have en historie, hvor læseren genkender sit besvær og ser lettelsen (ikke fakta). Læseren afgøres i idérunden. Idérunde startet 10/12 (Sonnet, 3 vinkler: A læseren først, B morgenritualet, C smerten skarpt). C færdig: noter i side-session-notes `7amai-historie-iderunde-C.md` (bedste: "Vi lover ikke, at du bliver ekspert" og "Mødet kl. 10 / Du skal bare ikke blive overrasket"). A og B kørte, da sessionen sluttede. Næste: saml A+B (kør igen med `scratchpad/historie/brief.md`-indholdet, hvis de mangler), kritiker mod slop-listen, skitser side om side til Jesper, derefter mockup af forsidens top + velkomst + evt. LinkedIn-tekst (begge sprog).
+- [ ] **"Historien der sælger 7am AI" (Jesper 10/12):** forside/velkomst siger kun fakta ("7 minutter, primærkilder"); Jesper vil have en historie, hvor læseren genkender sit besvær og ser lettelsen (ikke fakta). Læseren afgøres i idérunden. Idérunde startet 10/12 (Sonnet, 3 vinkler: A læseren først, B morgenritualet, C smerten skarpt). A, B og C færdige 10/12; noter i side-session-notes-mappen for session local_be208289 (`C:\Users\havnd\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_be208289-33c8-4d9b-945b-0a9260304569\7amai-historie-iderunde-AB.md` og `-C.md`). Alle tre fandt "den der bliver spurgt om AI kl. 9" som læser; stærke unikke: "Et brev med en bund" (B), "Vi lover ikke, at du bliver ekspert" (C), "Alle lover noget. Vi tæller, hvad der kom" (A, til LinkedIn). Næste: kritiker mod slop-listen, skitser side om side til Jesper, derefter mockup af forsidens top + velkomst + evt. LinkedIn-tekst (begge sprog).
 
 ## Venter på dato
 - [ ] **ca. 2/12 (forfalden, ikke gjort pr. 10/12):** besøg fra "Mailen" på dashboardet. 25/11: 0 besøg 18-25/11 (før 12 besøg 16/10-17/11; ?ref=mail-links tjekket rigtige). Samtidig tilmeldte (26/11: 3, EN 3, DA 0, 1 afmeldt; uændret siden 11/11).
