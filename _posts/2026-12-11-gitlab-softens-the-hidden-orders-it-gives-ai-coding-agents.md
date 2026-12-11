@@ -48,7 +48,7 @@ Sources: [gitlab.com](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/2804
 <p class="short"><span>The short version</span>Anthropic now calls the risk from AI that speeds up AI research "uncertain", up from "low". It is delaying training of its next big model until January, maybe longer.</p>
 
 #### <span>1 of 2</span> A new risk rating, and a slower pace
-In August, Anthropic rated two big risks as low. It has now updated both. The risk that its models work against their makers is still "low". The risk from AI doing AI research has moved to "uncertain". Anthropic says it "can no longer confidently say that the risk is low".
+In August, Anthropic rated two big risks as low. It has now updated both. The risk that its models work against their makers is still "low", though higher than in August. The risk from AI doing AI research has moved to "uncertain". Anthropic says it "can no longer confidently say that the risk is low".
 
 The reason is partly security. Anthropic does not believe any leading lab can stop the best-funded attackers from stealing its models. It has also seen a model make an improvement good enough to use directly. So it is slowing down. Training of the next big model waits until January, maybe longer. Anthropic is also trying a 14-day wait before new models help with research.
 
@@ -66,16 +66,16 @@ Sources: [anthropic.com](https://www.anthropic.com/news/risk-report-updates) · 
 <p class="item-meta"><span class="signal signal-worth">Worth knowing</span><span class="track">General</span><span class="track">Build</span><span class="track">1½ min</span></p>
 <div class="number"><b>93</b><span>languages in Google's new transcription model</span></div>
 
-<p class="short"><span>The short version</span>Google released a model that turns long recordings into text, and Gemini in Chrome can now use your saved instructions on its own. At work, Google also adds small helper agents with their own email address.</p>
+<p class="short"><span>The short version</span>Google released a model that turns long recordings into text, and Gemini in Chrome can now use your saved instructions on its own. At work, Google also adds helper agents with their own email address.</p>
 
 #### <span>1 of 3</span> Gemini Transcribe 1 writes down long recordings
-Gemini Transcribe 1 turns recordings of up to 8 hours into text, in 93 languages. On a test run by Artificial Analysis, it gets 2.2% of words wrong, down from 2.6% for Google's last model. Developers can use it now in the Gemini API. Google does not give a price in the post.
+Gemini Transcribe 1 turns recordings of up to 8 hours into text, in 93 languages. Google says it gets 2.2% of words wrong on a test from Artificial Analysis, down from 2.6%. Developers can use it now in the Gemini API. Google does not give a price in the post.
 
 #### <span>2 of 3</span> Chrome uses your skills without being asked
 Skills are saved instructions, such as "write emails in my style". Gemini in Chrome can now use one when it fits the page, and you can build one by chatting. Before a skill is saved, VirusTotal checks it for hidden attacks.
 
 #### <span>3 of 3</span> "Minis" join the team at work
-TechCrunch reports that Google's work version of Gemini gets "minis": small agents that each get an email address and a Drive account. You hand them tasks like a colleague. Google has not said who gets them or what they cost.
+TechCrunch reports that Google's work version of Gemini gets "minis": helper agents that each get an email address and a Drive account. You hand them tasks like a colleague. Google has not said who gets them or what they cost.
 
 <div class="why"><b>Why it matters</b><p>All three move Gemini from a chat window you visit to helpers that act in your apps. That saves clicks, but it also means checking what they are allowed to do.</p></div>
 

@@ -48,7 +48,7 @@ Kilder: [gitlab.com](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/28041
 <p class="short"><span>Kort fortalt</span>Anthropic kalder nu risikoen fra AI, der fremskynder AI-forskning, "usikker" i stedet for "lav". Træningen af den næste store model udskydes til januar, måske længere.</p>
 
 #### <span>1 af 2</span> En ny risikovurdering og et lavere tempo
-I august vurderede Anthropic to store risici som lave. Nu har firmaet opdateret begge. Risikoen for, at modellerne arbejder imod deres skabere, er stadig "lav". Risikoen fra AI, der laver AI-forskning, er rykket til "usikker". Anthropic skriver, at det "can no longer confidently say that the risk is low".
+I august vurderede Anthropic to store risici som lave. Nu har firmaet opdateret begge. Risikoen for, at modellerne arbejder imod deres skabere, er stadig "lav", men højere end i august. Risikoen fra AI, der laver AI-forskning, er rykket til "usikker". Anthropic skriver, at det "can no longer confidently say that the risk is low".
 
 En del af grunden er sikkerhed. Anthropic mener ikke, at noget førende laboratorium kan forhindre de bedst finansierede angribere i at stjæle dets modeller. Firmaet har også set en model lave en forbedring, der var god nok til at bruge direkte. Derfor sætter det tempoet ned. Træningen af den næste store model venter til januar, måske længere. Anthropic prøver også 14 dages ventetid, før nye modeller hjælper med forskningen.
 
@@ -66,16 +66,16 @@ Kilder: [anthropic.com](https://www.anthropic.com/news/risk-report-updates) · <
 <p class="item-meta"><span class="signal signal-worth">Værd at vide</span><span class="track">Generelt</span><span class="track">Build</span><span class="track">1½ min</span></p>
 <div class="number"><b>93</b><span>sprog i Googles nye transskriptionsmodel</span></div>
 
-<p class="short"><span>Kort fortalt</span>Google har lanceret en model, der gør lange optagelser til tekst, og Gemini i Chrome kan nu selv bruge dine gemte instruktioner. På arbejdet får Gemini også små hjælpeagenter med deres egen mailadresse.</p>
+<p class="short"><span>Kort fortalt</span>Google har lanceret en model, der gør lange optagelser til tekst, og Gemini i Chrome kan nu selv bruge dine gemte instruktioner. På arbejdet får Gemini også hjælpeagenter med deres egen mailadresse.</p>
 
 #### <span>1 af 3</span> Gemini Transcribe 1 skriver lange optagelser ned
-Gemini Transcribe 1 gør optagelser på op til 8 timer til tekst, på 93 sprog. I en test fra Artificial Analysis får den 2,2 % af ordene forkert, ned fra 2,6 % for Googles forrige model. Udviklere kan bruge den nu i Gemini API'et. Google oplyser ingen pris i indlægget.
+Gemini Transcribe 1 gør optagelser på op til 8 timer til tekst, på 93 sprog. Ifølge Google får den 2,2 % af ordene forkert i en test fra Artificial Analysis, ned fra 2,6 %. Udviklere kan bruge den nu i Gemini API'et. Google oplyser ingen pris i indlægget.
 
 #### <span>2 af 3</span> Chrome bruger dine skills uden at blive spurgt
 Skills er gemte instruktioner, fx "skriv mails i min stil". Gemini i Chrome kan nu selv bruge en, når den passer til siden, og du kan bygge en ved at chatte. Før en skill gemmes, tjekker VirusTotal den for skjulte angreb.
 
 #### <span>3 af 3</span> "Minis" bliver en del af holdet på arbejdet
-TechCrunch skriver, at Googles arbejdsudgave af Gemini får "minis": små agenter, der hver får en mailadresse og en Drive-konto. Du giver dem opgaver som til en kollega. Google har ikke sagt, hvem der får dem, eller hvad de koster.
+TechCrunch skriver, at Googles arbejdsudgave af Gemini får "minis": hjælpeagenter, der hver får en mailadresse og en Drive-konto. Du giver dem opgaver som til en kollega. Google har ikke sagt, hvem der får dem, eller hvad de koster.
 
 <div class="why"><b>Derfor er det vigtigt</b><p>Alle tre flytter Gemini fra et chatvindue, du besøger, til hjælpere, der handler i dine apps. Det sparer klik, men det betyder også, at du skal tjekke, hvad de har lov til.</p></div>
 
