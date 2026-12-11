@@ -61,12 +61,12 @@
   promised_on: 2026-11-05
   promised_source: https://www.microsoft.com/en-us/copilot/blog/2026/11/05/bringing-claude-models-in-microsoft-copilot-into-the-eu-data-boundary/
   deadline: 2026-12-31
-  status: not_yet
-  status_on: 2026-11-09
+  status: partial
+  status_on: 2026-12-09
   status_source: https://www.microsoft.com/en-us/copilot/blog/2026/11/05/bringing-claude-models-in-microsoft-copilot-into-the-eu-data-boundary/
   note:
-    en: "Claude stays off by default for EU organizations until an admin turns it on."
-    da: "Claude er slået fra som standard for organisationer i EU, indtil en administrator slår den til."
+    en: "Since 9 December, Claude models in Copilot are hosted in the EU, starting with Opus 5.5 and Sonnet 5.5; the post does not yet say this covers all Copilot experiences."
+    da: "Siden 9. december er Claude-modeller i Copilot hostet i EU, først Opus 5.5 og Sonnet 5.5; indlægget siger endnu ikke, at det gælder hele Copilot."
   issues:
     - { date: 2026-11-09, anchor: claude-copilot-eu }
 
