@@ -18,7 +18,7 @@ A language model writes by picking words that are likely to come next. It has no
 
 > **Think of it like this:** a student on a multiple-choice exam who does not know the answer. A blank answer gives zero points, while a guess might be right. So the student guesses, and over many questions, guessing looks better on the scoreboard.
 
-OpenAI argues that this is a big part of the problem. Many tests only count correct answers. A model that guesses can then beat a model that honestly says it is unsure. Some newer tests therefore give a penalty for confident wrong answers and count "I don't know" as better than a wrong guess.
+OpenAI argues that this is a big part of the problem. Many tests only count correct answers. A model that guesses can then beat a model that honestly says it is unsure. OpenAI suggests tests that punish confident wrong answers more than honest doubt.
 
 That is why outside testers now measure how often a model makes something up instead of saying it does not know. Two models can be equally smart on paper and still differ a lot on that point.
 

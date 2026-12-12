@@ -3,20 +3,19 @@ title: "OpenAI lancerer GPT-6.3 Astra til samme pris som før"
 summary: "OpenAIs nye topmodel scorer tæt på de bedste konkurrenter i kodetests til en brøkdel af prisen pr. opgave, og ChatGPT-brugere får tre gange så meget brug. Desuden: et populært Python-bibliotek har sikkerhedshuller uden rettelse, Copilot lader modellen skrive små programmer, Nvidias plan mod chipsmugling, TensorFlow får ikke flere nye funktioner, en hurtig åben kodemodel, og hvorfor sikkerhedstjek overser skadelige forespørgsler på afrikanske sprog."
 date: 2026-12-12 07:00:00 +0100
 reviewed: false
-checked: false
-control: pending
+checked: true
 minutes: 7
 explained: { main: "hallucination", from: 1, more: ["cve", "reasoning-model"] }
 today:
   - { t: "OpenAI har lanceret GPT-6.3 Astra: billigere pr. opgave, samme pris pr. ord.", why: "ChatGPT-brugere og udviklere, der betaler for kodeagenter." }
   - { t: "orjson, et Python-bibliotek med 8 millioner downloads om dagen, har sikkerhedshuller uden rettelse.", why: "Alle, der kører Python-apps, også mange AI-værktøjer." }
   - { t: "Copilot kan nu lade modellen skrive et lille program, der bruger mange værktøjer på én gang.", why: "Udviklere, der vil have hurtigere og billigere agenter." }
-  - { t: "Nvidia vil beholde ejerskabet af de systemer, det sælger, for at stoppe chipsmugling.", why: "Alle, der følger kampen om AI-chips og Kina." }
+  - { t: "Nvidia vil selv eje de systemer, det leverer, for at stoppe chipsmugling.", why: "Alle, der følger kampen om AI-chips og Kina." }
   - { t: "Google retter fremover kun kritiske fejl i TensorFlow.", why: "Teams, der stadig bygger på TensorFlow." }
 other_lang_url: /2026/12/12/
 items:
   - { n: 1, anchor: "gpt-6-3-astra", signal: big, tracks: [build, general], min: 1.5, source: official, number: "4,40 dollar", number_label: "pr. kodeopgave for Astra i OpenAIs egen test", topic: model, why: "Prisen pr. ord er den samme, men hver færdig opgave bliver meget billigere, fordi modellen bruger færre ord." }
-  - { n: 2, anchor: "orjson-unpatched", signal: big, tracks: [build], min: 1.5, source: official, number: "8 millioner", number_label: "downloads af orjson om dagen", topic: security, why: "Et lille bibliotek dybt inde i din app kan være det svage punkt, også selvom du aldrig selv valgte det.", do: "Tjek, om dine Python-projekter bruger orjson, og planlæg et skift til json, jiter eller meteorjson." }
+  - { n: 2, anchor: "orjson-unpatched", signal: big, tracks: [build], min: 1.5, source: official, number: "8 millioner", number_label: "downloads af orjson om dagen", topic: security, why: "Et lille bibliotek dybt inde i din app kan være det svage punkt, også selvom du aldrig selv valgte det.", do: "Tjek, om dine Python-projekter bruger orjson, og planlæg et skift til json eller jiter." }
   - { n: 3, anchor: "copilot-programs", signal: worth, tracks: [build], min: 1, source: official, topic: code, why: "Agenter bliver hurtigere og billigere, når modellen skriver planen én gang i stedet for at spørge efter hvert trin.", do: "Slå programmatic tool calling til i Copilots indstillinger, og prøv det på en opgave med mange trin." }
   - { n: 4, anchor: "nvidia-diversion", signal: worth, tracks: [general], min: 1, source: reported, topic: chips, why: "Eksportregler flytter fra tolden til chipsælgeren, som nu skal kende hver eneste bruger." }
   - { n: 5, anchor: "tensorflow-maintenance", signal: quick, tracks: [build], min: 1, source: official, topic: code, why: "Et framework, der kun får fejlrettelser, sakker langsomt bagud, så nye projekter bør starte et andet sted." }
@@ -57,7 +56,7 @@ Fangsten: der findes ingen rettelse. Vedligeholderen svarede én gang i august o
 
 <div class="why"><b>Derfor er det vigtigt</b><p>Det er som at finde en defekt lås, som tusindvis af bygherrer har sat i deres huse, mens låsefabrikken ikke længere tager telefonen. Du kan bruge orjson uden nogensinde selv at have valgt det.</p></div>
 
-<p class="todo"><b>Gør dette:</b> Tjek, om dine Python-projekter bruger orjson, direkte eller gennem andre pakker. Planlæg et skift til Pythons egen json, til jiter eller til meteorjson. Det er en kopi, som Trail of Bits retter fejl i frem til 31. maj 2027.</p>
+<p class="todo"><b>Gør dette:</b> Tjek, om dine Python-projekter bruger orjson, direkte eller gennem andre pakker. Planlæg et skift til Pythons egen json eller til jiter. Indtil da er meteorjson en kopi, som Trail of Bits retter fejl i frem til 31. maj 2027.</p>
 
 Kilder: [blog.trailofbits.com](https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/) · <span class="tag tag-official">Officiel</span> · [simonwillison.net](https://simonwillison.net/2026/Dec/11/) · <span class="tag tag-reported">Rapporteret</span>
 {: .sources}
@@ -83,11 +82,11 @@ Kilde: [github.blog](https://blog.github.com/changelog/2026-12-10-programmatic-t
 ### 4. Nvidia vil beholde ejerskabet af sine systemer for at stoppe chipsmugling {#nvidia-diversion}
 <p class="item-meta"><span class="signal signal-worth">Værd at vide</span><span class="track">Generelt</span><span class="track">1 min</span></p>
 
-<p class="short"><span>Kort fortalt</span>Nvidia har fortalt amerikanske politikere, at firmaet vil sælge hele systemer, som det selv bliver ved med at eje, og tjekke hvem der bruger dem. Politikerne var ikke imponerede.</p>
+<p class="short"><span>Kort fortalt</span>Nvidia har fortalt amerikanske politikere, at firmaet vil levere hele systemer, som det selv bliver ved med at eje, og tjekke hvem der bruger dem. Politikerne virkede ikke imponerede.</p>
 
-USA forbyder salg af Nvidias bedste AI-chips til Kina. Alligevel blev de nyeste Blackwell-chips efter sigende fundet i et datacenter i Shanghai. Den amerikanske regering mistænker et cloudfirma i Singapore, Megaspeed, for at have sendt dem videre.
+Amerikanske eksportregler holder Nvidias nyeste Blackwell-chips ude af Kina. Alligevel blev nogle af dem efter sigende fundet i et datacenter i Shanghai. Den amerikanske regering mistænker et cloudfirma i Singapore, Megaspeed, for at have sendt dem videre.
 
-Torsdag talte Nvidias topchef, Jensen Huang, ved en lukket høring i Repræsentanternes Hus, efter at have lagt en plan frem. Nvidia vil sælge hele systemer til cloududbydere og selv beholde ejerskabet. Udbyderne skal oplyse hver eneste bruger og have amerikanske licenser, hvor det kræves. Nvidia vil også selv inspicere systemerne. "A cloud provider cannot resell systems it does not own," sagde Huang.
+Torsdag talte Nvidias topchef, Jensen Huang, ved en hemmeligstemplet høring i Repræsentanternes Hus, efter at have lagt en plan frem. Nvidia vil levere hele systemer til cloududbydere og selv beholde ejerskabet. Udbyderne skal oplyse hver eneste bruger og have amerikanske licenser, hvor det kræves. Nvidia vil også selv inspicere systemerne. "A cloud provider cannot resell systems it does not own," sagde Huang.
 
 Fangsten: en politiker sagde bagefter, at han ikke vidste, om det var "criminal activity or just incredible negligence". En senator vil have Huang tilbage i januar.
 

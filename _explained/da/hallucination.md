@@ -18,7 +18,7 @@ En sprogmodel skriver ved at vælge de ord, der sandsynligvis kommer bagefter. D
 
 > **Tænk på det sådan her:** en elev til en multiple choice-prøve, der ikke kender svaret. Et blankt svar giver nul point, mens et gæt måske er rigtigt. Så eleven gætter, og over mange spørgsmål ser gætteriet bedre ud på resultattavlen.
 
-OpenAI mener, at det er en stor del af problemet. Mange tests tæller kun rigtige svar. En model, der gætter, kan så slå en model, der ærligt siger, at den er usikker. Nogle nyere tests giver derfor strafpoint for sikre, forkerte svar og regner "det ved jeg ikke" for bedre end et forkert gæt.
+OpenAI mener, at det er en stor del af problemet. Mange tests tæller kun rigtige svar. En model, der gætter, kan så slå en model, der ærligt siger, at den er usikker. OpenAI foreslår tests, der straffer sikre, forkerte svar hårdere end ærlig tvivl.
 
 Derfor måler testere udefra nu, hvor ofte en model finder på noget i stedet for at sige, at den ikke ved det. To modeller kan være lige kloge på papiret og alligevel være meget forskellige på det punkt.
 

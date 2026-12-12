@@ -3,20 +3,19 @@ title: "OpenAI releases GPT-6.3 Astra at the same price as before"
 summary: "OpenAI's new flagship model scores close to the best rivals on coding tests at a fraction of the cost per task, and ChatGPT users get three times as much use. Also: a popular Python library has unpatched holes, Copilot lets the model write small programs, Nvidia's plan against chip smuggling, TensorFlow stops getting new features, a fast open coding model, and why safety checks miss harm in African languages."
 date: 2026-12-12 07:00:00 +0100
 reviewed: false
-checked: false
-control: pending
+checked: true
 minutes: 7
 explained: { main: "hallucination", from: 1, more: ["cve", "reasoning-model"] }
 today:
   - { t: "OpenAI released GPT-6.3 Astra: cheaper per task, same price per word.", why: "ChatGPT users and developers who pay for coding agents." }
   - { t: "orjson, a Python library downloaded 8 million times a day, has unpatched security holes.", why: "Anyone who runs Python apps, including many AI tools." }
   - { t: "Copilot can now let the model write a small program to run many tools at once.", why: "Developers who want faster, cheaper agent runs." }
-  - { t: "Nvidia says it will keep ownership of the systems it sells to stop chip smuggling.", why: "Anyone who follows the fight over AI chips and China." }
+  - { t: "Nvidia says it will keep owning the systems it supplies, to stop chip smuggling.", why: "Anyone who follows the fight over AI chips and China." }
   - { t: "Google will only fix critical bugs in TensorFlow from now on.", why: "Teams that still build on TensorFlow." }
 other_lang_url: /da/2026/12/12/
 items:
   - { n: 1, anchor: "gpt-6-3-astra", signal: big, tracks: [build, general], min: 1.5, source: official, number: "$4.40", number_label: "per coding task for Astra, in OpenAI's own test", topic: model, why: "The price per word stays the same, but each finished task gets much cheaper because the model uses fewer words." }
-  - { n: 2, anchor: "orjson-unpatched", signal: big, tracks: [build], min: 1.5, source: official, number: "8 million", number_label: "downloads of orjson per day", topic: security, why: "A small library deep inside your app can be the weak spot, even if you never chose it yourself.", do: "Check if your Python projects use orjson, and plan a move to json, jiter or meteorjson." }
+  - { n: 2, anchor: "orjson-unpatched", signal: big, tracks: [build], min: 1.5, source: official, number: "8 million", number_label: "downloads of orjson per day", topic: security, why: "A small library deep inside your app can be the weak spot, even if you never chose it yourself.", do: "Check if your Python projects use orjson, and plan a move to json or jiter." }
   - { n: 3, anchor: "copilot-programs", signal: worth, tracks: [build], min: 1, source: official, topic: code, why: "Agents get faster and cheaper when the model writes the plan once instead of asking after every step.", do: "Turn on programmatic tool calling in Copilot's settings and compare a multi-step task." }
   - { n: 4, anchor: "nvidia-diversion", signal: worth, tracks: [general], min: 1, source: reported, topic: chips, why: "Export rules are moving from customs to the chip seller, who now has to know every user." }
   - { n: 5, anchor: "tensorflow-maintenance", signal: quick, tracks: [build], min: 1, source: official, topic: code, why: "A framework that only gets bug fixes slowly falls behind, so new projects should start elsewhere." }
@@ -57,7 +56,7 @@ The catch: there is no patch. The maintainer replied once in August and has been
 
 <div class="why"><b>Why it matters</b><p>It is like finding a faulty lock that thousands of builders put in their houses, while the lock maker no longer answers the phone. You may use orjson without ever having chosen it.</p></div>
 
-<p class="todo"><b>Do this:</b> Check if your Python projects use orjson, directly or through other packages. Plan a move to Python's own json, to jiter, or to meteorjson, a copy that Trail of Bits will patch until 31 May 2027.</p>
+<p class="todo"><b>Do this:</b> Check if your Python projects use orjson, directly or through other packages. Plan a move to Python's own json or to jiter. For now, meteorjson is a copy that Trail of Bits will patch until 31 May 2027.</p>
 
 Source: [blog.trailofbits.com](https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/) · <span class="tag tag-official">Official</span> · [simonwillison.net](https://simonwillison.net/2026/Dec/11/) · <span class="tag tag-reported">Reported</span>
 {: .sources}
@@ -83,11 +82,11 @@ Source: [github.blog](https://blog.github.com/changelog/2026-12-10-programmatic-
 ### 4. Nvidia says it will keep owning its systems to stop chip smuggling {#nvidia-diversion}
 <p class="item-meta"><span class="signal signal-worth">Worth knowing</span><span class="track">General</span><span class="track">1 min</span></p>
 
-<p class="short"><span>The short version</span>Nvidia told US lawmakers it will sell whole systems that it keeps owning, and check who uses them. Lawmakers were not impressed.</p>
+<p class="short"><span>The short version</span>Nvidia told US lawmakers it will supply whole systems that it keeps owning, and check who uses them. Lawmakers did not seem impressed.</p>
 
-The US bans sales of Nvidia's best AI chips to China. Even so, its newest Blackwell chips were reportedly found in a data center in Shanghai. The US government suspects a cloud company in Singapore, Megaspeed, of passing them on.
+US export rules keep Nvidia's newest Blackwell chips out of China. Even so, some were reportedly found in a data center in Shanghai. The US government suspects a cloud company in Singapore, Megaspeed, of passing them on.
 
-On Thursday, Nvidia's CEO Jensen Huang spoke to a closed hearing in the House of Representatives, after laying out a plan. Nvidia will sell complete systems to cloud providers and keep owning them. The providers must name every user and get US licenses where needed. Nvidia will also inspect the systems in person. "A cloud provider cannot resell systems it does not own," Huang said.
+On Thursday, Nvidia's CEO Jensen Huang spoke at a classified hearing in the House of Representatives, after laying out a plan. Nvidia will supply complete systems to cloud providers and keep owning them. The providers must name every user and get US licenses where needed. Nvidia will also inspect the systems in person. "A cloud provider cannot resell systems it does not own," Huang said.
 
 The catch: one lawmaker said afterwards he did not know if it was "criminal activity or just incredible negligence". A senator wants Huang back in January.
 
