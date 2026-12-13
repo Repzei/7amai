@@ -3,8 +3,7 @@ title: "OpenAI says its AI proved the Riemann hypothesis, and computer checks pa
 summary: "OpenAI posted AI-written papers that claim proofs of the Riemann hypothesis and the abc conjecture, and an outside computer check says the formal proofs pass. Also: Home Assistant rushes a fix for the orjson holes, Copilot gets fast yes-or-no models, OpenAI misses sales targets and closes self-serve fine-tuning, Qwen4 fine-tuning on free graphics cards, and an agent that plans in hidden notes."
 date: 2026-12-13 07:00:00 +0100
 reviewed: false
-checked: false
-control: pending
+checked: true
 minutes: 7
 explained: { main: "proof-assistant", from: 1, more: ["riemann-hypothesis", "fine-tuning"] }
 today:
@@ -19,7 +18,7 @@ items:
   - { n: 3, anchor: "copilot-decision-models", signal: worth, tracks: [build], min: 1, source: official, topic: agent, why: "Small routing questions no longer need a full chat turn, so agents can make many quick choices.", do: "Try copilot -p --decision on a yes-or-no question in one of your scripts." }
   - { n: 4, anchor: "openai-sales-api", signal: worth, tracks: [build, general], min: 1.5, source: reported, number: "42%", number_label: "below target for OpenAI's business sales in November, WSJ reports", topic: business, why: "Building on one lab's models means living with its business plans and its shutdown dates.", do: "Save fine-tuning job records, checkpoints and file IDs before Tuesday 15 December." }
   - { n: 5, anchor: "unsloth-qwen4-kaggle", signal: worth, tracks: [build], min: 1, source: official, topic: open, why: "Teaching a strong open model your own data no longer needs rented hardware.", do: "Update to Unsloth v0.1.934-beta and try Qwen4 training in a free Kaggle notebook.", tiles: [{ n: "8.8 seconds", t: "per training step on 22 GB cards, down from 12.6" }] }
-  - { n: 6, anchor: "plar-hidden-planning", signal: worth, tracks: [general], min: 1, source: official, topic: research, why: "Agents that plan in short hidden notes can be cheaper and still smarter than ones that write everything out.", bars: { title: "Hard unseen puzzles solved", max: 100, rows: [{ l: "Hidden notes", v: 60, t: "60%", hl: true }, { l: "No reasoning", v: 49, t: "49%" }, { l: "Written out", v: 32, t: "32%" }] } }
+  - { n: 6, anchor: "plar-hidden-planning", signal: worth, tracks: [general], min: 1, source: official, topic: research, why: "Agents that plan in short hidden notes can be cheaper and still smarter than ones that write everything out.", bars: { title: "Hard unseen puzzles solved", max: 100, rows: [{ l: "Hidden notes", v: 60, t: "60%", hl: true }, { l: "Moves only", v: 49, t: "49%" }, { l: "Written out", v: 32, t: "32%" }] } }
 ---
 
 ### 1. OpenAI says its AI proved the Riemann hypothesis, and computer checks pass {#openai-riemann-abc}
@@ -86,7 +85,7 @@ Source: [github.blog](https://blog.github.com/changelog/2026-12-12-decision-mode
 <p class="short"><span>The short version</span>OpenAI missed most of its November sales targets, the Wall Street Journal reports. Separately, its API switched off GPT-5 and o3, and self-serve fine-tuning closes on Tuesday.</p>
 
 #### <span>1 of 2</span> Sales grow slower than planned
-Last Monday we wrote that OpenAI's revenue had stalled. Now the WSJ, as summarised by TechCrunch, adds details: sales to businesses came in 42% below target in November. Spending by big customers such as GitHub and Jane Street fell sharply. Earlier price cuts and a weak welcome for GPT-6.2 are named as causes. "Clearly, there was stuff people didn't like about 6.2," Sam Altman said. OpenAI is counting on GPT-6.3 Astra, released on Friday.
+Last Monday we wrote that OpenAI's revenue had stalled. Now the WSJ, as summarised by TechCrunch, adds details: sales to businesses came in 42% below target in November. Spending by big customers such as GitHub and Jane Street fell sharply. Earlier price cuts and a weak welcome for GPT-6.2 are named as possible reasons. "Clearly, there was stuff people didn't like about 6.2," Sam Altman said. OpenAI reportedly hopes GPT-6.3 Astra, released on Friday, can turn things around.
 
 #### <span>2 of 2</span> Old models switched off, fine-tuning closes
 On Friday, OpenAI's API stopped serving GPT-5, o3 and their smaller and pro versions. OpenAI announced this in June and points to the GPT-6 family instead. On Tuesday 15 December, self-serve fine-tuning (see Explained) stops taking new jobs. After that, you cannot see job status or history. Models you already trained keep working until their base model shuts down.
@@ -109,7 +108,7 @@ Sources: [techcrunch.com](https://techcrunch.com/2026/12/12/openai-reportedly-se
 
 Fine-tuning a model this size usually means renting a big graphics card.
 
-Unsloth's new beta moves parts of the model out of the graphics card's memory when it gets full. That lets Qwen4 train on Kaggle's two free T4 cards. Training also got faster: a step on 22 GB cards now takes 8.8 seconds, down from 12.6.
+With Unsloth's new beta, Qwen4 trains on Kaggle's two free T4 cards instead of crashing. Training also got faster. On 22 GB cards, spare memory now holds parts of the model that used to stream from normal memory. A step takes 8.8 seconds, down from 12.6.
 
 The catch: these are beta releases, and the speed numbers are Unsloth's own.
 

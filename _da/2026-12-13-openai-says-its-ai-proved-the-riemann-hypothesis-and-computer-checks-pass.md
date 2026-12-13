@@ -3,8 +3,7 @@ title: "OpenAI siger, at dets AI har bevist Riemann-hypotesen, og computertjek b
 summary: "OpenAI har lagt artikler skrevet af AI ud, der hævder at bevise Riemann-hypotesen og abc-formodningen, og et tjek udefra siger, at de formelle beviser består. Desuden: Home Assistant skynder sig at lukke orjson-hullerne, Copilot får hurtige ja-nej-modeller, OpenAI misser sine salgsmål og lukker for fine-tuning, Qwen4-træning på gratis grafikkort, og en agent der planlægger i skjulte noter."
 date: 2026-12-13 07:00:00 +0100
 reviewed: false
-checked: false
-control: pending
+checked: true
 minutes: 7
 explained: { main: "proof-assistant", from: 1, more: ["riemann-hypothesis", "fine-tuning"] }
 today:
@@ -86,7 +85,7 @@ Kilde: [github.blog](https://blog.github.com/changelog/2026-12-12-decision-model
 <p class="short"><span>Kort fortalt</span>OpenAI missede de fleste af sine salgsmål i november, skriver Wall Street Journal. Samtidig har selskabets API slukket GPT-5 og o3, og fine-tuning på egen hånd lukker tirsdag.</p>
 
 #### <span>1 af 2</span> Salget vokser langsommere end planlagt
-I mandags skrev vi, at OpenAIs omsætning var gået i stå. Nu kommer WSJ, gengivet af TechCrunch, med flere detaljer: salget til virksomheder lå 42 % under målet i november. Store kunder som GitHub og Jane Street brugte langt færre penge. Tidligere prisfald og en lunken modtagelse af GPT-6.2 nævnes som årsager. "Clearly, there was stuff people didn't like about 6.2," sagde Sam Altman. OpenAI satser på GPT-6.3 Astra, der kom fredag.
+I mandags skrev vi, at OpenAIs omsætning var gået i stå. Nu kommer WSJ, gengivet af TechCrunch, med flere detaljer: salget til virksomheder lå 42 % under målet i november. Store kunder som GitHub og Jane Street brugte langt færre penge. Tidligere prisfald og en lunken modtagelse af GPT-6.2 nævnes som mulige årsager. "Clearly, there was stuff people didn't like about 6.2," sagde Sam Altman. OpenAI håber efter sigende, at GPT-6.3 Astra, der kom fredag, kan vende udviklingen.
 
 #### <span>2 af 2</span> Gamle modeller slukket, fine-tuning lukker
 Fredag holdt OpenAIs API op med at køre GPT-5, o3 og deres mindre udgaver og pro-udgaver. OpenAI meldte det ud i juni og peger i stedet på GPT-6-familien. Tirsdag 15. december holder fine-tuning på egen hånd (se Forklaret) op med at tage nye jobs. Derefter kan du ikke se status eller historik for dine jobs. Modeller, du allerede har trænet, virker, indtil deres grundmodel lukker.
@@ -109,7 +108,7 @@ Kilder: [techcrunch.com](https://techcrunch.com/2026/12/12/openai-reportedly-see
 
 At fine-tune en model af den størrelse kræver normalt, at man lejer et stort grafikkort.
 
-Unsloths nye beta flytter dele af modellen ud af grafikkortets hukommelse, når den bliver fuld. Det gør, at Qwen4 kan trænes på Kaggles to gratis T4-kort. Træningen er også blevet hurtigere: et trin på 22 GB-kort tager nu 8,8 sekunder, ned fra 12,6.
+Med Unsloths nye beta kan Qwen4 trænes på Kaggles to gratis T4-kort i stedet for at gå ned. Træningen er også blevet hurtigere. På 22 GB-kort rummer den ledige hukommelse nu dele af modellen, der før blev hentet fra den almindelige hukommelse. Et trin tager 8,8 sekunder, ned fra 12,6.
 
 Fangsten: det er betaudgaver, og hastighedstallene er Unsloths egne.
 
