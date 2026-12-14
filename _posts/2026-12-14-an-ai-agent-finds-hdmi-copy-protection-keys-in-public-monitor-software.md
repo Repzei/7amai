@@ -3,21 +3,20 @@ title: "An AI agent finds HDMI copy-protection keys in public monitor software"
 summary: "A security researcher used an AI agent to find secret HDMI copy-protection keys in public firmware for 303 monitor models, then built a working receiver with them. Also: Tetris slows down AI hacking agents, process plugins can make strong coding models worse, nearly 500,000 Claude users say what they want, Google reportedly pauses work with Mercor, a 3B open model for laptop agents, and faster screen agents."
 date: 2026-12-14 07:00:00 +0100
 reviewed: false
-checked: false
-control: pending
+checked: true
 minutes: 7
 explained: { main: "hdcp", from: 1, more: ["ai-agent", "prompt-injection"] }
 today:
   - { t: "An AI agent found HDMI copy-protection keys in public firmware for 303 monitor models.", why: "Anyone who owns a monitor or streams films." }
   - { t: "Fake Tetris and NetHack games slowed AI hacking agents and doubled their cost.", why: "Security teams facing automated attacks." }
-  - { t: "A process plugin made a strong coding model solve fewer issues at triple the cost.", why: "Developers who stack rules and skills on agents." }
+  - { t: "A process plugin made a strong coding model solve fewer issues at almost triple the cost.", why: "Developers who stack rules and skills on agents." }
   - { t: "Nearly 500,000 Claude users told Anthropic that safer AI is their top wish.", why: "Anyone curious how heavy AI users feel about it." }
   - { t: "Google has reportedly paused work with Mercor, a big supplier of AI training data.", why: "Anyone following the fight over who trains on what." }
 other_lang_url: /da/2026/12/14/
 items:
-  - { n: 1, anchor: "hdcp-keys-firmware", signal: big, tracks: [general, build], min: 1.5, source: official, number: "303", number_label: "monitor models whose public firmware held the leaked keys", topic: security, why: "A lock that is the same in millions of screens is hard to change once its key is out.", steps: { title: "How the keys were found", list: ["Agent checks monitor firmware for tracking", "It spots a hidden HDCP key instead", "Search grows to 814 firmware images", "Agent builds a receiver that decrypts video"] } }
+  - { n: 1, anchor: "hdcp-keys-firmware", signal: big, tracks: [general, build], min: 1.5, source: official, number: "303", number_label: "monitor models whose public firmware held the leaked keys", topic: security, why: "A lock that is the same in millions of screens is hard to change once its key is out.", steps: { title: "How the keys were found", list: ["ChatGPT checks monitor firmware for spying", "It spots a hidden HDCP key instead", "An agent searches 814 firmware images", "The agent builds a receiver that decrypts video"] } }
   - { n: 2, anchor: "tracebit-agent-games", signal: worth, tracks: [general, build], min: 1.5, source: official, topic: agent, why: "An agent that chases every reward can be steered by whatever the defender puts in its path.", tiles: [{ n: "74.2 minutes", t: "average attack time with games, up from 27.6" }] }
-  - { n: 3, anchor: "skills-hurt-strong-models", signal: worth, tracks: [build], min: 1.5, source: reported, topic: code, why: "Instructions written for weaker models can hold back a stronger one, so retest them when you switch.", do: "When you change models, rerun a few real tasks with and without your skills and rules files.", tiles: [{ n: "54.8%", t: "of issues solved by the strong model with the plugin, down from 65.5%" }] }
+  - { n: 3, anchor: "skills-hurt-strong-models", signal: worth, tracks: [build], min: 1.5, source: official, topic: code, why: "Instructions written for weaker models can hold back a stronger one, so retest them when you switch.", do: "When you change models, rerun a few real tasks with and without your skills and rules files.", tiles: [{ n: "54.8%", t: "of issues solved by the strong model with the plugin, down from 65.5%" }] }
   - { n: 4, anchor: "claude-user-survey", signal: worth, tracks: [general], min: 1, source: official, number: "490,074", number_label: "Claude users interviewed in 180 countries", topic: research, why: "People can enjoy what AI does for them and still worry about what it does to everyone else." }
   - { n: 5, anchor: "google-mercor-pause", signal: quick, tracks: [general], min: 1, source: reported, topic: business, why: "The expert data that teaches models has become as contested as the chips they run on." }
   - { n: 6, anchor: "nanbeige-4-3-3b", signal: worth, tracks: [build, europe], min: 1, source: official, topic: local, why: "Agent work that needed a big rented model may soon run privately on your own laptop.", do: "Try the GGUF version in Ollama or LM Studio on a coding task you know well.", tiles: [{ n: "15", t: "on Artificial Analysis' index, where the median small open model scores 4" }] }
@@ -32,7 +31,7 @@ items:
 
 When you stream a film to your screen, HDCP checks that the screen is a licensed device before the video flows (see Explained). Each licensed screen carries a secret key that should never leave it.
 
-Xusheng Li, a researcher at Vector 35, wanted to know if monitors spy on what you watch. He asked ChatGPT to look through some monitor firmware, the software inside the screen.
+Xusheng Li, a security researcher writing on the Binary Ninja blog, wanted to know if monitors spy on what you watch. He asked ChatGPT to look through some monitor firmware, the software inside the screen.
 
 It found no spying. Instead, it spotted an HDCP key with its secret half.
 
@@ -72,7 +71,7 @@ Sources: [agentic.tracebit.com](https://agentic.tracebit.com/agents-play-games/)
 
 Many developers give their coding agents long rule files and skills, such as "write a plan before you code". The idea is that more structure gives better work.
 
-Data scientist Randal Olson ran 42 real issues through Codex with three models, with and without Superpowers. The strongest model solved 65.5% without it and 54.8% with it. Its median cost per issue rose from $0.75 to $2.19.
+Randal Olson, an AI engineer at OpenAI, ran 42 real issues through Codex with three models, with and without Superpowers. The strongest model solved 65.5% without it and 54.8% with it. Its median cost per issue rose from $0.75 to $2.19.
 
 The weakest model went the other way, from 27.4% to 34.5%.
 
@@ -84,7 +83,7 @@ The catch: 42 issues is a small test. Olson does not say which models he used, o
 
 <p class="todo"><b>Do this:</b> When you change models, rerun a few real tasks with and without your skills and rules files.</p>
 
-Sources: [randalolson.com](https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/) · <span class="tag tag-reported">Reported</span> · [ajaychavda.com](https://ajaychavda.com/blog/turn-off-superpowers-frontier-models) · <span class="tag tag-reported">Reported</span>
+Sources: [randalolson.com](https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/) · <span class="tag tag-official">Official</span> · [ajaychavda.com](https://ajaychavda.com/blog/turn-off-superpowers-frontier-models) · <span class="tag tag-official">Official</span>
 {: .sources}
 
 ### 4. Nearly 500,000 Claude users say safer AI is what they want most {#claude-user-survey}
@@ -107,9 +106,9 @@ Sources: [institute.anthropic.com](https://institute.anthropic.com/your-thoughts
 ### 5. Google reportedly pauses work with Mercor, a big AI data supplier {#google-mercor-pause}
 <p class="item-meta"><span class="signal signal-quick">Quick hit</span><span class="track">General</span><span class="track">1 min</span></p>
 
-<p class="short"><span>The short version</span>Google has paused its work with Mercor, a startup that hires experts to write AI training data, Forbes reports. It comes as a rival accuses US data firms of helping Chinese labs.</p>
+<p class="short"><span>The short version</span>Google has paused its work with Mercor, a startup that sells training data for AI, Forbes reports. It comes as a rival accuses US data firms of helping Chinese labs.</p>
 
-AI models learn a lot from answers written by paid experts. Firms like Mercor sell that work to the big labs.
+AI models learn a lot from answers written and labelled by paid people. Firms like Mercor sell that work to the big labs.
 
 Rival Micro1 claims Chinese labs catch up by buying the same expert data from US firms. An anonymous account then accused Mercor of helping them.
 
@@ -127,7 +126,7 @@ Source: [techcrunch.com](https://techcrunch.com/2026/12/12/google-may-have-pause
 ### Nanbeige4.3-3B is a small open model built for agents on a laptop {#nanbeige-4-3-3b}
 <p class="item-meta"><span class="signal signal-worth">Worth knowing</span><span class="track">Build</span><span class="track">Europe</span><span class="track">1 min</span></p>
 
-<p class="short"><span>The short version</span>Nanbeige LLM Lab released a free model with 3 billion parameters for coding agents and tool use. An outside test ranks it first among open models this small.</p>
+<p class="short"><span>The short version</span>Nanbeige LLM Lab released a free model with 3 billion parameters for coding agents and tool use. An outside test puts it far above most open models this small.</p>
 
 Agents that write code or search the web usually need big models in the cloud. Small local models have mostly been too weak.
 

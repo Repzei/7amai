@@ -3,21 +3,20 @@ title: "En AI-agent finder HDMI-kopibeskyttelsens nøgler i skærmes offentlige 
 summary: "En sikkerhedsforsker brugte en AI-agent til at finde hemmelige nøgler til HDMI-kopibeskyttelse i den offentlige firmware til 303 skærmmodeller og byggede en modtager, der virker. Desuden: Tetris sinker AI-hackeragenter, et procesplugin kan gøre stærke kodemodeller dårligere, knap 500.000 Claude-brugere siger, hvad de ønsker sig, Google sætter efter sigende arbejdet med Mercor på pause, en lille åben model til agenter på en bærbar, og hurtigere skærmagenter."
 date: 2026-12-14 07:00:00 +0100
 reviewed: false
-checked: false
-control: pending
+checked: true
 minutes: 7
 explained: { main: "hdcp", from: 1, more: ["ai-agent", "prompt-injection"] }
 today:
   - { t: "En AI-agent fandt HDMI-kopibeskyttelsens nøgler i offentlig firmware til 303 skærmmodeller.", why: "Alle, der ejer en skærm eller streamer film." }
   - { t: "Falske Tetris- og NetHack-spil sinkede AI-hackeragenter og fordoblede deres regning.", why: "Sikkerhedsfolk, der møder automatiske angreb." }
-  - { t: "Et procesplugin fik en stærk kodemodel til at løse færre opgaver til tre gange prisen.", why: "Udviklere, der lægger regler og skills på deres agenter." }
+  - { t: "Et procesplugin fik en stærk kodemodel til at løse færre opgaver til næsten tre gange prisen.", why: "Udviklere, der lægger regler og skills på deres agenter." }
   - { t: "Knap 500.000 Claude-brugere har fortalt Anthropic, at sikrere AI er deres største ønske.", why: "Alle, der er nysgerrige på, hvad flittige AI-brugere mener." }
   - { t: "Google har efter sigende sat arbejdet med Mercor, en stor leverandør af træningsdata, på pause.", why: "Alle, der følger kampen om, hvem der træner på hvad." }
 other_lang_url: /2026/12/14/
 items:
-  - { n: 1, anchor: "hdcp-keys-firmware", signal: big, tracks: [general, build], min: 1.5, source: official, number: "303", number_label: "skærmmodeller, hvis offentlige firmware indeholdt de lækkede nøgler", topic: security, why: "En lås, der er ens i millioner af skærme, er svær at skifte, når nøglen først er ude.", steps: { title: "Sådan blev nøglerne fundet", list: ["Agent tjekker skærmfirmware for overvågning", "Den finder i stedet en skjult HDCP-nøgle", "Søgningen vokser til 814 firmwarefiler", "Agenten bygger en modtager, der dekrypterer video"] } }
+  - { n: 1, anchor: "hdcp-keys-firmware", signal: big, tracks: [general, build], min: 1.5, source: official, number: "303", number_label: "skærmmodeller, hvis offentlige firmware indeholdt de lækkede nøgler", topic: security, why: "En lås, der er ens i millioner af skærme, er svær at skifte, når nøglen først er ude.", steps: { title: "Sådan blev nøglerne fundet", list: ["ChatGPT tjekker skærmfirmware for spionage", "Den finder i stedet en skjult HDCP-nøgle", "En agent gennemsøger 814 firmwarefiler", "Agenten bygger en modtager, der dekrypterer video"] } }
   - { n: 2, anchor: "tracebit-agent-games", signal: worth, tracks: [general, build], min: 1, source: official, topic: agent, why: "En agent, der jagter enhver belønning, kan styres af det, forsvareren lægger i dens vej.", tiles: [{ n: "74,2 minutter", t: "gennemsnitlig angrebstid med spil, op fra 27,6" }] }
-  - { n: 3, anchor: "skills-hurt-strong-models", signal: worth, tracks: [build], min: 1.5, source: reported, topic: code, why: "Instrukser skrevet til svagere modeller kan holde en stærkere tilbage, så test dem igen, når du skifter.", do: "Når du skifter model, så kør nogle rigtige opgaver med og uden dine skills og regelfiler.", tiles: [{ n: "54,8 %", t: "af opgaverne løst af den stærke model med pluginet, ned fra 65,5 %" }] }
+  - { n: 3, anchor: "skills-hurt-strong-models", signal: worth, tracks: [build], min: 1.5, source: official, topic: code, why: "Instrukser skrevet til svagere modeller kan holde en stærkere tilbage, så test dem igen, når du skifter.", do: "Når du skifter model, så kør nogle rigtige opgaver med og uden dine skills og regelfiler.", tiles: [{ n: "54,8 %", t: "af opgaverne løst af den stærke model med pluginet, ned fra 65,5 %" }] }
   - { n: 4, anchor: "claude-user-survey", signal: worth, tracks: [general], min: 1, source: official, number: "490.074", number_label: "Claude-brugere interviewet i 180 lande", topic: research, why: "Man kan godt nyde, hvad AI gør for en selv, og stadig frygte, hvad det gør ved alle andre." }
   - { n: 5, anchor: "google-mercor-pause", signal: quick, tracks: [general], min: 1, source: reported, topic: business, why: "Ekspertdata, der lærer modellerne op, er blevet lige så omstridt som de chips, de kører på." }
   - { n: 6, anchor: "nanbeige-4-3-3b", signal: worth, tracks: [build, europe], min: 1, source: official, topic: local, why: "Agentarbejde, der krævede en stor lejet model, kan snart køre privat på din egen bærbare.", do: "Prøv GGUF-udgaven i Ollama eller LM Studio på en kodeopgave, du kender godt.", tiles: [{ n: "15", t: "på Artificial Analysis' indeks, hvor medianen for små åbne modeller er 4" }] }
@@ -32,7 +31,7 @@ items:
 
 Når du streamer en film til din skærm, tjekker HDCP, at skærmen er en godkendt enhed, før videoen sendes (se Forklaret). Hver godkendt skærm har en hemmelig nøgle, som aldrig må slippe ud.
 
-Xusheng Li, forsker hos Vector 35, ville vide, om skærme udspionerer, hvad du ser. Han bad ChatGPT kigge noget skærmfirmware igennem, altså softwaren inde i skærmen.
+Xusheng Li, en sikkerhedsforsker, der skriver på Binary Ninjas blog, ville vide, om skærme udspionerer, hvad du ser. Han bad ChatGPT kigge noget skærmfirmware igennem, altså softwaren inde i skærmen.
 
 Den fandt ingen spionage. Til gengæld fik den øje på en HDCP-nøgle med dens hemmelige halvdel.
 
@@ -72,7 +71,7 @@ Kilder: [agentic.tracebit.com](https://agentic.tracebit.com/agents-play-games/) 
 
 Mange udviklere giver deres kodeagenter lange regelfiler og skills, fx "skriv en plan, før du koder". Tanken er, at mere struktur giver bedre arbejde.
 
-Dataforskeren Randal Olson kørte 42 rigtige opgaver gennem Codex med tre modeller, med og uden Superpowers. Den stærkeste model løste 65,5 % uden og 54,8 % med. Dens medianpris pr. opgave steg fra 0,75 til 2,19 dollar.
+Randal Olson, AI-ingeniør hos OpenAI, kørte 42 rigtige opgaver gennem Codex med tre modeller, med og uden Superpowers. Den stærkeste model løste 65,5 % uden og 54,8 % med. Dens medianpris pr. opgave steg fra 0,75 til 2,19 dollar.
 
 Den svageste model gik den anden vej, fra 27,4 % til 34,5 %.
 
@@ -84,7 +83,7 @@ Fangsten: 42 opgaver er en lille test. Olson siger ikke, hvilke modeller han bru
 
 <p class="todo"><b>Gør dette:</b> Når du skifter model, så kør nogle rigtige opgaver med og uden dine skills og regelfiler.</p>
 
-Kilder: [randalolson.com](https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/) · <span class="tag tag-reported">Rapporteret</span> · [ajaychavda.com](https://ajaychavda.com/blog/turn-off-superpowers-frontier-models) · <span class="tag tag-reported">Rapporteret</span>
+Kilder: [randalolson.com](https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/) · <span class="tag tag-official">Officiel</span> · [ajaychavda.com](https://ajaychavda.com/blog/turn-off-superpowers-frontier-models) · <span class="tag tag-official">Officiel</span>
 {: .sources}
 
 ### 4. Knap 500.000 Claude-brugere siger, at sikrere AI er deres største ønske {#claude-user-survey}
@@ -107,9 +106,9 @@ Kilder: [institute.anthropic.com](https://institute.anthropic.com/your-thoughts-
 ### 5. Google sætter efter sigende arbejdet med datafirmaet Mercor på pause {#google-mercor-pause}
 <p class="item-meta"><span class="signal signal-quick">Kort nyt</span><span class="track">Generelt</span><span class="track">1 min</span></p>
 
-<p class="short"><span>Kort fortalt</span>Google har sat sit arbejde med Mercor, en startup der hyrer eksperter til at skrive træningsdata til AI, på pause, skriver Forbes. Det sker, mens en konkurrent beskylder amerikanske datafirmaer for at hjælpe kinesiske laboratorier.</p>
+<p class="short"><span>Kort fortalt</span>Google har sat sit arbejde med Mercor, en startup der sælger træningsdata til AI, på pause, skriver Forbes. Det sker, mens en konkurrent beskylder amerikanske datafirmaer for at hjælpe kinesiske laboratorier.</p>
 
-AI-modeller lærer meget af svar skrevet af betalte eksperter. Firmaer som Mercor sælger det arbejde til de store laboratorier.
+AI-modeller lærer meget af svar, som betalte folk skriver og mærker. Firmaer som Mercor sælger det arbejde til de store laboratorier.
 
 Konkurrenten Micro1 hævder, at kinesiske laboratorier indhenter forspringet ved at købe de samme ekspertdata fra amerikanske firmaer. En anonym konto beskyldte derefter Mercor for at hjælpe dem.
 
@@ -127,7 +126,7 @@ Kilde: [techcrunch.com](https://techcrunch.com/2026/12/12/google-may-have-paused
 ### Nanbeige4.3-3B er en lille åben model bygget til agenter på en bærbar {#nanbeige-4-3-3b}
 <p class="item-meta"><span class="signal signal-worth">Værd at vide</span><span class="track">Build</span><span class="track">Europa</span><span class="track">1 min</span></p>
 
-<p class="short"><span>Kort fortalt</span>Nanbeige LLM Lab har udgivet en gratis model med 3 milliarder parametre til kodeagenter og værktøjsbrug. En test udefra placerer den først blandt så små åbne modeller.</p>
+<p class="short"><span>Kort fortalt</span>Nanbeige LLM Lab har udgivet en gratis model med 3 milliarder parametre til kodeagenter og værktøjsbrug. En test udefra placerer den langt over de fleste åbne modeller i samme størrelse.</p>
 
 Agenter, der skriver kode eller søger på nettet, kræver som regel store modeller i skyen. Små lokale modeller har mest været for svage.
 
