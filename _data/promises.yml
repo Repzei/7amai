@@ -44,12 +44,12 @@
   promised_on: 2026-11-12
   promised_source: https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-collections-pre-order/
   deadline: 2026-12-10
-  status: not_yet
-  status_on: 2026-11-13
-  status_source: https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-collections-pre-order/
+  status: delivered
+  status_on: 2026-12-10
+  status_source: https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-on-shelf/
   note:
-    en: "Pre-orders are open; the glasses work only with Google accounts from the US and South Korea."
-    da: "Forudbestilling er åben; brillerne virker kun med Google-konti fra USA og Sydkorea."
+    en: "On sale online and in Gentle Monster and Warby Parker stores from 10 December; Gemini on the glasses is available in the US and Korea."
+    da: "Til salg online og i Gentle Monsters og Warby Parkers butikker fra 10. december; Gemini i brillerne findes i USA og Korea."
   issues:
     - { date: 2026-11-13, anchor: gemini-4-hydrogen }
 
