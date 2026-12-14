@@ -12,6 +12,17 @@ metadata:
 
 Detaljer i [[project-7amai-todo]]; gammel historik i [[project-7amai-todo-arkiv]]. Overskriv denne fil ved hver sessions afslutning.
 
+## 14/12 (cloud-session, pause pga. limit)
+- 1/12-14/12 alle sendt (sent.log, PR 46-59): 14 dage uden hul, LinkedIn-kriteriet opfyldt; lancering tidligst 15/12 (Jespers beslutning).
+- "Historien der sælger 7am AI": Jesper valgte billedsprog-retningen: læseren skal se sig selv med en kop kaffe og læse nyhederne kort. Sælg i billeder, ikke fakta (taglinen ovenover har allerede fakta, så introen behøver ikke gentage 7 min/kl. 7).
+- Jesper: tidligere udkast lød oversat fra engelsk. Danske udkast skrevet på dansk fra start, afventer hans valg:
+  1. "Du er færdig, før kaffen bliver kold. Og så ved du, hvad der rører sig i AI." (anbefalet)
+  2. "Tag den til morgenkaffen. Så har du styr på AI, før arbejdsdagen går i gang."
+  3. "Læs den over morgenkaffen, og vær klædt på, når nogen spørger om AI." (godt til LinkedIn)
+  4. "En kop kaffe, og du har styr på dagens AI-nyheder."
+- Undgå anglicismer: "hvad det betyder for dig", "så ved du, hvad der er sket".
+- Næste: Jesper vælger; skriv engelsk som egen tekst (ikke oversættelse); læg ind i i18n `intro` + `welcome_text` (begge sprog); tjek 375 px lys/mørk; derefter LinkedIn-tekst (vinkel "Vi tæller, hvad der kom" / Leveret eller ej).
+
 ## 10/12 (side-session)
 - 1/12-10/12 alle sendt (PR 46-55, "Sendt"-commits, sent.log). Ingen huller. Ugegrænsen ramte ikke 6-7/12.
 - Ugekvoten 56 % ca. kl. 22 den 10/12, nulstilles man 14/12 kl. 08. Samme tempo giver 100 % ca. sø 13/12: risiko for 13/12 og 14/12.
