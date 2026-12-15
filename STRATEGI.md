@@ -60,8 +60,8 @@ holder ikke ved"; den rene er fremtidssikret. 70'er-solen må bruges til særlig
 - Skrift: Schibsted Grotesk (overskrifter, mærker, tal) og Newsreader (brødtekst).
 - Solorange og guld er kun til mærket, Big deal, officielle kilder og den primære knap.
 
-**One-liner (låst 19. okt. 2026, Jesper):** "Daily AI news you can trust. 7 minutes at 7am."
-Dansk: "Dagens AI-nyheder, du kan stole på. 7 minutter kl. 7." Signatur over den: "7am · 7 days ·
+**One-liner (låst 19. okt. 2026, ændret af Jesper 15. dec. 2026):** "Daily AI news, every story sourced. 7 minutes at 7am."
+Dansk: "Dagens AI-nyheder med kilden ved hver historie. 7 minutter kl. 7." Før 15/12: "Daily AI news you can trust" / "du kan stole på"; ændret, fordi en påstand om tillid lyder som AI-skabelon, mens kilden ved hver historie viser den. Signatur over den: "7am · 7 days ·
 7 minutes" / "Kl. 7 · 7 dage · 7 minutter". Bruges ens overalt: forsidens overskrift, sidens titel og
 beskrivelse i Google (søgeordet "daily AI news" forrest), mailens bundlinje, delekortet, velkomstsider,
 bekræftelsesmailen og profiler på sociale medier. Salgsværdier: tid (7 minutter kl. 7) og vished

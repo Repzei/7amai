@@ -6,7 +6,7 @@ sekunder" og en knap, derefter arkivet. Samme stil som udgaverne (Jesper 12/11, 
 {%- if include.lang == 'da' -%}{%- assign issues = site.da | sort: "date" | reverse -%}{%- else -%}{%- assign issues = site.posts -%}{%- endif -%}
 <section class="intro">
   <p class="kicker">{{ t.kicker }}</p>
-  <h1>{{ t.tagline }}</h1>
+  <h1>{{ t.tagline | replace: ". 7 ", ".<br>7&nbsp;" }}</h1>
   <p>{{ t.intro }}</p>
   <div class="intro-signup">{% include signup.html lang=include.lang %}</div>
 </section>

@@ -37,6 +37,7 @@ Gainfully har sin egen to-do ([[gainfully-todo-liste-status]]); bland dem ikke. 
 - [ ] **Læsertest 23/10, forslag 2-5** (ikke bygget; detaljer i arkivet): 2 fagord-regel (engelsk fagterm + kort forklaring første gang), 3 præcision i redaktørkontrollen, 4 "Hvem skal vide det?"-linje, 5 analogier højst én sætning.
 
 ## Jesper selv
+- [ ] **Deploy workeren** (`npx.cmd wrangler deploy` fra `worker/`): bekræftelsesmailen har den nye one-liner i koden fra 15/12, men er ikke deployet. Ret også one-lineren i profilerne (Bluesky, Threads, LinkedIn).
 - [ ] **Search Console, "Ekskluderet af noindex" (9 sider, rapport 24/11):** klik på rækken og se, hvilke sider det er. Sitemap'et er rent (alle URL'er svarer 200 uden noindex, tjekket 24/11), så de 9 er nok velkomstsider, tynde emnesider eller gamle forside-varianter.
 - [ ] **Alarm-mailen:** kom den kl. 07:30 den 29/11 og 30/11? (Første rigtige prøve; ikke set af Claude.)
 - [ ] **Varemærketjek "7am"** (EUIPO, USPTO, IP Australia): "7am" er et australsk dagligt nyhedspodcast (Schwartz Media 2019, Solstice Media 2025). Ikke juridisk rådgivning.

@@ -15,7 +15,9 @@ Detaljer i [[project-7amai-todo]]; gammel historik i [[project-7amai-todo-arkiv]
 ## 15/12 (cloud-session)
 - 1/12-15/12 alle sendt (sent.log): 15 dage uden hul. LinkedIn kan lanceres nu.
 - Kaffe-linjen valgt af Jesper (kombination af udkast 4 og 1): DA "En kop kaffe, og du har styr på dagens AI-nyheder. Du er færdig, før den bliver kold." EN "One cup of coffee, and you're on top of today's AI news. You'll be done before it gets cold." Lagt i i18n `intro` (hele forsideteksten) og `welcome_text` (+ "Gratis i din indbakke kl. 7 hver morgen." / "Free in your inbox at 7am every day."). Tjekket 375 px lys/mørk, ingen vandret scroll. Committet på branchen claude/funny-lovelace-xvry8e; live først når den er på main.
-- Bemærk: "Gratis" står nu to gange i velkomstboksen (teksten + tilmeldingens småtekst). Ikke ændret.
+- Jesper: siden "lidt for AI-genereret". Designrunde 3 "redaktionel" live 15/12: linjer i stedet for kort, ingen farvede bokse/piller/talcirkler/ikoner på siden, orange kun til knap og læselinje, overskrifter i Schibsted Grotesk (`--font-head`; STRATEGI's oprindelige valg), brødtekst Lexend. Arkivet: dato i venstre kolonne, resumé 2 linjer (forsiden på mobil 23.600 -> 12.000 px). Mailen uændret.
+- Nye tekster (Jesper 15/12): knap "Tilmeld"/"Subscribe", velkomst "Det her er 7am AI"/"This is 7am AI", velkomsttekst uden dobbelt "Gratis". ONE-LINEREN ÆNDRET (var låst 19/10): "Daily AI news, every story sourced. 7 minutes at 7am." / "Dagens AI-nyheder med kilden ved hver historie. 7 minutter kl. 7." Rettet i i18n (tagline, home_title, home_desc), _config, velkomstsider, og-source + assets/og.png (gentegnet), STRATEGI 1.1, worker-bekræftelsesmailen.
+- MANGLER (Jesper): deploy workeren (`npx.cmd wrangler deploy` fra `worker/`), ellers siger bekræftelsesmailen stadig "you can trust". Profiler på Bluesky/Threads/LinkedIn med den gamle one-liner (marketing-projektet). Search Console opdaterer titlen af sig selv.
 - Næste: LinkedIn-tekst (vinkel "Vi tæller, hvad der kom" / Leveret eller ej), begge sprog, med kaffe-linjen.
 
 ## 14/12 (cloud-session, pause pga. limit)
