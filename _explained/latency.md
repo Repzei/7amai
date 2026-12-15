@@ -17,7 +17,7 @@ Latency is the time between when you ask for something and when the answer comes
 
 On the web, latency is the time a request takes to reach a server and return. A first visit to a site is slower, because your computer and the server must first find and greet each other.
 
-> **Think of it like this:** latency is how long you wait for the waiter to come back, not how much food fits on the tray. A bigger tray does not help if every trip to the kitchen is slow.
+> **Think of it like this:** latency is how long you wait for the waiter to come back. How much food fits on the tray is bandwidth. A bigger tray does not help if every trip to the kitchen is slow.
 
 AI adds its own delays on top of the network. A long prompt takes time to read before the first word appears. A long answer takes time to write, and so does any hidden reasoning before it. OpenAI's guide lists one more cause: each model or tool call made one after the other adds another wait.
 

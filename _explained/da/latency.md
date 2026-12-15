@@ -17,9 +17,9 @@ Latency er tiden, fra du beder om noget, til svaret kommer tilbage. Det er en fo
 
 På nettet er latency den tid, en forespørgsel tager om at nå en server og komme tilbage. Første besøg på en side er langsommere, fordi din computer og serveren først skal finde og hilse på hinanden.
 
-> **Tænk på det sådan her:** Latency er, hvor længe du venter på, at tjeneren kommer tilbage, ikke hvor meget mad der kan være på bakken. En større bakke hjælper ikke, hvis hver tur til køkkenet er langsom.
+> **Tænk på det sådan her:** Latency er, hvor længe du venter på, at tjeneren på restauranten kommer tilbage. Hvor meget mad der kan være på bakken, er båndbredde. En større bakke hjælper ikke, hvis hver tur til køkkenet er langsom.
 
-AI lægger sine egne forsinkelser oven i nettets. En lang prompt tager tid at læse, før det første ord dukker op. Et langt svar tager tid at skrive, og det gør skjult ræsonnement før svaret også. OpenAI's guide nævner endnu en årsag: hvert kald til en model eller et værktøj, der sker efter hinanden, giver endnu en ventetid.
+AI lægger sine egne forsinkelser oven i nettets. En lang prompt tager tid at læse, før det første ord dukker op. Et langt svar tager tid at skrive. Det samme gør skjult tænkning, før svaret begynder. OpenAI's guide nævner endnu en årsag: hvert kald til en model eller et værktøj, der sker efter hinanden, giver endnu en ventetid.
 
 Det sidste betyder mest for AI-agenter. En agent, der bruger en computer, kigger på skærmen, beslutter sig, klikker og kigger igen. Tager hver runde et par sekunder, tager en opgave med hundrede klik mange minutter. Det er kortere ventetid pr. runde, der får sådan en agent til at føles hurtig.
 
