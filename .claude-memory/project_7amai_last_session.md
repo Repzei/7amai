@@ -8,9 +8,15 @@ metadata:
   modified: 2026-12-10T21:50:33.140Z
 ---
 
-# 7am AI: handoff (seneste: 10. dec. 2026, statustjek)
+# 7am AI: handoff (seneste: 15. dec. 2026)
 
 Detaljer i [[project-7amai-todo]]; gammel historik i [[project-7amai-todo-arkiv]]. Overskriv denne fil ved hver sessions afslutning.
+
+## 15/12 (cloud-session)
+- 1/12-15/12 alle sendt (sent.log): 15 dage uden hul. LinkedIn kan lanceres nu.
+- Kaffe-linjen valgt af Jesper (kombination af udkast 4 og 1): DA "En kop kaffe, og du har styr på dagens AI-nyheder. Du er færdig, før den bliver kold." EN "One cup of coffee, and you're on top of today's AI news. You'll be done before it gets cold." Lagt i i18n `intro` (hele forsideteksten) og `welcome_text` (+ "Gratis i din indbakke kl. 7 hver morgen." / "Free in your inbox at 7am every day."). Tjekket 375 px lys/mørk, ingen vandret scroll. Committet på branchen claude/funny-lovelace-xvry8e; live først når den er på main.
+- Bemærk: "Gratis" står nu to gange i velkomstboksen (teksten + tilmeldingens småtekst). Ikke ændret.
+- Næste: LinkedIn-tekst (vinkel "Vi tæller, hvad der kom" / Leveret eller ej), begge sprog, med kaffe-linjen.
 
 ## 14/12 (cloud-session, pause pga. limit)
 - 1/12-14/12 alle sendt (sent.log, PR 46-59): 14 dage uden hul, LinkedIn-kriteriet opfyldt; lancering tidligst 15/12 (Jespers beslutning).
