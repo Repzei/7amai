@@ -4,7 +4,8 @@
 # Koer: powershell -ExecutionPolicy Bypass -File .claude-memory\restore-memory.ps1
 
 $username = $env:USERNAME
-$sanitized = "C:\Users\$username" -replace "\\", "-" -replace ":", ""
+# Claude Code erstatter hvert tegn, der ikke er bogstav eller tal, med "-": C:\Users\x -> C--Users-x
+$sanitized = "C:\Users\$username" -replace "[^A-Za-z0-9]", "-"
 $memoryTarget = "C:\Users\$username\.claude\projects\$sanitized\memory"
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 
