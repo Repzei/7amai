@@ -35,7 +35,7 @@ Skydive lives in the ChatGPT app for Mac. You speak or type, and it sees your sc
 
 It pauses before it sends a message or deletes files, and you take over by moving the mouse. OpenAI says it does not save images, video or audio while you use it.
 
-The catch: it is only for Pro and Business Premium users, and not yet in the EU, the UK or Switzerland. The cheapest Pro plan gives about 5 hours a week.
+The catch: it is only for Pro and Business Premium users, and Pro users in the EU, the UK and Switzerland must wait. The cheapest Pro plan gives about 5 hours a week.
 
 #### <span>2 of 2</span> Gemini gets an agent that books and calls
 Google added an Agent tab to Gemini, TechCrunch reports. It works with Gmail, Calendar and Drive, can follow a product and place orders. It can also call businesses to check stock, ask prices and book appointments.
@@ -57,7 +57,7 @@ The SSD in your laptop wears out a little with every write. It is built for year
 
 That is what users of Antigravity's command-line tool report. When the agent runs a command in the background, the tool rewrites the full log on every update. It should only add the new lines at the end. In the first report, a 25 MB log turned into 287 GB of writes in about 3.5 hours.
 
-Since 13 December, more users on Linux, macOS and Windows have confirmed it. Another traced the cause to code that rereads and rewrites the file each time.
+Since then, users on Linux, macOS and Windows have confirmed it. Another traced the cause to code that rereads and rewrites the file each time.
 
 The catch: these are users' own measurements. Google has labelled the bug and assigned it, but no fix has shipped, about a month after the first report.
 
@@ -94,7 +94,7 @@ Sources: [github.blog (npm)](https://blog.github.com/changelog/2026-12-14-npm-en
 <p class="short"><span>The short version</span>AI search firm Perplexity says it raised money at a $35 billion valuation, with Nvidia among the backers. Oracle says its huge AI build-out is fully funded, but it burned through cash last quarter.</p>
 
 #### <span>1 of 2</span> Perplexity
-Perplexity is now valued at $35 billion, CEO Aravind Srinivas wrote on LinkedIn. That is up from $20 billion in September 2025. He did not say how much money it raised, and he said most of the work it handles is now agent tasks. TechCrunch notes that every figure comes from his own post.
+Perplexity is now valued at $35 billion, CEO Aravind Srinivas wrote on LinkedIn. That is up from $20 billion in September 2025. He did not say how much money it raised, and he said most of what its AI processed this year was agent tasks. TechCrunch notes that every figure comes from his own post.
 
 #### <span>2 of 2</span> Oracle
 Oracle builds data centers for OpenAI and others. Its sales rose 38% last quarter, yet it spent $24.4 billion more cash than it took in. Oracle says its build-out is fully funded through 2030, partly because customers pay up front or bring their own hardware.

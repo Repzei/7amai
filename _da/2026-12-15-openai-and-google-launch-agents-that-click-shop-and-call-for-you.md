@@ -35,7 +35,7 @@ Skydive ligger i ChatGPT-appen til Mac. Du taler eller skriver, og den ser din s
 
 Den holder en pause, før den sender en besked eller sletter filer, og du tager over ved at flytte musen. OpenAI siger, at den ikke gemmer billeder, video eller lyd, mens du bruger den.
 
-Fangsten: Den er kun til Pro- og Business Premium-brugere og endnu ikke i EU, Storbritannien eller Schweiz. Den billigste Pro-plan giver cirka 5 timer om ugen.
+Fangsten: Den er kun til Pro- og Business Premium-brugere, og Pro-brugere i EU, Storbritannien og Schweiz må vente. Den billigste Pro-plan giver cirka 5 timer om ugen.
 
 #### <span>2 af 2</span> Gemini får en agent, der booker og ringer
 Google har tilføjet en Agent-fane i Gemini, skriver TechCrunch. Den arbejder med Gmail, Kalender og Drev, kan holde øje med et produkt og afgive ordrer. Den kan også ringe til virksomheder for at tjekke lager, spørge om priser og booke tider.
@@ -57,7 +57,7 @@ SSD'en i din bærbare slides en lille smule, hver gang der skrives til den. Den 
 
 Det er, hvad brugere af Antigravitys kommandolinjeværktøj melder om. Når agenten kører en kommando i baggrunden, skriver værktøjet hele loggen forfra ved hver opdatering. Det burde kun tilføje de nye linjer til sidst. I den første melding blev en log på 25 MB til 287 GB skrevet på cirka 3,5 timer.
 
-Siden 13. december har flere brugere på Linux, macOS og Windows bekræftet det. En anden fandt årsagen: kode, der læser hele filen og skriver den forfra hver gang.
+Siden da har brugere på Linux, macOS og Windows bekræftet det. En anden fandt årsagen: kode, der læser hele filen og skriver den forfra hver gang.
 
 Fangsten: Det er brugernes egne målinger. Google har mærket fejlen og givet den til en udvikler, men der er ingen rettelse, cirka en måned efter den første melding.
 
@@ -94,7 +94,7 @@ Kilder: [github.blog (npm)](https://blog.github.com/changelog/2026-12-14-npm-end
 <p class="short"><span>Kort fortalt</span>AI-søgefirmaet Perplexity siger, at det har rejst penge til en værdi af 35 mia. dollar, med Nvidia blandt investorerne. Oracle siger, at dets kæmpe AI-byggeri er fuldt finansieret, men firmaet brændte penge af i sidste kvartal.</p>
 
 #### <span>1 af 2</span> Perplexity
-Perplexity er nu vurderet til 35 mia. dollar, skriver topchef Aravind Srinivas på LinkedIn. Det er op fra 20 mia. dollar i september 2025. Han sagde ikke, hvor mange penge firmaet har rejst, og han skrev, at det meste af arbejdet nu er agentopgaver. TechCrunch påpeger, at alle tal kommer fra hans eget opslag.
+Perplexity er nu vurderet til 35 mia. dollar, skriver topchef Aravind Srinivas på LinkedIn. Det er op fra 20 mia. dollar i september 2025. Han sagde ikke, hvor mange penge firmaet har rejst, og han skrev, at det meste af det, firmaets AI har behandlet i år, var agentopgaver. TechCrunch påpeger, at alle tal kommer fra hans eget opslag.
 
 #### <span>2 af 2</span> Oracle
 Oracle bygger datacentre til OpenAI og andre. Salget steg 38 % i sidste kvartal, men firmaet brugte 24,4 mia. dollar mere, end det tjente ind. Oracle siger, at byggeriet er fuldt finansieret frem til 2030, blandt andet fordi kunder betaler forud eller selv leverer hardware.
