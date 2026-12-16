@@ -187,6 +187,8 @@ h1, h2, h3 { font-family: var(--font-read); line-height: 1.12; text-wrap: balanc
 .signal-worth { border: 1.5px solid var(--sun); color: var(--sun-ink); padding: 1.5px 7.5px; }
 .signal-quick { border: 1.5px solid var(--line); color: var(--mist); padding: 1.5px 7.5px; }
 .track { color: var(--mist); }
+/* Spor (Build/Generelt/Europa) bliver i markdown til fravalg i fase 1, men siger ikke læseren noget (Jesper 16/12) */
+.item-meta .track { display: none; }
 
 .issue-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); font-family: var(--font-read); font-size: 14px; font-weight: 600; }
 
