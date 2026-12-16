@@ -3,8 +3,7 @@ title: "OpenAI's AI keeps an NGINX attack working where a script fails"
 summary: "OpenAI showed a model that steers an attack on a known NGINX bug as it runs, and succeeds where a fixed script stops. Also: the UK orders Meta to keep rival AI assistants on WhatsApp, Google's Gemini Decision 2, Go's new rules for AI-written code, money and laws for AI safety auditors, image generation in the browser, and a model that learns from its wrong answers."
 date: 2026-12-16 07:00:00 +0100
 reviewed: false
-checked: false
-control: pending
+checked: true
 minutes: 7
 explained: { main: "exploit", from: 1, more: ["remote-code-execution", "ai-evaluation"] }
 today:
@@ -18,7 +17,7 @@ items:
   - { n: 1, anchor: "openai-nginx-live-exploit", signal: big, tracks: [general, build], min: 1.5, source: official, topic: security, why: "An attack that once failed too often to matter can now work, so old bugs may be more urgent than their score says.", do: "If you run NGINX with HTTP/2, check that you have version 1.31.9 or 1.30.7 or newer.", steps: { title: "How the model keeps the attack going", list: ["The bug lets it read the server's memory", "It matches the bytes to NGINX's source code", "It picks the next step from what it finds", "It goes on where a script would stop"] } }
   - { n: 2, anchor: "cma-whatsapp-ai-agents", signal: big, tracks: [general, europe], min: 1.5, source: official, topic: law, why: "The owner of a chat app could pick which AI helpers you meet there, and regulators are pushing back." }
   - { n: 3, anchor: "gemini-decision-2", signal: worth, tracks: [build], min: 1.5, source: official, number: "79", number_label: "on the Artificial Analysis Decision Index, up 13 points", topic: model, why: "A cheap price per word does not always mean a cheap price per job." }
-  - { n: 4, anchor: "go-llm-policy", signal: worth, tracks: [build, general], min: 1, source: official, number: "about 30%", number_label: "of casual contributions to Go now get accepted, half the old rate", topic: code, why: "AI made writing a change cheap, but reviewing it still costs a person's time." }
+  - { n: 4, anchor: "go-llm-policy", signal: worth, tracks: [build, general], min: 1, source: official, number: "30%", number_label: "of casual contributions to Go now get accepted, half the old rate", topic: code, why: "AI made writing a change cheap, but reviewing it still costs a person's time." }
   - { n: 5, anchor: "ai-auditors-money-law", signal: quick, tracks: [general], min: 1, source: reported, number: "$2.1 billion", number_label: "reported value of Goodfire, an outside auditor of AI models", topic: money, why: "Checking AI models from the outside is becoming a business, and labs want it written into law." }
   - { n: 6, anchor: "diffusers-js", signal: worth, tracks: [build, general, europe], min: 1, source: official, number: "3.6 GB", number_label: "download for the smallest image model, saved after the first time", topic: local, why: "Image generation no longer needs an account or a server, only a browser and a decent graphics chip.", do: "Open Hugging Face's Diffusers.js demo in Chrome or Edge and make an image on your own machine." }
   - { n: 7, anchor: "flex-wrong-attempts", signal: worth, tracks: [build, general], min: 1, source: official, number: "3.3 points", number_label: "more problems solved in 8 tries than with fresh, separate tries", topic: research, why: "A model can get better at a task without new training, just by steering away from its own mistakes." }
@@ -29,13 +28,13 @@ items:
 
 <p class="short"><span>The short version</span>OpenAI showed a model that steers an attack on a known NGINX bug while it runs. It got in every time, where a fixed attack script stopped.</p>
 
-Not every security hole gets attacked. Many bugs are hard to use, because an attack has to hit the exact right spot in memory. A busy server moves things around, so a fixed script often trips and stops.
+Not every security hole gets attacked. Many bugs are hard to exploit (see Explained), because an attack has to hit the exact right spot in memory. A busy server moves things around, so a fixed script often trips and stops.
 
-OpenAI's Dave Aitel describes a test that shakes that idea. The target was a memory bug in NGINX, a widely used web server. NGINX fixed it in November in versions 1.31.9 and 1.30.7. The bug lets an attacker read pieces of the server's memory. OpenAI's GPT-6 Cyber model read those bytes, compared them with NGINX's source code and chose its next step from what it saw.
+OpenAI's Dave Aitel describes a test that shakes that idea. The target was a memory bug in the web server NGINX. F5, the company behind NGINX, has already released fixes in versions 1.31.9 and 1.30.7. The bug lets an attacker read pieces of the server's memory. OpenAI's GPT-6 Cyber model read those bytes, matched them to NGINX's source code and chose its next step from what it saw.
 
-On a busy test server, the model reached code execution in every trial. A normal hardcoded attack stopped every time, because one unexpected byte made it give up.
+On a busy test server, the model reached code execution in every trial. A normal hardcoded attack stopped in every run they watched.
 
-The catch: OpenAI does not say how many trials it ran, and nobody outside has repeated the test. Only vetted security teams get this kind of access, and OpenAI urges defenders to use such tests when they rank bugs.
+The catch: OpenAI does not say how many trials it ran, and nobody outside has repeated the test. Advanced security testing needs special access from OpenAI, and OpenAI urges defenders to use such tests when they rank bugs.
 
 <div class="why"><b>Why it matters</b><p>A burglar with a fixed plan gives up at the first locked door. One who looks around and adapts gets in. When attacks adapt, bugs that once failed too often to matter may need urgent fixes too.</p></div>
 
@@ -51,7 +50,7 @@ Sources: [openai.com](https://openai.com/index/dynamic-weird-machine-programming
 
 Many people use AI helpers inside WhatsApp. But Meta has its own assistant, Muse. Its rules also bar general chatbots from the WhatsApp Business service that firms use to talk to customers.
 
-Instinct, a personal AI assistant, said last week it would have to stop serving WhatsApp users after 14 December. That day, the Competition and Markets Authority (CMA) issued interim orders. Rival assistants must be able to send messages to UK users on terms no worse than other businesses had on 8 December. The order holds while the CMA investigates.
+Instinct, a personal AI assistant, said last week it would have to stop serving WhatsApp users after 14 December. That day, the Competition and Markets Authority (CMA) issued interim orders. Rival assistants must be able to send messages to UK users on terms no worse than other businesses had on 8 December. It is meant to protect competition while the CMA investigates, and the CMA can change it.
 
 The catch: this is a stopgap, not a ruling. The CMA has not decided whether Meta broke the law. Meta says there is no reason for the CMA to step in, because people can find AI assistants in app stores and on websites.
 
@@ -66,7 +65,7 @@ Sources: [gov.uk](https://www.gov.uk/cma-cases/suspected-abuse-of-a-dominant-pos
 
 <p class="short"><span>The short version</span>Google released Gemini Decision 2, a model that does not write text. It reads a file and returns how likely each answer to your questions is.</p>
 
-A lot of AI work is not writing. It is sorting: is this email spam, does this photo break the rules, which tool should the agent use next? A chatbot can do it, but writing a full answer each time is slow.
+A lot of AI work is not writing. It is sorting: is this email spam, does this photo break the rules, which tool should the agent use next? A chatbot can do it, but slowly.
 
 A decision model skips the writing. You give it text, images, audio, video or a PDF plus fixed questions, and it returns a score for each option in one step. Google says Gemini Decision 2 answers in 120 to 170 milliseconds. It costs $0.10 per million tokens (word pieces) in, and nothing for the output. On the Decision Index from the testing firm Artificial Analysis, it scores 79, up 13 points from the first version.
 
@@ -79,13 +78,13 @@ Sources: [blog.google](https://blog.google/innovation-and-ai/models-and-research
 
 ### 4. The Go project says people, not AI tools, answer for every change {#go-llm-policy}
 <p class="item-meta"><span class="signal signal-worth">Worth knowing</span><span class="track">Build</span><span class="track">General</span><span class="track">1 min</span></p>
-<div class="number"><b>about 30%</b><span>of casual contributions to Go now get accepted, half the old rate</span></div>
+<div class="number"><b>30%</b><span>of casual contributions to Go now get accepted, half the old rate</span></div>
 
 <p class="short"><span>The short version</span>The team behind the Go programming language published rules for AI-written contributions. You must check and explain every line, and an AI tool can never be listed as co-author.</p>
 
 Open source projects rely on people who review strangers' code. AI made sending a change cheap, but not reviewing it.
 
-Go's numbers show the strain. Changes sent to the project have more than doubled compared with the same months last year. Changes from casual contributors tripled, and only about 30% now get accepted, half the old rate.
+Go's numbers show the strain. Changes sent to the project have more than doubled compared with the same months last year. Changes from casual contributors tripled, and only 30% now get accepted, half the old rate.
 
 So the Go team wrote it down. Contributors must review everything they send, including bug reports, and be able to explain every changed line. AI tools may not be named as co-authors, because only people can sign the contributor agreement. Maintainers may close changes that break the rules without a review, and repeat offenders can be banned.
 
@@ -98,10 +97,10 @@ Source: [go.dev](https://go.dev/blog/llm-era) · <span class="tag tag-official">
 <p class="item-meta"><span class="signal signal-quick">Quick hit</span><span class="track">General</span><span class="track">1 min</span></p>
 <div class="number"><b>$2.1 billion</b><span>reported value of Goodfire, an outside auditor of AI models</span></div>
 
-<p class="short"><span>The short version</span>Goodfire, a startup that audits AI models from the inside, raised $200 million. On the same day, Anthropic asked lawmakers to require such auditors at every big lab.</p>
+<p class="short"><span>The short version</span>Goodfire, a startup that audits AI models inside the labs, raised $200 million. On the same day, Anthropic asked lawmakers to require such auditors at every big lab.</p>
 
 #### <span>1 of 2</span> Goodfire raises money
-Goodfire studies a model's inner signals to spot unwanted behaviour. OpenAI hired it as one of its outside auditors in November. The round values it at $2.1 billion, Semafor reports, according to TechCrunch.
+Goodfire works inside AI labs and hopes to spot unwanted behaviour by reading a model's inner signals. OpenAI hired it as one of its outside auditors in November. The round values it at $2.1 billion, Semafor reports, according to TechCrunch.
 
 #### <span>2 of 2</span> Anthropic wants it in law
 Anthropic wants laws in 2027 that place independent testers inside the big labs. It lists seven principles. The testers should get about the same access as the lab's own safety staff and publish their findings. These are proposals, and no lawmaker has taken them up yet.
