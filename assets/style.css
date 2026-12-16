@@ -520,3 +520,32 @@ details.ex-more .plus { border: 0; }
 .issue-cards .issue-nav { margin: 24px 0 0; }
 .welcome { border-top: 0; padding-top: 6px; }
 @media (min-width: 600px) { .welcome { padding-top: 6px; } }
+
+/* Rytme (Jesper 16/12): vægt efter mærke, ingen bokse, tal som fed tekst. */
+.issue-cards .issue-body .item-meta .signal { display: none; }
+.issue-cards .issue-body .why { background: none; border: 0; border-radius: 0; padding: 0; margin: 16px 0 0; }
+.issue-cards .issue-body .why > b { display: none; }
+.issue-cards .issue-body .why p { margin: 0; font-size: inherit; line-height: inherit; font-weight: inherit; }
+.issue-cards .issue-body .g-facts { list-style: none; margin: 16px 0 0; padding: 0; }
+.issue-cards .issue-body .g-facts li { margin: 4px 0 0; font-size: inherit; line-height: inherit; }
+.issue-cards .issue-body .g-facts b { font-weight: 800; color: var(--ink); }
+.issue-cards .issue-body .g-plain { margin: 16px 0 0; padding: 0; border: 0; background: none; border-radius: 0; }
+.issue-cards .issue-body .g-plain .g-title { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: var(--mist); }
+.issue-cards .issue-body .g-plain .g-steps { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 2px solid var(--line); }
+.issue-cards .issue-body .g-plain .g-step,
+.issue-cards .issue-body .g-plain .g-step:last-child { background: none; border: 0; border-radius: 0; padding: 0; margin: 6px 0 0; font-size: inherit; line-height: inherit; }
+.issue-cards .issue-body .g-plain .g-step:first-child { margin-top: 0; }
+.issue-cards .issue-body .g-plain .g-bar-fill { background: var(--mist); }
+.issue-cards .issue-body .g-plain .g-bar-fill.g-bar-hl { background: var(--ink); }
+.issue-cards .issue-body .ic-w-quick h3 { font-size: 20px; }
+.issue-cards .issue-body .ic-w-worth h3 { font-size: 23px; }
+.issue-cards .issue-body .ic-w-quick .g-facts,
+.issue-cards .issue-body .ic-w-quick .g-plain,
+.issue-cards .issue-body .ic-w-quick p.short { display: none; }
+.issue-cards .issue-body .ic-story.ic-w-quick { margin-top: 28px; border-top: 1px solid var(--line); }
+.issue-cards .issue-body .ic-story.ic-w-worth { border-top: 1px solid var(--rule); }
+.issue-cards .issue-body .ic-story.ic-lead { border-top: 3px solid var(--rule); margin-top: 44px; }
+.issue-cards .issue-body > h2 + .ic-story.ic-lead { margin-top: 12px; }
+.issue-cards .issue-body .ic-lead h3 { font-size: clamp(28px, 5vw, 34px); }
+.issue-cards .issue-body .ic-lead p.short { display: block; }
+.issue-cards .issue-body .ic-lead .g-facts, .issue-cards .issue-body .ic-lead .g-plain { display: block; }

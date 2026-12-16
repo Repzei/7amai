@@ -105,18 +105,10 @@ Indholdet ændres ikke, kun hvordan det vises ("Kort fortalt" skjules med CSS, f
           {%- assign story = story | remove_first: min_span -%}
         {%- endif -%}
       {%- endif -%}
-      {%- comment -%} "Fangsten:" o.l. (i18n catch_words) som egen boks ved siden af den grønne "Derfor" (B). {%- endcomment -%}
-      {%- for cw in t.catch_words -%}
-        {%- assign catch_open = '<p>' | append: cw | append: ': ' -%}
-        {%- if story contains catch_open -%}
-          {%- assign c_text = story | split: catch_open | last | split: '</p>' | first -%}
-          {%- assign c_old = catch_open | append: c_text | append: '</p>' -%}
-          {%- assign c_first = c_text | slice: 0 | upcase -%}
-          {%- assign c_rest = c_text | slice: 1, c_text.size -%}
-          {%- capture c_new %}<div class="catch"><p class="catch-label">{{ cw }}</p><p>{{ c_first }}{{ c_rest }}</p></div>{% endcapture -%}
-          {%- assign story = story | replace_first: c_old, c_new -%}
-        {%- endif -%}
-      {%- endfor -%}
+      {%- assign signal_text = '' -%}
+      {%- if story contains '<span class="signal ' -%}
+        {%- assign signal_text = story | split: '<span class="signal ' | last | split: '</span>' | first | split: '">' | last -%}
+      {%- endif -%}
       {%- comment -%} Kilderne som knapper med kildemærket (B). Ukendt format: linjen bliver, som den er. {%- endcomment -%}
       {%- if story contains '<p class="sources">' -%}
         {%- assign s_inner = story | split: '<p class="sources">' | last | split: '</p>' | first -%}
@@ -146,9 +138,9 @@ Indholdet ændres ikke, kun hvordan det vises ("Kort fortalt" skjules med CSS, f
         {%- endif -%}
       {%- endif -%}
       {%- assign topic = item.topic | default: 'news' %}
-    <article class="ic-card ic-story{% if forloop.first %} ic-lead{% endif %}">
+    <article class="ic-card ic-story ic-w-{{ item.signal | default: 'worth' }}{% if forloop.first %} ic-lead{% endif %}">
       {%- if item %}
-      <p class="ic-head"><img src="{{ '/assets/mail-icons/' | append: topic | append: '.png' | relative_url }}" width="40" height="40" alt=""><span>{% if item.n %}{{ item.n }} · {% endif %}{{ t.topics[topic] | default: t.topics.news }}{% if item_min != '' %} · {{ item_min }}{% endif %}</span></p>
+      <p class="ic-head"><img src="{{ '/assets/mail-icons/' | append: topic | append: '.png' | relative_url }}" width="40" height="40" alt=""><span>{% if item.n %}{{ item.n }} · {% endif %}{{ t.topics[topic] | default: t.topics.news }}{% if signal_text != '' %} · {{ signal_text }}{% endif %}{% if item_min != '' %} · {{ item_min }}{% endif %}</span></p>
       {%- endif %}
       <h3 id="{{ anchor }}">{{ title }}</h3>
       {{ story }}

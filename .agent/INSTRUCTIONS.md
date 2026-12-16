@@ -133,8 +133,9 @@ Hver historie får:
   historie med nummererede dele (STYLE.md "Saml historier"). Den tæller som én historie.
 
 **Struktur og længde** (200 ord pr. minut, se "Læsetid" nedenfor):
-1. **Hovedhistorier:** 4-5 (aldrig flere end 5, samlede historier tæller som én). Lead-historien
-   får kontekst og baggrund (ca. 250-350 ord), de øvrige ca. 150-250 ord. Færre historier, der
+1. **Hovedhistorier:** 4-5 (aldrig flere end 5, samlede historier tæller som én). Længden følger
+   vægten (STYLE.md "Rytme"): lead ca. 300-400 ord med kontekst og baggrund, `worth` ca. 150-250
+   ord, `quick` (Kort nyt) højst 60 ord. Ikke alle hovedhistorier med samme signal. Færre historier, der
    forklarer noget, er bedre end mange, der bare nævner det. Det, der ikke kommer med, nævnes ikke.
 2. **Open source & local AI:** én historie om dagens vigtigste open source-model, lokale
    AI-værktøj eller release (Ollama, llama.cpp, Hugging Face, LM Studio, MLX ...), ca. 120-200 ord.
@@ -200,7 +201,7 @@ items:
 
 <Afsnit 2: hvad skete der, med de 1-3 vigtigste fakta, sat i forhold.>
 
-<Afsnit 3: fangsten / det ærlige forbehold.>
+<Afsnit 3: det ærlige forbehold som en sætning ("But ..."), aldrig med labelen "The catch:".>
 
 <div class="why"><b>Why it matters</b><p><Aha-forklaringen, gerne med en hverdagssammenligning.></p></div>
 
@@ -258,8 +259,10 @@ i front matter (slugs = filnavne i `_explained/` uden `.md`). Brug samme slugs i
   (pris, parametre, dato, beløb, score). Aldrig et tvunget eller udregnet tal; intet tal er bedre.
   Første historie (lead) er den, der ændrer mest for læseren; den får gerne sit tal, hvis det findes.
 - Læsetid pr. historie står som sidste `track` i `item-meta` (fx "1 min", "½ min").
-- Alle historier har "The short version" og "Why it matters". "Try it" / "Do this" kun når der er
-  noget konkret at gøre. Ingen "So what"-blockquote længere.
+- Lead og `worth` har "The short version" og "Why it matters". Kort nyt (`quick`) har højst 60
+  ords brødtekst og ingen "Why it matters"-boks: sidste sætning siger, hvad det betyder (STYLE.md
+  "Rytme"). "Try it" / "Do this" kun når der er noget konkret at gøre. Ingen "So what"-blockquote.
+  Siden viser ikke labelen "Why it matters", så afsnittet skal kunne stå alene.
 - `{#anker}` er unikt, små bogstaver og bindestreger.
 - Efter Paper of the day, kun hvis nødvendigt: `## Corrections` med hvad der var forkert, og hvor.
 - Open source- og Paper-historierne har samme opbygning som hovedhistorierne (meta, short, tråd,

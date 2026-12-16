@@ -150,6 +150,36 @@ def main_headings(text):
     return MAIN_HEADING.findall(split_front(text)[1].partition('\n***\n')[0])
 
 
+MAX_QUICK_WORDS = 60
+CATCH_LABEL = re.compile(r'(?m)^(?:The catch|Fangsten|Forbeholdet|Hagen):')
+
+
+def check_rhythm(front, core):
+    """Rytme (STYLE.md "Rytme", Jesper 16/12): ikke alle hovedhistorier med samme vægt, Kort nyt er
+    kort, og forbeholdet står i en sætning, ikke under en "Fangsten:"-label."""
+    problems = []
+    signal = {}
+    main = []
+    for line in ITEM_LINE.findall(front):
+        a = re.search(r'anchor:\s*"([^"]+)"', line)
+        s = re.search(r'signal:\s*(\w+)', line)
+        if a and s:
+            signal[a.group(1)] = s.group(1)
+            if re.search(r'\bn:\s*\d', line):
+                main.append(s.group(1))
+    if len(main) >= 3 and len(set(main)) == 1:
+        problems.append(f'alle {len(main)} hovedhistorier har signal "{main[0]}": giv dem forskellig vægt (STYLE.md "Rytme")')
+    for anchor, part in stories(core):
+        if signal.get(anchor) == 'quick':
+            body = re.sub(r'(?s)<p class="short">.*?</p>', '', part.split('\n', 1)[1] if '\n' in part else '')
+            n = count(body)
+            if n > MAX_QUICK_WORDS:
+                problems.append(f'#{anchor} er Kort nyt, men har {n} ord (højst {MAX_QUICK_WORDS}; forkort eller giv den signal worth)')
+    if CATCH_LABEL.search(core):
+        problems.append('"Fangsten:"/"The catch:" som label: skriv forbeholdet som en sætning ("Men ...", STYLE.md "Rytme")')
+    return problems
+
+
 def check_balance(path, core):
     """Højst én hovedhistorie om Anthropic/Claude pr. udgave, og Anthropic/Claude som lead
     højst 2 gange i 7 udgaver (de 6 forrige i samme mappe + dagens)."""
@@ -248,6 +278,7 @@ def analyse(path, fix):
 
         problems += check_mail(new_front, new_core)
         problems += check_balance(path, new_core)
+        problems += check_rhythm(new_front, new_core)
 
     if fix and fixes:
         rebuilt = new_front + new_core + (('\n***\n' + after) if after else '')

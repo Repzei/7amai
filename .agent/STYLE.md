@@ -13,8 +13,26 @@ Hver historie har én tråd, som læseren kan følge:
 1. **Hvorfor er det interessant?** Start med det, læseren allerede kender eller bekymrer sig om
    (en pris, et problem, et mysterium). Det giver en grund til at læse videre.
 2. **Hvad skete der?** Nyheden, med de 1-3 vigtigste fakta.
-3. **Hvad er fangsten?** Det ærlige forbehold (hvem målte, hvad mangler, hvem kan bruge det).
+3. **Hvad er fangsten?** Det ærlige forbehold (hvem målte, hvad mangler, hvem kan bruge det),
+   skrevet som en sætning i teksten ("Men tallet er OpenAIs eget ..."), aldrig under en label som
+   "The catch:"/"Fangsten:".
 4. **Derfor er det vigtigt:** aha-forklaringen (se nedenfor).
+
+## Rytme: ikke fem ens historier (Jesper 16/12)
+En udgave må ikke ligne en formular, der er fyldt ud fem gange. Vægten følger `signal`:
+- **Lead (historie 1, normalt `big`):** fuld: "Kort fortalt", 3-4 afsnit, evt. én grafik, Derfor,
+  evt. "Gør dette". Her bruges ordene (ca. 300-400 ord).
+- **`worth`:** "Kort fortalt" og højst 2-3 afsnit. Grafik kun, hvis tallet bærer historien.
+- **`quick` (Kort nyt):** 2-3 sætninger, højst 60 ord brødtekst, ingen grafik og ingen
+  "Derfor"-boks: den sidste sætning siger, hvad det betyder. Siden viser ikke "Kort fortalt" for
+  Kort nyt, så første sætning skal selv sige nyheden.
+- Hovedhistorierne har ikke alle samme signal (`readability.py` tjekker det). Typisk 1-2 `big`,
+  1-2 `worth`, 1-2 `quick`.
+- Siden viser ikke labelen "Derfor er det vigtigt"/"Why it matters" (den står stadig i markup, og
+  mailen bruger `why`). Skriv derfor Derfor-afsnittet, så det kan læses som et almindeligt afsnit:
+  start med konsekvensen, ikke med "Det er som".
+- Nøgletal vises som en fed linje, ikke som et stort tal. Brug `number` kun, når tallet bærer
+  historien; intet tal er bedre end et tvunget.
 
 Sætningerne skal hænge sammen. Brug bindeord: "fordi", "så", "men", "derfor", "det betyder",
 "til gengæld". Hvert afsnit bygger videre på det forrige. Korte sætninger er godt, men de må

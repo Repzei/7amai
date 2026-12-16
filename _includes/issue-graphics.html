@@ -11,24 +11,23 @@ Parametre: item, num, num_label.
 {%- if g.tiles -%}{%- assign tile_count = tile_count | plus: g.tiles.size -%}{%- endif -%}
 {%- if tile_count > 3 -%}{%- assign tile_count = 3 -%}{%- endif -%}
 {%- if tile_count > 0 %}
-<div class="g-tiles g-tiles-{{ tile_count }}">
+<ul class="g-facts">
   {%- assign shown = 0 -%}
   {%- if include.num != '' and has_bars == false -%}{%- assign shown = 1 %}
-  <div class="g-tile g-tile-key"><b>{{ include.num }}</b><span>{{ include.num_label }}</span></div>
+  <li><b>{{ include.num }}</b> {{ include.num_label }}</li>
   {%- endif -%}
   {%- for tile in g.tiles -%}
     {%- if shown >= 3 -%}{%- break -%}{%- endif -%}
     {%- assign shown = shown | plus: 1 %}
-  <div class="g-tile"><b>{{ tile.n }}</b><span>{{ tile.t }}</span></div>
+  <li><b>{{ tile.n }}</b> {{ tile.t }}</li>
   {%- endfor %}
-</div>
+</ul>
 {%- endif -%}
 {%- if g.steps and g.steps.list and g.steps.list.size > 0 %}
-<div class="g-box">
+<div class="g-plain">
   {%- if g.steps.title %}<p class="g-title">{{ g.steps.title }}</p>{% endif %}
   <ol class="g-steps">
   {%- for s in g.steps.list %}
-    {%- unless forloop.first %}<li class="g-arrow" aria-hidden="true">&darr;</li>{% endunless %}
     <li class="g-step"><b>{{ forloop.index }}.</b> {{ s }}</li>
   {%- endfor %}
   </ol>
@@ -40,7 +39,7 @@ Parametre: item, num, num_label.
     {%- for r in g.bars.rows -%}{%- assign rv = r.v | plus: 0 -%}{%- if rv > bmax -%}{%- assign bmax = rv -%}{%- endif -%}{%- endfor -%}
   {%- endif -%}
   {%- if bmax > 0 %}
-<div class="g-box">
+<div class="g-plain">
   {%- if g.bars.title %}<p class="g-title">{{ g.bars.title }}</p>{% endif %}
   {%- for r in g.bars.rows -%}
     {%- assign w = r.v | times: 100.0 | divided_by: bmax | round -%}
