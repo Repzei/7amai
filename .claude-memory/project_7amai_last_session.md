@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: b8e3a230-7b07-4e90-9530-645548d14765
-  modified: 2026-12-16T17:29:59.334Z
+  modified: 2026-12-16T17:59:39.407Z
 ---
 
 # 7am AI: handoff (seneste: 16. dec. 2026)
@@ -18,7 +18,8 @@ Detaljer i [[project-7amai-todo]]; gammel historik i [[project-7amai-todo-arkiv]
 - (1) live b3d6594, tjekket live 375 px (ingen vandret scroll) og i /mail/da.txt + /mail/en/. Lys tilstand ikke set. Jesper: kun fornavn; skriv kun, at han har skrevet reglerne (han vælger ikke kilder og læser ikke udgaverne).
 - Faldgrube: de 10 regler findes nu to steder (EDITORIAL.md + læserversion i how-we-work.html/da/metode.html); note i EDITORIAL.md. disclosure_reviewed (EN) er uændret, fordi guard-hooken tjekker "Reviewed by Jesper".
 - (2) sproget live aba5fdc (se to-do). Søgeagent fandt mønstrene; afvist: "give besked", "sætte på pause", "i britiske test" (korrekt dansk) og "Fangsten" (Jespers valg). Rodårsag: danske overskrifter oversættes ord for ord fra de engelske.
-- Næste: tjek udkastet 17/12 (fanger de nye RET-regler noget, og retter routinen det?); Jespers valg om spor-labels; så (3) skabelonen; LinkedIn-teksten venter stadig.
+- Spor-labels skjult (884f879). (3) skabelonen: idérunde + kritiker + skitser, Jesper valgte Rytme, live d995ca0 (team-udvikler byggede siden, CEO gennemgik diff'en; reviewer-agent ikke kørt).
+- Næste: tjek udkastet 17/12 grundigt (mange nye RET-regler på én gang: genitiv, "Det er som"/"It is like" højst 1, Kort nyt højst 60 ord, ikke alle samme signal, ingen "Fangsten:"-label). Kom PR'en ikke, så læs routinens log. LinkedIn-teksten venter stadig.
 
 ## 15/12 aften (lokal session)
 - Pull til 33d8847. restore-memory.ps1 skrev til forkert mappe (`C-Users-havnd` i stedet for `C--Users-havnd`); rettet (alle ikke-alfanumeriske tegn -> "-"). Den forkerte mappe `C:\Users\havnd\.claude\projects\C-Users-havnd` findes stadig (kun kopier, kan slettes).
