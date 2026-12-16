@@ -17,6 +17,8 @@ ikke-godkendt udgave får `checked: true` og mærket "checked against our editor
 - `_data/promises.yml` ("Shipped or not?", INSTRUCTIONS U5c): kriterie 1, 2, 8 og 9 gælder også hver tilføjet eller ændret linje, og alle kilder dér skal være Official. Består en linje ikke, så fjern ændringen.
 
 ## Kriterierne
+Læserversionen ("De 10 regler") står i `how-we-work.html` og `da/metode.html`. Ændres et kriterie, så ret dem i samme commit.
+
 | # | Kriterie | Består ikke: gør dette |
 |---|---|---|
 | 1 | Hver påstand har en kilde, der er åbnet, og linket virker (ingen 404, ingen betalingsmur uden at det siges). Tal, navne, datoer og priser står i kilden. | Ret påstanden, så den matcher kilden. Kan den ikke bekræftes: fjern påstanden, eller hele historien hvis den bærer den. |

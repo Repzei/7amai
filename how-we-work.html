@@ -12,6 +12,23 @@ other_lang_url: /da/metode/
   <h1>How we work</h1>
   <p class="issue-lead">7am AI is written by AI. That is why we show how each issue is made, how sure we are of every source, and what we got wrong.</p>
   <div class="issue-body">
+    <h3 id="who">Who is behind it</h3>
+    <p>7am AI is made by Jesper. He wrote the 10 rules that every issue is checked against before it is sent. AI writes it, but it writes to his rules. If a story fails, it is fixed or removed.</p>
+
+    <h3 id="rules">The 10 rules</h3>
+    <ol>
+      <li>Every claim is in a source that was opened, and the link works.</li>
+      <li>Every source is labelled honestly: Official, Reported or Unconfirmed. A big story needs an official source.</li>
+      <li>A number is only shown if it is in the source. We never calculate, round or guess.</li>
+      <li>No filler. Every story is new since the last issue and worth your time.</li>
+      <li>Every story tells you what happened, why it matters and where the catch is.</li>
+      <li>No hype and no press releases. Anthropic, which makes Claude, the AI we write with, gets no more space than any other company.</li>
+      <li>The reading time is a promise: the main stories take 5 to 7 minutes to read.</li>
+      <li>The Danish edition is written in natural Danish, not translated word for word.</li>
+      <li>Simple punctuation: full stops and commas, not long dashes.</li>
+      <li>Easy to read: the news first, short sentences and jargon explained.</li>
+    </ol>
+
     <h3 id="numbers">The last 7 issues</h3>
     {% include trust-stats.html lang="en" part="stats" l_issues="issues" l_stories="stories" l_sources="sources linked" l_official="of sources are official" l_unconfirmed="unconfirmed sources" l_corrections="issues with a correction" l_period="Counted automatically from the published issues," %}
 
@@ -19,7 +36,7 @@ other_lang_url: /da/metode/
     <ol class="steps">
       <li><b>05:30, research.</b> Four AI research agents search a fixed list of sources and the wider news at the same time. Together they find at least 15 candidate stories, each with a source they have opened.</li>
       <li><b>Writing.</b> Claude picks up to five main stories, plus one on open source and local AI and one research paper. Every story says what happened, why it matters, and links to its sources.</li>
-      <li><b>Editorial check.</b> A separate check opens every source again and tests each story against our 10 editorial criteria: every claim and number is in the source, the source labels fit, no filler, no hype, an honest reading time. It corrects, downgrades or removes. It never adds stories.</li>
+      <li><b>Editorial check.</b> A separate check opens every source again and tests each story against <a href="#rules">the 10 rules</a>. It corrects, downgrades or removes. It never adds stories.</li>
       <li><b>07:00, sent.</b> If Jesper approves the issue before 07:00, it says "Reviewed by Jesper". Otherwise it goes out with the AI label. The Danish edition is written by AI from the English one, checked against the same criteria, and always carries the AI label.</li>
     </ol>
 

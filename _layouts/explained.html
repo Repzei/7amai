@@ -6,7 +6,7 @@ layout: default
   <p class="issue-date"><a href="{{ t.explained_url | relative_url }}">{{ t.explained_name }}</a> · {{ page.minutes | default: 1 }} min</p>
   <h1>{{ page.title }}</h1>
   {% if page.summary %}<p class="issue-lead">{{ page.summary }}</p>{% endif %}
-  <p class="disclosure">{{ t.disclosure_explained }}</p>
+  <p class="disclosure"><span>{{ t.disclosure_explained }} <a href="{{ t.how_url | relative_url }}#{% if page.lang == 'da' %}regler{% else %}rules{% endif %}">{{ t.rules_link }}</a></span></p>
   <div class="issue-body ex-main">
     {{ content }}
     {%- if page.read_more %}

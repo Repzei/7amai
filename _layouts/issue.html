@@ -32,7 +32,7 @@ Indholdet ændres ikke, kun hvordan det vises ("Kort fortalt" skjules med CSS, f
     <p class="issue-date"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: t.date_format }}</time> · <b>07:00</b></p>
     <h1>{{ page.title }}</h1>
     <p class="ic-count">{% if page.today %}{{ page.today.size }} {{ t.mail_count }}{% if extra > 0 %} {{ t.count_and }} {{ extra }} {{ t.count_more }}{% endif %} · {% endif %}{{ mins | ceil }} min{% if ex_min > 0 %} <span class="ex-time">+ {{ ex_min }} min {{ t.explained_name }}</span>{% endif %}</p>
-    <p class="disclosure{% if page.reviewed %} disclosure-reviewed{% endif %}">{% if page.reviewed %}{{ t.disclosure_reviewed }}{% elsif page.checked %}{{ t.disclosure_checked }}{% else %}{{ t.disclosure_ai }}{% endif %}</p>
+    <p class="disclosure{% if page.reviewed %} disclosure-reviewed{% endif %}"><span>{% if page.reviewed %}{{ t.disclosure_reviewed }}{% elsif page.checked %}{{ t.disclosure_checked }}{% else %}{{ t.disclosure_ai }}{% endif %} <a href="{{ t.how_url | relative_url }}#{% if page.lang == 'da' %}regler{% else %}rules{% endif %}">{{ t.rules_link }}</a></span></p>
   </header>
   <div class="read-line" id="read-line" aria-hidden="true"><span></span></div>
   {%- if page.today %}

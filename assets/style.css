@@ -442,6 +442,8 @@ em, i { font-style: normal; }
 
 /* Forsiden */
 .intro { padding-block: 34px 6px; }
+.intro > p.made-by { font-size: 15px; margin-top: 12px; }
+.disclosure a { color: inherit; }
 .intro .kicker { color: var(--mist); font-weight: 600; font-size: 15px; }
 .intro h1 { font-weight: 800; font-size: clamp(32px, 6.4vw, 52px); line-height: 1.04; letter-spacing: -0.025em; }
 .intro > p { color: var(--ink); font-size: 19px; }

@@ -138,8 +138,9 @@ gennemgået den og har det redaktionelle ansvar.
   its primary source."*
 - **Redaktørkontrol (fra 2026-10-14):** hver udgave tjekkes automatisk mod Jespers kriterier
   (`.agent/EDITORIAL.md`) før den lægges som udkast: kilder åbnes igen, forkerte mærker rettes,
-  fyld fjernes. Kontrolleret udgave mærkes *"Written by AI and checked against our editorial
-  standards ... Not reviewed by a human editor."* Kontrollen er ikke en menneskelig gennemgang
+  fyld fjernes. Kontrolleret udgave mærkes *"Written by AI, following Jesper's 10 rules ... No
+  person read it before it was sent."* (Jesper 16/12: et menneske bag, kun fornavn; reglerne
+  står for læseren på /how-we-work/#rules.) Kontrollen er ikke en menneskelig gennemgang
   og giver derfor ALDRIG mærket "Reviewed by Jesper" (art. 50(4) kræver et menneske).
 - **Når Jesper når det:** merge PR'en før kl. 7 (udkastet er klar ca. 5:30; ingen kladde-mail fra 15. okt., Jesper får den endelige mail som tilmeldt). Godkendt udgave sendes
   som *"Reviewed by Jesper"*. Godkendelse er en bonus, aldrig en flaskehals.
