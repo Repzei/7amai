@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 357a3ff8-508a-4843-b7a6-d890875d466e
-  modified: 2026-12-10T21:50:32.912Z
+  modified: 2026-12-16T17:24:26.996Z
 ---
 
 # 7am AI: to-do (START HER, status opdateret 2026-12-10)
@@ -15,6 +15,7 @@ Historik, mockup-links og byggedetaljer til og med 26/11: [[project-7amai-todo-a
 Gainfully har sin egen to-do ([[gainfully-todo-liste-status]]); bland dem ikke. Marketing (Bluesky/Threads) er sit eget projekt.
 
 ## Nu
+- [ ] **Troværdighed før LinkedIn (Jesper 16/12, valgte "troværdigheden først").** Audit 16/12 af /da/ og udgaven 16/12, tre fund: (1) intet menneske bag, (2) dansk der lyder oversat ("OpenAI's" skal være "OpenAIs", blandede ' og ’, "OpenAI's AI", engelske mærker "Build" på dansk side), (3) samme skabelon i hver historie (Fangsten/Derfor/analogi/mærke) + 7-tallet fire gange i toppen. **(1) LIVE 16/12 (b3d6594):** AI-mærkningen nævner "Jespers 10 regler" + link "Se reglerne"; forsiden "Lavet af Jesper. AI skriver efter hans 10 regler."; "Hvem står bag" + "De 10 regler" (læserversion) på /da/metode/ og /how-we-work/. Jesper: kun fornavn, hans rolle = har skrevet reglerne (ikke kilder, ikke læser udgaverne). Næste: (2) sproget, så evt. (3) (formatvalg, Jesper).
 - [ ] **Stabilitetsperioden kører igen: dag 10 af 14 den 10/12 (dag 1 = 1/12, dag 14 = sø 14/12).** Tjekket 10/12 (sent.log, "Sendt"-commits, git log): 1/12-10/12 alle sendt, PR 46-55, ingen huller. Ugekvoten ramte IKKE 6-7/12 (prognosen fra 30/11 holdt ikke; planen er stadig Pro, ingen ekstra forbrug).
   - Risiko i weekenden 13-14/12: kl. ca. 22 den 10/12 var ugekvoten 56 % brugt efter ca. 3,6 dage (nulstilles man 14/12 kl. 08 dansk tid, efter routines). Samme tempo (ca. 15 %/dag) giver 100 % ca. sø 13/12, så 13/12 og især 14/12 kan falde ud. Under ca. 11 %/dag resten af ugen er nok til at holde.
   - Huller i alt siden 12/10: 14-16/11, 23/11, 29-30/11 = 6 dage.

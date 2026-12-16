@@ -5,12 +5,19 @@ metadata:
   node_type: memory
   type: project
   originSessionId: b8e3a230-7b07-4e90-9530-645548d14765
-  modified: 2026-12-10T21:50:33.140Z
+  modified: 2026-12-16T17:24:32.942Z
 ---
 
-# 7am AI: handoff (seneste: 15. dec. 2026)
+# 7am AI: handoff (seneste: 16. dec. 2026)
 
 Detaljer i [[project-7amai-todo]]; gammel historik i [[project-7amai-todo-arkiv]]. Overskriv denne fil ved hver sessions afslutning.
+
+## 16/12 (lokal session)
+- 16/12 sendt (PR 61): 16 dage uden hul. Leveret-tal uændret (4/1/2), LinkedIn-teksten holder.
+- Jesper valgte troværdigheden før LinkedIn-rettelser. Audit: (1) intet menneske, (2) oversat dansk, (3) skabelon-følelse. Se to-do "Nu".
+- (1) live b3d6594, tjekket live 375 px (ingen vandret scroll) og i /mail/da.txt + /mail/en/. Lys tilstand ikke set. Jesper: kun fornavn; skriv kun, at han har skrevet reglerne (han vælger ikke kilder og læser ikke udgaverne).
+- Faldgrube: de 10 regler findes nu to steder (EDITORIAL.md + læserversion i how-we-work.html/da/metode.html); note i EDITORIAL.md. disclosure_reviewed (EN) er uændret, fordi guard-hooken tjekker "Reviewed by Jesper".
+- Næste: (2) sproget (apostrof-regel, engelske mærker på dansk side, oversatte overskrifter) i INSTRUCTIONS/STYLE + evt. i18n-mærker; LinkedIn-teksten venter stadig.
 
 ## 15/12 aften (lokal session)
 - Pull til 33d8847. restore-memory.ps1 skrev til forkert mappe (`C-Users-havnd` i stedet for `C--Users-havnd`); rettet (alle ikke-alfanumeriske tegn -> "-"). Den forkerte mappe `C:\Users\havnd\.claude\projects\C-Users-havnd` findes stadig (kun kopier, kan slettes).
