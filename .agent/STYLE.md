@@ -136,6 +136,19 @@ Eksempel: udgaven 26. oktober 2026 (`_posts/2026-10-26-*.md` og `_da/2026-10-26-
 - Brug danske ord, når de findes og er naturlige ("pris", "gratis", "udvikler"), men behold de
   engelske fagudtryk, som danske udviklere selv bruger ("API", "open source", "token", "prompt").
 - Æ, ø og å. Datoer som "1. december". Tal med punktum som tusindtalsseparator ("1.500 ord").
+- **Overskriften skrives på dansk fra bunden**, ikke oversat fra den engelske. Spørg: hvad ville
+  en dansk journalist skrive? Højst én genitiv i en overskrift. Før/efter (Jesper 16/12):
+  - "GitLab dæmper de skjulte ordrer, det giver AI-kodeagenter" -> "GitLab dæmper skjulte instruktioner til AI-kodeagenter"
+  - "OpenAI's AI holder et angreb på NGINX i gang, hvor et script giver op" -> "En OpenAI-model holder et NGINX-angreb kørende, hvor et fast script giver op"
+  - "En AI-agent finder HDMI-kopibeskyttelsens nøgler i skærmes offentlige software" -> "En AI-agent finder HDMI-nøgler i offentlig skærmsoftware"
+- Aldrig "OpenAI's AI" eller "dets AI": skriv "en OpenAI-model" eller modellens navn.
+- Oversæt meningen, ikke ordene: "orders" til en AI er "instruktioner", ikke "ordrer";
+  "stopped in every attempt they saw" er "slog fejl hver gang", ikke "stoppede i hvert forsøg, de så".
+- Genitiv: apostrof kun efter forkortelse, tal eller stort bogstav (EU's, Ai2's, OpenAI's), ellers
+  bare s (Googles, Coheres, Hugging Faces, Claudes). `readability.py` tjekker det.
+- "Det er som ..." (engelsk "It's like ...") højst én gang pr. udgave på hvert sprog. Start ellers
+  sammenligningen direkte med billedet: "To taxaer koster det samme pr. km, men den ene kender en
+  kortere vej." `readability.py` tjekker det.
 
 ## Paper of the day og Explained
 - **Paper:** Samme tråd: hvilket problem, hvad de prøvede, hvad de fandt (ét tal, sat i forhold),

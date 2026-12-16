@@ -175,9 +175,26 @@ def check_balance(path, core):
     return problems
 
 
+# Dansk genitiv: apostrof kun efter forkortelse, tal eller stort bogstav (EU's, Ai2's, OpenAI's),
+# ellers bare s (Coheres, Hugging Faces, Claudes). Ord med punktum (llama.cpp's) er filnavne og ok;
+# navne på 2 bogstaver (Go's) beholder apostroffen, fordi "Gos" læses forkert; "Let's" er et engelsk citat.
+DA_GENITIVE = re.compile(r"(?<![\w.])(?!Let['’])([A-Za-zÆØÅæøå][\w-]{1,}[a-zæøå])['’]s\b")
+EN_LABELS = re.compile(r'<span class="(?:track|signal[^"]*)">(General|Europe|Big deal|Worth knowing|Quick hit)</span>')
+
+
+def check_danish(text):
+    found = []
+    plain = re.sub(r'https?://\S+', '', text)
+    for word in sorted(set(m.group(1) for m in DA_GENITIVE.finditer(plain))):
+        found.append(f'genitiv "{word}\'s": skriv "{word}s" (apostrof kun efter forkortelse, tal eller stort bogstav)')
+    for label in sorted(set(EN_LABELS.findall(text))):
+        found.append(f'engelsk label "{label}" på den danske side (se INSTRUCTIONS, labels på dansk)')
+    return found
+
+
 def analyse(path, fix):
     text = open(path, encoding='utf-8').read()
-    norm = path.replace('\\', '/')
+    norm = '/' + path.replace('\\', '/')
     danish = '/_da/' in norm or '_explained/da/' in norm
     explainer = '_explained/' in norm
     front, body = split_front(text)
@@ -247,6 +264,12 @@ def analyse(path, fix):
             problems.append(f'sætning på {len(words(s))} ord (højst {MAX_SENTENCE}): "{s[:90]}..."')
     if '!' in ' '.join(paras):
         problems.append('udråbstegn i teksten')
+    if danish:
+        problems.extend(check_danish(text))
+    like = 'Det er som' if danish else r"It(?:'s| is) like"
+    likes = len(re.findall(r'\b' + like, text))
+    if likes > 1 and not explainer:
+        problems.append(f'"{"Det er som" if danish else "It is like"}" står {likes} gange (højst 1; start sammenligningen med billedet, STYLE.md)')
     for p in paras:
         if len([s for s in SENTENCE_END.split(p) if words(s)]) > 3:
             notes.append(f'afsnit med mere end 3 sætninger: "{p[:70]}..."')

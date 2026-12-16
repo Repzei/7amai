@@ -1,5 +1,5 @@
 ---
-title: "OpenAI's AI holder et angreb på NGINX i gang, hvor et script giver op"
+title: "En OpenAI-model holder et NGINX-angreb kørende, hvor et fast script giver op"
 summary: "OpenAI har vist en model, der styrer et angreb på en kendt fejl i NGINX, mens det kører, og lykkes, hvor et fast script stopper. Desuden: Storbritannien pålægger Meta at holde konkurrerende AI-assistenter på WhatsApp, Googles Gemini Decision 2, Go's nye regler for AI-skrevet kode, penge og love til AI-revisorer, billeder lavet i browseren og en model, der lærer af sine forkerte svar."
 date: 2026-12-16 07:00:00 +0100
 reviewed: false
@@ -23,7 +23,7 @@ items:
   - { n: 7, anchor: "flex-wrong-attempts", signal: worth, tracks: [build, general], min: 1, source: official, number: "3,3 point", number_label: "flere løste opgaver på 8 forsøg end med friske, separate forsøg", topic: research, why: "En model kan blive bedre til en opgave uden ny træning, bare ved at styre væk fra sine egne fejl." }
 ---
 
-### 1. OpenAI's AI holder et angreb på NGINX i gang, hvor et script giver op {#openai-nginx-live-exploit}
+### 1. En OpenAI-model holder et NGINX-angreb kørende, hvor et fast script giver op {#openai-nginx-live-exploit}
 <p class="item-meta"><span class="signal signal-big">Stor nyhed</span><span class="track">Generelt</span><span class="track">Build</span><span class="track">1½ min</span></p>
 
 <p class="short"><span>Kort fortalt</span>OpenAI har vist en model, der styrer et angreb på en kendt fejl i NGINX, mens det kører. Den kom ind hver gang, hvor et fast angrebsscript stoppede.</p>

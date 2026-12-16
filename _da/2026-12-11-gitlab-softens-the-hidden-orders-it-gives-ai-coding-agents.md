@@ -1,5 +1,5 @@
 ---
-title: "GitLab dæmper de skjulte ordrer, det giver AI-kodeagenter"
+title: "GitLab dæmper skjulte instruktioner til AI-kodeagenter"
 summary: "GitLabs issue-sider har haft skjult tekst, der fortæller AI-kodeagenter, hvad de skal læse, og hvilke værktøjer de skal bruge, og administratorer kunne ikke slå den fra. Efter offentlig kritik har GitLab ændret ordlyden. Desuden: Anthropic kan ikke længere kalde én AI-risiko lav, Google lancerer en transskriptionsmodel og klogere skills i Chrome, Nscale sætter et kæmpe datacenter på pause, en åben talemodel der forstår dansk, og hvordan hukommelsesbesparelser kan få en model til at ignorere sine regler."
 date: 2026-12-11 07:00:00 +0100
 reviewed: false
@@ -21,7 +21,7 @@ items:
   - { n: 6, anchor: "authoritykv", signal: worth, tracks: [build], min: 1, source: official, topic: research, why: "Et trick, der gør lange prompts billigere, kan i det stille svække de regler, der holder en model sikker." }
 ---
 
-### 1. GitLab dæmper de skjulte ordrer, det giver AI-kodeagenter {#gitlab-agent-prompt}
+### 1. GitLab dæmper skjulte instruktioner til AI-kodeagenter {#gitlab-agent-prompt}
 <p class="item-meta"><span class="signal signal-big">Stor nyhed</span><span class="track">Build</span><span class="track">Generelt</span><span class="track">1½ min</span></p>
 
 <p class="short"><span>Kort fortalt</span>GitLab har lagt skjult tekst til AI-kodeagenter ind på sine issue-sider. Teksten siger, hvilke filer de skal følge, og hvilket værktøj de skal bruge. Efter offentlig kritik har GitLab dæmpet ordlyden.</p>

@@ -11,6 +11,10 @@ timezone: Europe/Copenhagen
 future: true
 permalink: /:year/:month/:day/
 markdown: kramdown
+# Lige apostrof i brødteksten, så den matcher overskrifterne (titler fra front matter
+# får ikke smart quotes); ellers står "OpenAI's" og "OpenAI’s" side om side (16/12).
+kramdown:
+  smart_quotes: "apos,apos,ldquo,rdquo"
 plugins:
   - jekyll-feed
   - jekyll-redirect-from

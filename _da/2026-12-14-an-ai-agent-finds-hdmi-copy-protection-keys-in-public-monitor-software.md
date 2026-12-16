@@ -1,5 +1,5 @@
 ---
-title: "En AI-agent finder HDMI-kopibeskyttelsens nøgler i skærmes offentlige software"
+title: "En AI-agent finder HDMI-nøgler i offentlig skærmsoftware"
 summary: "En sikkerhedsforsker brugte en AI-agent til at finde hemmelige nøgler til HDMI-kopibeskyttelse i den offentlige firmware til 303 skærmmodeller og byggede en modtager, der virker. Desuden: Tetris sinker AI-hackeragenter, et procesplugin kan gøre stærke kodemodeller dårligere, knap 500.000 Claude-brugere siger, hvad de ønsker sig, Google sætter efter sigende arbejdet med Mercor på pause, en lille åben model til agenter på en bærbar, og hurtigere skærmagenter."
 date: 2026-12-14 07:00:00 +0100
 reviewed: false
@@ -23,7 +23,7 @@ items:
   - { n: 7, anchor: "vistaspec-agent-speed", signal: worth, tracks: [build], min: 1, source: official, topic: research, why: "Agenter, der arbejder længe på skærme, kan forblive hurtige uden at give dårligere svar.", tiles: [{ n: "5,79 gange", t: "hurtigere i bedste fald, med de samme svar" }] }
 ---
 
-### 1. En AI-agent finder HDMI-kopibeskyttelsens nøgler i skærmes offentlige software {#hdcp-keys-firmware}
+### 1. En AI-agent finder HDMI-nøgler i offentlig skærmsoftware {#hdcp-keys-firmware}
 <p class="item-meta"><span class="signal signal-big">Stor nyhed</span><span class="track">Generelt</span><span class="track">Build</span><span class="track">1½ min</span></p>
 <div class="number"><b>303</b><span>skærmmodeller, hvis offentlige firmware indeholdt de lækkede nøgler</span></div>
 

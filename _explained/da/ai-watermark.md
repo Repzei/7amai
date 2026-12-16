@@ -6,7 +6,7 @@ date: 2026-11-04
 minutes: 2
 other_lang_url: /explained/ai-watermark/
 read_more:
-  - { label: "Anthropic: How Claude's text watermark works (engelsk)", url: "https://www.anthropic.com/news/claude-text-watermark" }
+  - { label: "Anthropic: How Claudes text watermark works (engelsk)", url: "https://www.anthropic.com/news/claude-text-watermark" }
   - { label: "Google AI for Developers: SynthID Text (engelsk)", url: "https://ai.google.dev/responsible/docs/safeguards/synthid" }
 short: |
   Et AI-vandmærke er et skjult mønster, som en model lægger i det, den laver. Du kan ikke se det, men den, der har den rigtige nøgle, kan tjekke for det bagefter.

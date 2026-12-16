@@ -1,6 +1,6 @@
 ---
 title: "Fire hold slår puslespilstesten ARC-AGI-2 og vinder hovedpræmien"
-summary: "Fire hold kom over 85 % på puslespilstesten ARC-AGI-2 med systemer uden internet og med begrænset regnekraft, så ARC Prize endelig udbetalte sin hovedpræmie. Desuden: OpenAI siger, at dets AI har modbevist en berømt matematisk formodning, en dommer lader ChatGPT-samtaler fra en sag om et skoleskyderi blive offentlige, Gemini-agenter kan få nye regler midt i en opgave, Cohere's åbne transskriptionsmodeller og sikrere værktøjskald for agenter."
+summary: "Fire hold kom over 85 % på puslespilstesten ARC-AGI-2 med systemer uden internet og med begrænset regnekraft, så ARC Prize endelig udbetalte sin hovedpræmie. Desuden: OpenAI siger, at dets AI har modbevist en berømt matematisk formodning, en dommer lader ChatGPT-samtaler fra en sag om et skoleskyderi blive offentlige, Gemini-agenter kan få nye regler midt i en opgave, Coheres åbne transskriptionsmodeller og sikrere værktøjskald for agenter."
 date: 2026-12-08 07:00:00 +0100
 reviewed: false
 checked: true
@@ -90,7 +90,7 @@ Kilde: [blog.google](https://blog.google/innovation-and-ai/technology/developers
 
 ## Open source og lokal AI
 
-### Cohere's åbne Transcribe 2 gør tale til tekst med færre fejl {#cohere-transcribe-2}
+### Coheres åbne Transcribe 2 gør tale til tekst med færre fejl {#cohere-transcribe-2}
 <p class="item-meta"><span class="signal signal-worth">Værd at vide</span><span class="track">Build</span><span class="track">Generelt</span><span class="track">1 min</span></p>
 <div class="number"><b>4,39 %</b><span>af de engelske ord forkert i snit: bedste åbne resultat, siger Cohere</span></div>
 
@@ -98,7 +98,7 @@ Kilde: [blog.google](https://blog.google/innovation-and-ai/technology/developers
 
 At gøre optagelser til tekst er et af de mest nyttige AI-job i hverdagen. Men mange gode værktøjer sender din lyd til en andens server.
 
-Cohere's Transcribe 2 skriver i snit 4,39 % af de engelske ord forkert (se word error rate under Forklaret). Cohere siger, at det er det bedste resultat for en åben model på Hugging Face's rangliste, og bedre end OpenAI's Whisper. Cohere siger, at Nano-udgaven er lige så præcis som firmaets første model, men kun en fjerdedel så stor. Begge sætter tidsstempler på hvert ord og finder selv ud af sproget. Licensen Apache 2.0 tillader brug i firmaer.
+Coheres Transcribe 2 skriver i snit 4,39 % af de engelske ord forkert (se word error rate under Forklaret). Cohere siger, at det er det bedste resultat for en åben model på Hugging Faces rangliste, og bedre end OpenAI's Whisper. Cohere siger, at Nano-udgaven er lige så præcis som firmaets første model, men kun en fjerdedel så stor. Begge sætter tidsstempler på hvert ord og finder selv ud af sproget. Licensen Apache 2.0 tillader brug i firmaer.
 
 Fangsten: Cohere har selv udvalgt og rapporteret resultaterne, og dansk er ikke blandt de 14 sprog.
 
