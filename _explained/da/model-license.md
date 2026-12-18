@@ -17,11 +17,11 @@ En modellicens er de regler, der følger med en AI-model, man kan hente. Den for
 
 Når et firma udgiver åbne vægte, får du selve modellen som filer. Men filerne følger med en licens, og licensen bestemmer, hvad du må gøre med dem. På Hugging Face står licensens navn på modellens side, og hele teksten ligger i modellens filer.
 
-> **Tænk på det sådan her:** Både når du køber et hus, og når du lejer et, får du nøglerne. Men kun kontrakten siger, om du må rive en væg ned eller leje et værelse ud.
+> **Tænk på det sådan her:** At hente en model er som at få nøglerne til en lejlighed, du lejer. Nøglerne lukker dig ind, men lejekontrakten siger, om du må rive en væg ned eller fremleje et værelse.
 
 Licenserne falder groft i to grupper. Almindelige open source-licenser som MIT og Apache 2.0 lader alle bruge, ændre og dele modellen til næsten ethvert formål. Open Source Initiative siger, at et helt åbent AI-system skal kunne bruges til ethvert formål uden at spørge om lov.
 
-Mange firmaer skriver i stedet deres egen licens. Metas Llama-licenser, Googles vilkår for Gemma og Mistrals nye licens til Mistral 5 er eksempler. De starter tit fra en åben licens og tilføjer grænser. En almindelig grænse er, at meget store firmaer, eller firmaer der sælger modellen som en hostet tjeneste, skal lave en særskilt aftale. Andre forbyder bestemte former for brug.
+Mange firmaer skriver i stedet deres egen licens. Metas Llama-licenser, Googles vilkår for Gemma og Mistrals nye licens til Mistral 5 er eksempler. Nogle tager udgangspunkt i en åben licens som MIT og tilføjer grænser. En almindelig grænse er, at meget store firmaer, eller firmaer der sælger adgang til modellen som en tjeneste på nettet, skal lave en særskilt aftale. Andre forbyder bestemte former for brug.
 
 Derfor diskuterer folk ordet "åben". En model kan have åbne vægte uden at være open source i streng forstand.
 

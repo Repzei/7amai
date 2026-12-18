@@ -17,11 +17,11 @@ A model license is the set of rules that comes with an AI model you can download
 
 When a lab releases open weights, you get the model itself as files. But the files come with a license, and the license decides what you are allowed to do with them. On Hugging Face, the license is named on the model's page, and the full text sits in the model's files.
 
-> **Think of it like this:** buying a house and renting one both give you the keys. But only the contract tells you if you may knock down a wall or rent out a room.
+> **Think of it like this:** downloading a model is like getting the keys to a rented flat. The keys let you in, but the lease says whether you may knock down a wall or rent out a room.
 
 Licenses fall roughly into two groups. Standard open-source licenses, such as MIT or Apache 2.0, let anyone use, change and share the model for almost any purpose. The Open Source Initiative says a truly open AI system must allow use "for any purpose and without having to ask for permission".
 
-Many labs instead write their own license. Meta's Llama licenses, Google's Gemma terms and Mistral's new license for Mistral 5 are examples. They often start from an open license and add limits. A common one is that very large companies, or firms that sell the model as a hosted service, need a separate deal. Others ban certain uses.
+Many labs instead write their own license. Meta's Llama licenses, Google's Gemma terms and Mistral's new license for Mistral 5 are examples. Some start from an open license, such as MIT, and add limits. A common one: very large companies need a separate deal. So do firms that sell access to the model online. Others ban certain uses.
 
 That is why people argue about the word "open". A model can have open weights without being open source in the strict sense.
 
