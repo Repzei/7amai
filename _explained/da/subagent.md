@@ -22,4 +22,4 @@ Fordi hver subagent arbejder for sig selv, kan flere køre på samme tid. Et kod
 
 Det koster dog noget. Hver subagent læser og skriver tokens, så mange hjælpere kan stadig give en stor regning. Og når resuméerne kommer tilbage, fylder de i hovedagentens vindue.
 
-**Hvad betyder det for dig:** subagenter er grunden til, at AI-firmaerne nu konkurrerer hårdt på små, billige modeller. Når én opgave bliver til mange små, afgør hjælpermodellens pris og fart en stor del af, hvad hele opgaven koster.
+**Hvad betyder det for dig:** subagenter er en af grundene til, at små, billige modeller betyder mere og mere. Når én opgave bliver til mange små, afgør hjælpermodellens pris og fart en stor del af, hvad hele opgaven koster.

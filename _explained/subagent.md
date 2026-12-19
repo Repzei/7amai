@@ -22,4 +22,4 @@ Because each subagent works on its own, several can run in parallel. A coding to
 
 There is a cost, though. Every subagent reads and writes tokens, so many helpers can still add up to a big bill. And when the summaries come back, they take up room in the main agent's window.
 
-**Why it matters to you:** subagents are why AI companies now compete hard on small, cheap models. When one task turns into many small jobs, the price and speed of the helper model decide much of what the whole task costs.
+**Why it matters to you:** subagents are one reason small, cheap models matter more and more. When one task turns into many small jobs, the price and speed of the helper model decide much of what the whole task costs.
