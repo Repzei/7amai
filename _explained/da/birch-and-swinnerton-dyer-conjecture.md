@@ -21,7 +21,7 @@ Der er dog et nyttigt trick. Træk en ret linje gennem to af punkterne på kurve
 
 Formodningen kobler rangen til noget, der er meget lettere at tælle. Man tæller løsningerne i "urskive-regning", hvor tallene starter forfra efter et primtal som 5 eller 7. Ud fra de tal bygger matematikere en særlig funktion. Formodningen siger, at rangen er præcis, hvor kraftigt funktionen rammer nul i ét bestemt punkt.
 
-> **Tænk på det sådan her:** Du vil vide, hvor stor en skov er, men du kan ikke gå igennem den. Så du tæller træerne i mange små prøvefelter. Formodningen siger, at mønsteret i prøverne fortæller dig skovens nøjagtige størrelse.
+> **Tænk på det sådan her:** Du vil vide, hvor stor en skov er, men du kan ikke gå igennem den. Så du tæller træerne i mange små prøvefelter. Formodningen siger, at prøverne, læst på den rigtige måde, giver det nøjagtige svar og ikke bare et groft skøn.
 
 Bryan Birch og Peter Swinnerton-Dyer fandt mønsteret med tidlige computere i Cambridge i begyndelsen af 1960'erne. Den er bevist for kurver med rang nul og én, men ikke generelt. Den er et af de syv millenniumproblemer fra Clay Mathematics Institute, med 1 million dollar til et bevis. En stærkere udgave forudsiger også et nøjagtigt tal, ikke kun rangen.
 

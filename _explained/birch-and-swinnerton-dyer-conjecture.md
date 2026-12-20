@@ -21,7 +21,7 @@ There is a helpful trick, though. Draw a straight line through two such points o
 
 The conjecture connects the rank to something much easier to count. You count the solutions in "clock arithmetic", where numbers wrap around after a prime such as 5 or 7. From those counts, mathematicians build a special function. The conjecture says the rank is exactly how strongly this function hits zero at one particular point.
 
-> **Think of it like this:** You want to know how big a forest is, but you cannot walk through it. So you count the trees in many small sample squares. The conjecture says the pattern in those samples tells you the exact size of the forest.
+> **Think of it like this:** You want to know how big a forest is, but you cannot walk through it. So you count the trees in many small sample squares. The conjecture says that the samples, read the right way, give the exact answer, not just a rough guess.
 
 Bryan Birch and Peter Swinnerton-Dyer found the pattern with early computers at Cambridge in the early 1960s. It has been proved for curves of rank zero and one, but not in general. It is one of the seven Millennium Prize problems from the Clay Mathematics Institute, with $1 million for a proof. A stronger version also predicts an exact number, not just the rank.
 
