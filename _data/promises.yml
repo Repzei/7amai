@@ -8,6 +8,20 @@
 # note: optional, one short sentence, only facts from the two sources.
 # issues: our own editions about it, as date + story anchor (the same anchor is used on both languages).
 
+- id: microsoft-pqc-2027
+  company: Microsoft
+  promise:
+    en: "Move its critical products and services to stronger, post-quantum encryption by the end of 2027, moved up from 2029."
+    da: "Flytte sine kritiske produkter og tjenester over på stærkere post-kvante-kryptering inden udgangen af 2027, rykket frem fra 2029."
+  promised_on: 2026-12-18
+  promised_source: https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/
+  deadline: 2027-12-31
+  status: not_yet
+  status_on: 2026-12-21
+  status_source: https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/
+  issues:
+    - { date: 2026-12-21, anchor: microsoft-pqc-2027 }
+
 - id: mistral-crashtral-open-weights
   company: Mistral
   promise:
