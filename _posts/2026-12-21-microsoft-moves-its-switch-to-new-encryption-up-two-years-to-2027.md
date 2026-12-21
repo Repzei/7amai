@@ -3,15 +3,14 @@ title: "Microsoft moves its switch to new encryption up two years, to 2027"
 summary: "Microsoft will move its critical products to new, harder-to-break encryption by the end of 2027, not 2029, and says AI is the reason. Also: the US Senate votes to track AI chips, a bug showed strangers the titles of Gemini chats, OpenAI's models program a chip they had never seen, a voice AI that works while it talks, a 27B model in a 6 GB file, and when coding agents should clean their memory."
 date: 2026-12-21 07:00:00 +0100
 reviewed: false
-checked: false
-control: pending
+checked: true
 minutes: 7
 explained: { main: "hybrid-cryptography", from: 1, more: ["quantization", "prompt-caching"] }
 today:
   - { t: "Microsoft will switch its critical products to new encryption by 2027, not 2029.", why: "Anyone who uses Windows, Azure or .NET." }
   - { t: "The US Senate passed a bill to block top AI chips for China and track them.", why: "Chip buyers and anyone who rents AI computing." }
   - { t: "A fixed Gemini bug let strangers see the titles of other people's chats.", why: "Everyone who tells an AI chatbot private things." }
-  - { t: "OpenAI says its models learned to program Etched's new AI chip from the manual.", why: "Anyone watching who can compete with Nvidia." }
+  - { t: "OpenAI says its models learned to program Etched's new AI chip from the manual.", why: "Anyone curious how fast new AI chips can catch up." }
   - { t: "Thinking Machines launched a voice AI that keeps talking while it works.", why: "People who want to talk to an AI, not type." }
 other_lang_url: /da/2026/12/21/
 items:
@@ -32,7 +31,7 @@ items:
 
 Almost everything you do online is protected by encryption. Most of it rests on math problems that are very hard to solve. For years, the big worry was a future quantum computer that could solve them, so companies are moving to new methods built on different math.
 
-On Friday, Microsoft moved its own deadline: its critical products and services should switch by the end of 2027, not 2029. The reason is recent work by AI labs, which suggests AI can find new attacks on the math behind today's encryption. On 6 December, OpenAI and Anthropic said their models had found such weak spots.
+On Friday, Microsoft moved its own deadline: its critical products and services should switch by the end of 2027, not 2029. The reason is recent work by AI labs, which suggests AI can find new attacks on the math behind today's encryption. Earlier this month, OpenAI and Anthropic said their models had found such weak spots.
 
 Microsoft will use hybrid cryptography (see Explained). An old and a new method work together, so your data stays safe if one of them breaks. The work starts in SymCrypt, the encryption library inside Windows, Azure Linux and .NET.
 
@@ -52,9 +51,9 @@ Powerful AI chips are hard to track once they are sold. On 3 December, Nvidia bo
 
 Early on Sunday, the Senate passed a package of chip bills without a single objection, CNBC reports. It would block the strongest AI chips for countries such as China and Iran. It would also require location checks on advanced chips.
 
-Nvidia is already tightening up. In documents CNBC has seen, it asks smaller cloud firms to check their customers' customers. One chip reseller says buying a small cluster of servers now takes 12 months, up from 8.
+Nvidia is already tightening up. In documents CNBC has seen, it asks AI cloud providers to check their customers' customers. One chip reseller estimates that buying a small cluster of servers now takes 12 months, up from 8.
 
-But the bill is not law yet. The same rules were meant to ride on the yearly defense bill, which failed. The House could vote next week at the earliest.
+But the bill is not law yet. The same rules were meant to ride on the yearly defense bill, which failed. The House could take it up as early as this week.
 
 <div class="why"><b>Why it matters</b><p>A chip with a location check works a bit like a phone with "find my device". The seller can see if it turns up where it should not. For everyone who rents AI computing, more checks can mean slower access.</p></div>
 
@@ -70,7 +69,7 @@ Gemini gives each chat a short title. That title can say a lot, because it sums 
 
 The researcher found that Gemini's service for live updates sent these titles to anyone who asked in the right way. No Google account and no link were needed, just four web requests. The feed showed titles and chat IDs from other users, but not the questions or Gemini's answers.
 
-He reported it on 7 September, and Google marked it fixed on 19 November. He published the details on Saturday. But we only have his account, and the write-up does not say whether anyone else used the hole.
+The researcher reported it on 7 September, and Google marked it fixed on 19 November. The details came out on Saturday. But we only have the researcher's account, and the write-up does not say whether anyone else used the hole.
 
 <div class="why"><b>Why it matters</b><p>Even when the chat itself stays private, a title can give away what you were worried about. The bug is fixed, so there is nothing to do. It shows that the parts around an AI app can leak too.</p></div>
 
@@ -84,7 +83,7 @@ Source: [paul.koeck.dev](https://paul.koeck.dev/writeups/gemini-chat-titles) · 
 
 Every AI chip needs kernels: small programs, tuned by hand, that do the heavy math. A new chip is only useful once someone has written them for it.
 
-OpenAI worked with Etched, a startup that builds its own AI chip. Etched's design was not in the models' training data, so they learned from its documentation and from measuring their own code. One kernel built from scratch reached 97% of the chip's estimated top speed in 28 hours. For a large DeepSeek model under heavy load, the models made it 116% faster than an already tuned version.
+OpenAI worked with Etched, which is getting its first chip system ready for mass production. Etched's design was not in the models' training data, so they learned from its documentation and from measuring their own code. One kernel built from scratch reached 97% of the chip's estimated top speed in 28 hours. For a large DeepSeek model under heavy load, the models made it 116% faster than an already tuned version.
 
 But these are OpenAI's own "early results", and nobody outside has repeated them. The code is not public.
 

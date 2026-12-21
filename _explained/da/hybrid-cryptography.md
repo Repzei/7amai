@@ -21,6 +21,6 @@ I dag parrer man som regel en klassisk metode, fx elliptiske kurver, med en ny p
 
 På internettet bruges det mest, når din browser og en sikker hjemmeside aftaler en nøgle. Din enhed og serveren kører begge metoder og blander de to resultater til én nøgle. Internettets standardorganisation IETF beskriver det for TLS 1.3, protokollen bag hængelåsen i din browser. Reglen er enkel: nøglen er sikker, så længe mindst én af metoderne ikke er brudt.
 
-Prisen er lille. Beskederne bliver lidt større, og computeren arbejder lidt mere. Til gengæld kan firmaer skifte til nye metoder nu uden at stole helt på dem endnu. Microsoft bruger den metode i sit skift til post-kvante-kryptering og påpeger, at hybrider gør det lettere at udskifte en metode senere, når standarderne ændrer sig.
+Det har en pris: beskederne bliver større, og computeren skal arbejde mere. Til gengæld kan firmaer skifte til nye metoder nu uden at stole helt på dem endnu. Microsoft bruger den metode i sit skift til post-kvante-kryptering og påpeger, at hybrider gør det lettere at udskifte en metode senere, når standarderne ændrer sig.
 
 **Hvad betyder det for dig:** Du ser det sjældent, fordi browsere og apps klarer det i baggrunden. Men det er grunden til, at skiftet til ny kryptering kan ske hurtigt uden at gøre noget mindre sikkert. Svigter den ene lås, holder den anden stadig.

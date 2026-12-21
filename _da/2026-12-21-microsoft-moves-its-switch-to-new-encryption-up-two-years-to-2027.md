@@ -1,17 +1,16 @@
 ---
 title: "Microsoft rykker skiftet til ny kryptering to år frem, til 2027"
-summary: "Microsoft vil flytte sine kritiske produkter over på ny, sværere at bryde kryptering inden udgangen af 2027 i stedet for 2029, og peger på AI som grunden. Desuden: USA's senat stemmer for at spore AI-chips, en fejl viste fremmede titlerne på Gemini-chats, OpenAI-modeller programmerer en chip, de aldrig havde set, en stemme-AI der arbejder, mens den taler, en 27B-model i en fil på 6 GB, og hvornår kodeagenter bør rydde op i hukommelsen."
+summary: "Microsoft vil flytte sine kritiske produkter over på ny kryptering, der er sværere at bryde, inden udgangen af 2027 i stedet for 2029, og peger på AI som grunden. Desuden: USA's senat stemmer for at spore AI-chips, en fejl viste fremmede titlerne på Gemini-chats, OpenAI-modeller programmerer en chip, de aldrig havde set, en stemme-AI der arbejder, mens den taler, en 27B-model i en fil på 6 GB, og hvornår kodeagenter bør rydde op i hukommelsen."
 date: 2026-12-21 07:00:00 +0100
 reviewed: false
-checked: false
-control: pending
+checked: true
 minutes: 7
 explained: { main: "hybrid-cryptography", from: 1, more: ["quantization", "prompt-caching"] }
 today:
   - { t: "Microsoft skifter sine kritiske produkter til ny kryptering i 2027 i stedet for 2029.", why: "Alle, der bruger Windows, Azure eller .NET." }
   - { t: "USA's senat har vedtaget en lov, der stopper de stærkeste AI-chips til Kina og sporer dem.", why: "Chipkøbere og alle, der lejer AI-computerkraft." }
   - { t: "En nu rettet fejl i Gemini lod fremmede se titlerne på andres chats.", why: "Alle, der fortæller en AI-chatbot private ting." }
-  - { t: "OpenAI siger, at firmaets modeller lærte at programmere Etcheds nye AI-chip ud fra manualen.", why: "Alle, der følger med i, hvem der kan konkurrere med Nvidia." }
+  - { t: "OpenAI siger, at firmaets modeller lærte at programmere Etcheds nye AI-chip ud fra manualen.", why: "Alle, der er nysgerrige på, hvor hurtigt nye AI-chips kan indhente de store." }
   - { t: "Thinking Machines har lanceret en stemme-AI, der bliver ved med at tale, mens den arbejder.", why: "Folk, der hellere vil tale med en AI end skrive." }
 other_lang_url: /2026/12/21/
 items:
@@ -32,7 +31,7 @@ items:
 
 Næsten alt, hvad du gør på nettet, er beskyttet af kryptering. Det meste hviler på matematikproblemer, der er meget svære at løse. I årevis var den store bekymring en fremtidig kvantecomputer, der kunne løse dem, så firmaer skifter nu til nye metoder bygget på anden matematik.
 
-I fredags rykkede Microsoft sin egen frist: firmaets kritiske produkter og tjenester skal skifte inden udgangen af 2027, ikke 2029. Grunden er nyt arbejde fra AI-laboratorier, der tyder på, at AI kan finde nye angreb på matematikken bag nutidens kryptering. Den 6. december sagde OpenAI og Anthropic, at deres modeller havde fundet sådanne svage punkter.
+I fredags rykkede Microsoft sin egen frist: firmaets kritiske produkter og tjenester skal skifte inden udgangen af 2027, ikke 2029. Grunden er nyt arbejde fra AI-laboratorier, der tyder på, at AI kan finde nye angreb på matematikken bag nutidens kryptering. Tidligere på måneden sagde OpenAI og Anthropic, at deres modeller havde fundet sådanne svage punkter.
 
 Microsoft vil bruge hybrid kryptering (se Forklaret). En gammel og en ny metode arbejder sammen, så dine data er sikre, selv hvis den ene bliver brudt. Arbejdet starter i SymCrypt, krypteringsbiblioteket i Windows, Azure Linux og .NET.
 
@@ -52,9 +51,9 @@ Kraftige AI-chips er svære at holde styr på, når de først er solgt. Den 3. d
 
 Tidligt søndag vedtog Senatet en pakke chiplove uden en eneste indsigelse, skriver CNBC. Den vil stoppe de stærkeste AI-chips til lande som Kina og Iran. Den kræver også, at avancerede chips kan stedfæstes.
 
-Nvidia strammer allerede op. I dokumenter, CNBC har set, beder firmaet mindre cloudfirmaer om at tjekke deres kunders kunder. En chipforhandler siger, at det nu tager 12 måneder at købe en lille klynge servere, mod 8 før.
+Nvidia strammer allerede op. I dokumenter, CNBC har set, beder firmaet udbydere af AI-cloud om at tjekke deres kunders kunder. En chipforhandler anslår, at det nu tager 12 måneder at købe en lille klynge servere, mod 8 før.
 
-Men loven er ikke vedtaget endnu. De samme regler skulle have været en del af den årlige forsvarslov, som faldt. Repræsentanternes Hus kan tidligst stemme i næste uge.
+Men loven er ikke vedtaget endnu. De samme regler skulle have været en del af den årlige forsvarslov, som faldt. Repræsentanternes Hus kan tage den op allerede i denne uge.
 
 <div class="why"><b>Derfor er det vigtigt</b><p>En chip med stedfæstelse virker lidt som en telefon med "find min enhed". Sælgeren kan se, hvis den dukker op et sted, den ikke burde være. For alle, der lejer AI-computerkraft, kan flere tjek betyde langsommere adgang.</p></div>
 
@@ -70,7 +69,7 @@ Gemini giver hver chat en kort titel. Den titel kan sige meget, fordi den opsumm
 
 Forskeren fandt ud af, at Geminis tjeneste til live-opdateringer sendte titlerne til alle, der spurgte på den rigtige måde. Det krævede ingen Google-konto og intet link, bare fire forespørgsler på nettet. Strømmen viste titler og chat-ID'er fra andre brugere, men ikke spørgsmålene eller Geminis svar.
 
-Han meldte fejlen den 7. september, og Google markerede den som rettet den 19. november. I lørdags offentliggjorde han detaljerne. Men vi har kun hans beretning, og den siger ikke, om andre har brugt hullet.
+Forskeren meldte fejlen den 7. september, og Google markerede den som rettet den 19. november. Detaljerne kom ud i lørdags. Men vi har kun forskerens beretning, og den siger ikke, om andre har brugt hullet.
 
 <div class="why"><b>Derfor er det vigtigt</b><p>Selv når selve chatten forbliver privat, kan en titel afsløre, hvad du var bekymret for. Fejlen er rettet, så du skal ikke gøre noget. Den viser, at også delene omkring en AI-app kan lække.</p></div>
 
@@ -84,9 +83,9 @@ Kilde: [paul.koeck.dev](https://paul.koeck.dev/writeups/gemini-chat-titles) · <
 
 Alle AI-chips har brug for kernels: små programmer, finjusteret i hånden, der laver den tunge matematik. En ny chip er først nyttig, når nogen har skrevet dem til den.
 
-OpenAI har arbejdet sammen med Etched, en startup, der bygger sin egen AI-chip. Etcheds design var ikke med i modellernes træningsdata, så de lærte af dokumentationen og af at måle deres egen kode. En kernel, bygget fra bunden, nåede 97 % af chippens anslåede topfart på 28 timer. For en stor DeepSeek-model under høj belastning gjorde modellerne den 116 % hurtigere end en version, der allerede var optimeret.
+OpenAI har arbejdet sammen med Etched, der er ved at gøre sit første chipsystem klar til masseproduktion. Etcheds design var ikke med i modellernes træningsdata, så de lærte af dokumentationen og af at måle deres egen kode. En kernel, bygget fra bunden, nåede 97 % af chippens anslåede topfart på 28 timer. For en stor DeepSeek-model under høj belastning gjorde modellerne den 116 % hurtigere end en version, der allerede var optimeret.
 
-Men det er OpenAIs egne "tidlige resultater", og ingen udefra har gentaget dem. Koden er ikke offentlig.
+Men det er OpenAI's egne "tidlige resultater", og ingen udefra har gentaget dem. Koden er ikke offentlig.
 
 <div class="why"><b>Derfor er det vigtigt</b><p>Hver ny chip må vente på den her software, før nogen kan bruge den. Kan modeller skrive den på en dag, kan nye chips blive klar meget hurtigere, og nye chipproducenter kan hurtigere indhente de store.</p></div>
 
@@ -112,7 +111,7 @@ Gode lokale modeller er store. Qwen3.8-27B, en populær åben model, kræver i s
 
 LoyalAI har skrumpet den med en ekstrem form for kvantisering (se Forklaret). De fleste af dens tal gemmes som bare -1, 0 eller 1, så filen er 8,7 gange mindre. I test af at følge instruktioner og bruge værktøjer er den lige så god som originalen eller bedre. Den har Apache 2.0-licensen, så alle må bruge den.
 
-Men tallene er LoyalAIs egne, og det er det første checkpoint af en model, der stadig trænes. Den kræver også en rettet udgave af llama.cpp, så den kan endnu ikke installeres med et enkelt klik.
+Men tallene er LoyalAI's egne, og det er det første checkpoint af en model, der stadig trænes. Den kræver også en rettet udgave af llama.cpp, så den kan endnu ikke installeres med et enkelt klik.
 
 <div class="why"><b>Derfor er det vigtigt</b><p>Kan en model af den størrelse køre godt på 6 GB, kræver en stærk privat assistent ikke længere en gaming-pc eller skyen. Dine chats og filer kan blive på din egen maskine.</p></div>
 
