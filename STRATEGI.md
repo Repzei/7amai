@@ -195,7 +195,7 @@ prompts), som kræver mennesker. Ingen af dem viser kildesikkerhed eller en åbe
 - **Venter:** fast LinkedIn-rutine (Jespers tid), søgning (ved ca. 60+ udgaver), danske
   sponsorer (fase 3).
 - **Laves ikke:** værktøjskatalog, prompt-bibliotek, kurser/akademi, community, betalt niveau,
-  ugebrev eller flere nyhedsbreve.
+  flere nyhedsbreve. (Ugebrevet var også fravalgt; genåbnet af Jesper 22/12, se 8.)
 
 Rækkefølge: (1) videresend- og del-links, (2) "Sådan arbejder vi" + rettelsesliste, (3)
 emnesider + danske søgeord, (4) "Shipped or not?", (5) mål og justér ca. 25. nov.
@@ -207,6 +207,13 @@ emnesider + danske søgeord, (4) "Shipped or not?", (5) mål og justér ca. 25. 
 2. Valgfrie spor (fase 0: mærkning, fase 1: fravalg i mailen)
 3. Henvisningsprogram (fase 1)
 4. "Shipped or not?" og emnesider (rykket frem fra fase 2 den 29. okt. 2026, se 7.1)
+5. Ugeudgave søndag morgen (Jesper 22/12): de vigtigste historier fra ugens 7 udgaver, ingen ny
+   research. Læseren vælger dagligt eller ugentligt ved tilmelding, så ingen får dårlig
+   samvittighed over ulæste mails.
+
+**Afsendelse kl. 6 (Jesper 22/12):** dem, der møder kl. 7, skal have den, før de tager afsted.
+Udkastet er færdigt ca. kl. 4:45 dansk tid (målt 13-22/12), så kun afsendelsen flyttes.
+One-lineren "7 minutter kl. 7" (låst 15/12) skal omformuleres; Jesper vælger ordlyden.
 
 **Nej, droppet efter kritik:**
 - Pristracker for modeller: Artificial Analysis og OpenRouter gør det bedre.
@@ -239,6 +246,7 @@ emnesider + danske søgeord, (4) "Shipped or not?", (5) mål og justér ca. 25. 
 
 ## Låste beslutninger
 
+- Afsendelse kl. 6 dansk tid (Jesper 22/12; navnet bliver, ordlyden af løftet vælger Jesper). Ugeudgave søndag (Jesper 22/12)
 - Navn 7am AI, domæne 7amai.com. Format: kl. 7, alle 7 dage, ca. 7 minutters læsning + Explained (Jesper 15./16. okt. 2026; erstatter "højst 7 minutter" fra 12. okt., der erstattede "7 historier")
 - Engelsk hovedudgave + automatisk dansk udgave
 - Tre spor, som læseren selv vælger (alle får alt som udgangspunkt)
