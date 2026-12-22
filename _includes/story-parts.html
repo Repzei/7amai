@@ -1,0 +1,62 @@
+{%- comment -%}
+Deler en historie op. `chunk` = teksten efter '<h3' i udgavens færdige HTML, `post` = udgaven.
+Sætter: anchor, title, item, story (til næste h2), tail (resten), short_text ("Kort fortalt" uden
+label), item_min og src_items (kilderne som <li>, højst `limit`, ellers alle; tom ved ukendt format).
+Kildelinjen fjernes fra `story`, når src_items er sat. Bruges af issue.html og home.html.
+{%- endcomment -%}
+{%- assign head = include.chunk | split: '</h3>' | first -%}
+{%- assign rest = include.chunk | remove_first: head | remove_first: '</h3>' -%}
+{%- assign head_parts = head | split: '"' -%}
+{%- assign anchor = head_parts[1] -%}
+{%- assign title = head | split: '">' | last -%}
+{%- assign item = include.post.items | where: "anchor", anchor | first -%}
+{%- if item and item.n -%}
+  {%- assign num_prefix = item.n | append: '. ' -%}
+  {%- assign title_start = title | slice: 0, num_prefix.size -%}
+  {%- if title_start == num_prefix -%}{%- assign title = title | remove_first: num_prefix -%}{%- endif -%}
+{%- endif -%}
+{%- assign story = rest | split: '<h2' | first -%}
+{%- assign tail = rest | remove_first: story | strip -%}
+{%- assign short_text = '' -%}
+{%- if story contains '<p class="short"><span>' -%}
+  {%- assign short_text = story | split: '<p class="short"><span>' | last | split: '</p>' | first | split: '</span>' | last | strip -%}
+{%- endif -%}
+{%- assign item_min = '' -%}
+{%- if story contains '<p class="item-meta">' -%}
+  {%- assign meta = story | split: '<p class="item-meta">' | last | split: '</p>' | first -%}
+  {%- assign last_track = meta | split: '<span class="track">' | last | split: '</span>' | first -%}
+  {%- if meta contains '<span class="track">' and last_track contains 'min' -%}{%- assign item_min = last_track -%}{%- endif -%}
+{%- endif -%}
+{%- assign src_items = '' -%}
+{%- if story contains '<p class="sources">' -%}
+  {%- assign s_inner = story | split: '<p class="sources">' | last | split: '</p>' | first -%}
+  {%- assign s_old = '<p class="sources">' | append: s_inner | append: '</p>' -%}
+  {%- assign s_head = s_inner | split: '<a ' | first -%}
+  {%- assign s_tokens = s_inner | remove_first: s_head | split: ' · ' -%}
+  {%- assign s_ok = true -%}{%- assign s_n = 0 -%}{%- assign s_li = '' -%}{%- assign s_hidden = 0 -%}
+  {%- for tok in s_tokens -%}
+    {%- assign tk = tok | strip -%}
+    {%- if tk contains '<a ' -%}
+      {%- assign s_n = s_n | plus: 1 -%}
+      {%- if include.limit and s_n > include.limit -%}
+        {%- assign s_hidden = s_hidden | plus: 1 -%}
+      {%- else -%}
+        {%- if s_n > 1 -%}{%- assign s_li = s_li | append: '</li>' -%}{%- endif -%}
+        {%- assign s_li = s_li | append: '<li>' | append: tk -%}
+      {%- endif -%}
+    {%- elsif s_n > 0 and tk contains 'class="tag' -%}
+      {%- if s_hidden == 0 -%}{%- assign s_li = s_li | append: ', ' | append: tk -%}{%- endif -%}
+    {%- else -%}
+      {%- assign s_ok = false -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if s_ok and s_n > 0 -%}
+    {%- assign src_items = s_li | append: '</li>' -%}
+    {%- if s_hidden > 0 -%}
+      {%- assign s_hidden = s_hidden | append: '' -%}
+      {%- capture s_more %}<li>{{ t.src_more | replace: '%n', s_hidden }}</li>{% endcapture -%}
+      {%- assign src_items = src_items | append: s_more -%}
+    {%- endif -%}
+    {%- assign story = story | replace_first: s_old, '' -%}
+  {%- endif -%}
+{%- endif -%}

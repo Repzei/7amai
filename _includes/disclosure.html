@@ -1,0 +1,2 @@
+{%- comment -%} AI-mærkningen for en udgave (forsiden og udgavesiden). Teksten følger `reviewed` og `checked`. Parameter: post. {%- endcomment -%}
+<p class="disclosure">{% if include.post.reviewed %}{{ t.disclosure_reviewed }}{% elsif include.post.checked %}{{ t.disclosure_checked }}{% else %}{{ t.disclosure_ai }}{% endif %} <a href="{{ t.how_url | relative_url }}">{{ t.method_label }}</a></p>

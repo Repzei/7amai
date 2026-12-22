@@ -1,0 +1,9 @@
+{%- comment -%}
+Dato med ugedag og udgavenummer: "Tirsdag 22. december 2026" og "Nr. 69". Nummeret er antallet af
+danske udgaver til og med datoen, så begge sprog får samme nummer (dansk har alle datoer).
+Parametre: d (dato), minutes. Bruger `t` fra den side, der inkluderer.
+{%- endcomment -%}
+{%- assign no_day = include.d | date: '%Y%m%d' | plus: 0 -%}{%- assign no = 0 -%}
+{%- for p in site.da -%}{%- assign no_p = p.date | date: '%Y%m%d' | plus: 0 -%}{%- if no_p <= no_day -%}{%- assign no = no | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- assign wd = include.d | date: '%w' | plus: 0 -%}
+<p class="issue-date"><time datetime="{{ include.d | date: '%Y-%m-%d' }}">{{ t.weekdays[wd] }}{% if page.lang == 'en' %},{% endif %} {% include date.html d=include.d %}</time><span>{{ t.issue_no }} {{ no }}{% if include.minutes %}, {{ include.minutes }} min{% endif %}</span></p>

@@ -1,7 +1,7 @@
 # 7am AI: stilguide
 
-Målet: en travl læser forstår hver historie i første læsning, husker den bagefter og får en
-"nå, okay"-følelse. Også læsere, der læser langsomt, er ordblinde eller læser på deres andetsprog.
+Målet: en travl fagperson ved efter første læsning, hvad der skete, hvor sikkert det er, og om det
+kræver noget. Tonen er nøgtern: et professionelt nyhedsbrev, ikke en hyggelig blog (Jesper 22/12). Også læsere, der læser langsomt, er ordblinde eller læser på deres andetsprog.
 Klogt indhold, enkelt sprog, og hver historie er en historie, ikke en liste. Læs denne fil før du
 skriver (U4).
 
@@ -10,13 +10,16 @@ sammen", "So what" forklarede ikke noget, og tre historier om Claude stod hver f
 
 ## Fortæl en historie, ikke en liste (det vigtigste)
 Hver historie har én tråd, som læseren kan følge:
-1. **Hvorfor er det interessant?** Start med det, læseren allerede kender eller bekymrer sig om
-   (en pris, et problem, et mysterium). Det giver en grund til at læse videre.
-2. **Hvad skete der?** Nyheden, med de 1-3 vigtigste fakta.
+1. **Hvad skete der?** Nyheden står i første sætning, med de 1-3 vigtigste fakta. Aldrig en
+   opvarmning ("Prisen på en ny model afgør ofte ...", "Mange bruger AI til ...").
+2. **Hvad skal læseren vide for at forstå den?** Højst én sætning baggrund, og først efter nyheden.
 3. **Hvad er forbeholdet?** Det ærlige forbehold (hvem målte, hvad mangler, hvem kan bruge det)
    står dér, hvor påstanden står, ikke i sit eget afsnit til sidst: "I OpenAIs egen test, som ingen
    har efterprøvet, ..." Aldrig under en label som "The catch:"/"Fangsten:".
-4. **Derfor er det vigtigt:** aha-forklaringen (se nedenfor).
+4. **Derfor er det vigtigt:** konsekvensen (se nedenfor).
+
+Afsenderen er "7am AI", aldrig "vi", "jeg" eller et fornavn. Intet billedsprog om nyheden ("et nyt
+trick", "digtede tal"): skriv, hvad der skete ("opfandt tal").
 
 ## Rytme: ikke fem ens historier (Jesper 16/12)
 En udgave må ikke ligne en formular, der er fyldt ud fem gange. Vægten følger `signal`:
@@ -36,9 +39,9 @@ En udgave må ikke ligne en formular, der er fyldt ud fem gange. Vægten følger
   med et "Men ..."-afsnit, og så var skabelonen tilbage under et nyt navn. Byt ikke bare ordet ud:
   flyt forbeholdet hen til påstanden, eller lad det være historiens vinkel fra start.
   `readability.py` tjekker det.
-- **Højst 2 hverdagssammenligninger pr. udgave** (uden for Explained), og kun hvor læseren ellers
-  ikke ville forstå det. 22/12 sluttede fem af seks historier med et billede (butik, røgalarm,
-  fremvisningshus ...). De fleste Derfor-afsnit skal sige konsekvensen direkte: hvem mærker det,
+- **Ingen hverdagssammenligninger i historierne** (Jesper 22/12: for hyggeligt). De hører kun til i
+  Explained. 22/12 sluttede fem af seks historier med et billede (butik, røgalarm,
+  fremvisningshus ...). Derfor-afsnittet skal sige konsekvensen direkte: hvem mærker det,
   og hvad ændrer sig for dem.
 - Historierne må ikke alle åbne ens. "Mange/Alle/De fleste ..." som første ord højst én gang.
 - Eksemplerne i denne fil viser princippet. Genbrug aldrig deres billeder eller formuleringer
@@ -64,9 +67,8 @@ forklarer noget, eller som en opslagstavle?
 6. **Udvælg hårdt.** Ikke alle fakta fra kilden skal med. Tag dem, der bærer tråden. Model-ID'er,
    licensnavne, priser pr. 1.000 kald og parameterantal hører kun med, hvis historien handler om
    dem. Resten står i kilden, som er linket.
-7. **"Derfor er det vigtigt" giver aha-følelsen.** Ikke en ordre og ikke "change nothing". Forklar
-   konsekvensen direkte i almindeligt sprog, så læseren tænker "nå, okay". 1-3 sætninger. En
-   hverdagssammenligning er undtagelsen (højst 2 pr. udgave, se "Rytme").
+7. **"Derfor er det vigtigt" siger konsekvensen.** Hvem berøres, og hvad ændrer sig for dem. 1-2
+   sætninger, direkte og uden sammenligning. Gentag ikke det, historien allerede har sagt.
 8. **"Prøv det" / "Gør dette" kun når der er noget at gøre** (en frist, en konkret handling, et
    værktøj der kan prøves i dag). Ellers udelades linjen helt.
 9. **Overskriften er en hel, kort sætning** med udsagnsord, højst ca. 12 ord, og den lover kun
@@ -75,7 +77,7 @@ forklarer noget, eller som en opslagstavle?
 
 Forbudt (også i STRATEGI 1.4): hype ("game changer", "revolutionary", "groundbreaking"),
 "in a world where", "let's dive in", udråbstegn, retoriske spørgsmål, fyldord ("basically",
-"essentially", "it's worth noting that"), og overdrivelser, kilden ikke bærer ("most of the
+"essentially", "simply", "ganske enkelt", "it's worth noting that"), og overdrivelser, kilden ikke bærer ("most of the
 internet", "the first ever").
 
 ## Saml historier, der hører sammen
@@ -92,19 +94,18 @@ ny. Fælles "Kort fortalt" øverst, hver del 1-2 korte afsnit, ét fælles "Derf
 > Hugging Face. They use the MIT license [...] The model reads up to 1 million tokens at once. [...]
 > **So what:** If you pay for many coding-agent runs, test this model on your own tasks.
 
-**Efter** (én tråd, tre tal, aha):
+**Efter** (nyheden først, forbeholdet ved tallet, konsekvensen til sidst):
 > **The short version:** A new open model from DeepSeek scores like the top models on a coding
 > test, but each task costs cents instead of dollars.
 >
-> When you use an AI agent to write code, you do not pay for the answer. You pay for every word the
-> model reads and writes on the way there. So the real price is the cost of finishing a task.
+> DeepSeek has updated its Flash model, and a coding task now costs just under $0.20. Rivals land at
+> $2 or more. The figures come from DeepSeek's own test, which nobody has checked yet.
 >
-> That is where DeepSeek's new Flash model stands out. On DeepSeek's own coding test, which nobody
-> has checked yet, a task costs just under $0.20, while rivals land at $2 or more. It also scores a
-> little above Claude Opus 5 there, though Opus 5 is still ahead on most other tests.
+> The model scores a little above Claude Opus 5 on that test. Opus 5 is still ahead on most others.
+> Agents pay for every word they read and write, so the cost per finished task is the real price.
 >
-> **Why it matters:** At $2 a task, you think twice before handing an agent the small jobs. At
-> twenty cents, it may be worth letting it try.
+> **Why it matters:** Teams that run many small agent jobs can test a cheaper model on their own
+> tasks before they switch.
 
 ## Dagen på 60 sekunder (`today:` i front matter)
 Én linje pr. hovedhistorie (også samlede historier), i samme rækkefølge: `t` er nyheden i én
@@ -114,11 +115,11 @@ alene. Ingen nye fakta, kun det, der står i historierne.
 
 ## Mailen (kort, Jesper 18. nov. 2026) og historierne på siden
 Mailen skal kunne læses uden at scrolle og skal skabe trafik til siden. Den viser kun: hovedhistorien
-(emne, overskrift, "Kort fortalt" med link, og nøgletallet som en linje) og derefter de andre historiers
-overskrifter som nummererede links til siden. "Derfor", "Gør dette", grafik og "Dagen på 60
+(emne, overskrift, "Kort fortalt" med link, kilder og nøgletallet som en linje) og derefter de andre
+historiers overskrifter som nummererede links til siden, hver med sin første kilde. "Derfor", "Gør dette", grafik og "Dagen på 60
 sekunder" står kun på siden. Derfor:
-- **Hver overskrift skal fortælle nyheden alene** (hvem gjorde hvad), for i mailen er den alt, læseren
-  ser. Ingen teaser-overskrifter og ingen clickbait.
+- **Hver overskrift skal fortælle nyheden alene** (hvem gjorde hvad), for i mailen ser læseren kun
+  den og kilden. Ingen teaser-overskrifter og ingen clickbait.
 - Hovedhistoriens "Kort fortalt" skal give hele nyheden i 2 sætninger, og dens `number_label`
   skal være kort (højst ca. 12 ord), fordi den står på linje med tallet på første skærm.
 
@@ -174,12 +175,11 @@ Eksempel: udgaven 26. oktober 2026 (`_posts/2026-10-26-*.md` og `_da/2026-10-26-
   "stopped in every attempt they saw" er "slog fejl hver gang", ikke "stoppede i hvert forsøg, de så".
 - Genitiv: apostrof kun efter forkortelse, tal eller stort bogstav (EU's, Ai2's, OpenAI's), ellers
   bare s (Googles, Coheres, Hugging Faces, Claudes). `readability.py` tjekker det.
-- "Det er som ..." (engelsk "It's like ...") højst én gang pr. udgave på hvert sprog, og højst 2
-  sammenligninger i alt ("Rytme"). `readability.py` tjekker "Det er som".
+- Ingen "Det er som ..." (engelsk "It's like ...") i historierne ("Rytme").
 
 ## Paper of the day og Explained
-- **Paper:** Samme tråd: hvilket problem, hvad de prøvede, hvad de fandt (ét tal, sat i forhold),
-  og derfor er det vigtigt. Skriv som til en nysgerrig kollega uden forskerbaggrund. Ingen formler.
+- **Paper:** Samme tråd: hvad de fandt (ét tal, sat i forhold), hvilket problem det handler om, hvad
+  de prøvede, og derfor er det vigtigt. Skriv som til en nysgerrig kollega uden forskerbaggrund. Ingen formler.
 - **Explained:** Skriv til en klog person, der aldrig har arbejdet med AI. Start med, hvad det er,
   i én enkel sætning. Brug én hverdagssammenligning ("Think of it like this" / "Tænk på det sådan
   her"), der faktisk passer. Forklar hvordan det virker uden formler, og slut med "Why it matters
@@ -187,5 +187,5 @@ Eksempel: udgaven 26. oktober 2026 (`_posts/2026-10-26-*.md` og `_da/2026-10-26-
 
 ## Tjek før du er færdig
 Kør `python3 .agent/readability.py --fix` på begge udgaver (U6). Læs derefter hver historie højt i
-tankerne: Har den én tråd? Giver "Derfor er det vigtigt" et aha? Står der noget, kilden ikke siger?
+tankerne: Står nyheden i første sætning? Siger "Derfor er det vigtigt" en konkret konsekvens? Står der noget, kilden ikke siger?
 Og mailen: forstår man hver nyhed alene ud fra overskriften, og hovedhistorien ud fra overskrift, tal og "Kort fortalt"?

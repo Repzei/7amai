@@ -1,629 +1,244 @@
-/* 7am AI · First Light (STRATEGI.md 1.1). Toppen er et natblåt bånd; under det papir (lys) eller
-   neutral mørkegrå (mørk, følger systemet). Jesper 18/11: ingen blå bag teksten. Evidens: mørk tekst
-   på lys bund læses bedst (Piepenbrock m.fl. 2013), ikke ren hvid bund (BDA), mørk tilstand som valg
-   (NN/g). Kontrast: brødtekst 15,2:1 på papir, grå tekst 7,1:1 (AAA) i begge tilstande.
-   Alt på solorange og guld har natblå tekst (hvid på orange er kun 2,35:1). */
+/* 7am AI · Kildesporet (Jesper valgte retningen 22/12-2026). Regler og begrundelser: DESIGN.md.
+   Hvid flade, sort tekst, og blåt betyder altid kilde eller handling. Kilderne står i deres egen
+   spalte ved siden af historien (under overskriften på telefon). Ingen versaler og ingen kursiv. */
 :root {
   color-scheme: light dark;
-  --band: #0E1A33;
-  --sky: #F5F3EE;
-  --paper: #FFFFFF;
-  --ink: #1A1D24;
-  --mist: #46526A;
-  --line: #DEDAD2;
-  --sun: #FF8A2A;
-  --sun-ink: #B4500A;
-  --gold: #FFC447;
-  --on-sun: #0E1A33;
-  --tint: #FFF4EA;
-  /* Lexend (Jesper 12/11): lavet til læseflow. Mailen bruger Arial, fordi mailprogrammer ikke henter skrifter. */
-  --font-read: Lexend, Arial, "Helvetica Neue", Helvetica, sans-serif;
-  --font-logo: "Schibsted Grotesk", Arial, sans-serif;
+  --bg: #FFFFFF;
+  --ink: #14171A;
+  --mist: #51585F;
+  --line: #D9DDE2;
+  --field: #868E96;
+  --accent: #1F3FBF;
+  --on-accent: #FFFFFF;
+  --font: "Atkinson Hyperlegible Next", Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --side: 200px;
+  --gap: 40px;
 }
-
-/* Mørk tilstand: følger systemet, men knappen i toppen (data-theme på <html>, gemt i localStorage)
-   vinder begge veje. Alle mørke farver står kun her, to gange med samme værdier. */
+/* Mørk tilstand: følger systemet, men knappen i menuen (data-theme på <html>, gemt i localStorage)
+   vinder begge veje. De mørke farver står to gange med samme værdier. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --sky: #14161B;
-    --paper: #1C1F26;
-    --ink: #E6E8EC;
-    --mist: #A3AAB8;
-    --line: #2E323B;
-    --sun-ink: #FFA366;
-    --tint: #2B2926;
-    --calm: #1C3326;
-    --calm-ink: #8FD3A8;
-    --tile: #2A2E36;
-    --tile-sub: #C9CDD4;
-    color-scheme: dark;
+    --bg: #111417; --ink: #E8EAED; --mist: #A2AAB3; --line: #2C3238; --field: #6F7881;
+    --accent: #9DB1FF; --on-accent: #111417; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --sky: #14161B;
-  --paper: #1C1F26;
-  --ink: #E6E8EC;
-  --mist: #A3AAB8;
-  --line: #2E323B;
-  --sun-ink: #FFA366;
-  --tint: #2B2926;
-  --calm: #1C3326;
-  --calm-ink: #8FD3A8;
-  --tile: #2A2E36;
-  --tile-sub: #C9CDD4;
-  color-scheme: dark;
+  --bg: #111417; --ink: #E8EAED; --mist: #A2AAB3; --line: #2C3238; --field: #6F7881;
+  --accent: #9DB1FF; --on-accent: #111417; color-scheme: dark;
 }
 :root[data-theme="light"] { color-scheme: light; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0; background: var(--sky); color: var(--ink);
-  font-family: var(--font-read); font-size: 18px; line-height: 1.6;
-}
-a { color: var(--ink); text-underline-offset: 3px; }
-a:hover { color: var(--sun-ink); }
-h1, h2, h3 { font-family: var(--font-read); line-height: 1.12; text-wrap: balance; letter-spacing: -0.02em; }
-:focus-visible { outline: 2px solid var(--sun); outline-offset: 2px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 18px/1.6 var(--font); }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: var(--accent); }
+h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.16; letter-spacing: -0.01em; text-wrap: balance; }
+p { margin: 0; }
+em, i { font-style: normal; }
+code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.85em; border: 1px solid var(--line); border-radius: 3px; padding: 1px 5px; overflow-wrap: anywhere; }
+pre { overflow-x: auto; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.site-head, .site-foot, .wrap { max-width: 720px; margin: 0 auto; padding-inline: 20px; }
-.site-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding-block: 22px 14px; }
-/* Båndet i fuld bredde uden ekstra markup: skyggen fylder ud til siderne, clip-path skærer top og bund af.
-   Logo og menu bruger op til 1160 px (Jesper 18/11, "meget samlet på midten"); læsespalten bliver 720 px. */
-.site-head { max-width: 1160px; }
-.site-head { background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); }
-.logo { display: inline-flex; align-items: flex-end; gap: 8px; color: #FFFFFF; text-decoration: none; font-family: var(--font-logo); font-weight: 900; font-size: 20px; letter-spacing: -0.02em; line-height: 1; }
-.logo .mark { width: 36px; height: 30px; flex: none; }
-.logo:hover { color: #FFFFFF; }
-.head-nav { display: flex; gap: 16px; }
-.logo { white-space: nowrap; flex: none; }
-@media (max-width: 420px) {
-  .site-head { gap: 8px; padding-inline: 14px; }
-  .head-nav { gap: 9px; }
-  .head-link { font-size: 12.5px; }
-  .logo { font-size: 18px; gap: 6px; }
-  .logo .mark { width: 30px; height: 25px; }
-}
-.head-link { color: #B9C4D8; font-family: var(--font-read); font-size: 14px; font-weight: 600; text-decoration: none; }
-.head-link:hover, .head-link:focus-visible { color: #FFFFFF; }
-.head-nav { align-items: flex-end; }
-.theme-btn { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin: 0 0 -6px; padding: 0; border: 1px solid #3A4A6B; border-radius: 999px; background: transparent; color: #B9C4D8; cursor: pointer; flex: none; }
-.theme-btn:hover, .theme-btn:focus-visible { color: #FFFFFF; border-color: #B9C4D8; }
-.theme-btn svg { width: 16px; height: 16px; }
+/* Små oplysninger: én størrelse og én vægt overalt. */
+.issue-date, .disclosure, .ic-head, .src, .tag, .g-title, .ex-head span, .ex-meta, .more-title, .lib-label,
+.legend, .signup-note, .site-foot, .issue-list time, .topic-list time, .terms .w, .stats-note, .stat span,
+.promise-head, .promise-meta, .promise-rules, .claude-note, .corr-date { font-size: 15px; line-height: 1.45; color: var(--mist); }
+
+/* Top og bund */
+.site-head { border-bottom: 3px solid var(--ink); }
+.head-in, .wrap, .site-foot { max-width: 960px; margin: 0 auto; padding-inline: 20px; }
+.head-in { display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; min-height: 60px; }
+.logo { margin-right: auto; font-weight: 800; font-size: 26px; line-height: 1; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; }
+.logo:hover { color: inherit; }
+.head-link, .menu-btn, .theme-btn { font: 600 16px/1.2 var(--font); color: var(--mist); text-decoration: none; background: none; border: 0; padding: 12px 0; cursor: pointer; }
+.head-link:hover, .menu-btn:hover, .theme-btn:hover { color: var(--accent); }
+.site-nav { display: flex; align-items: center; gap: 0 22px; }
+.menu-btn { display: none; }
+.theme-btn { display: inline-flex; align-items: center; gap: 8px; }
+.theme-btn svg { width: 18px; height: 18px; }
 .theme-btn .i-sun { display: none; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .theme-btn .i-sun { display: block; } :root:not([data-theme="light"]) .theme-btn .i-moon { display: none; } }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-btn .i-sun { display: block; }
+  :root:not([data-theme="light"]) .theme-btn .i-moon { display: none; }
+}
 :root[data-theme="dark"] .theme-btn .i-sun { display: block; }
 :root[data-theme="dark"] .theme-btn .i-moon { display: none; }
-@media (max-width: 420px) { .theme-btn { width: 26px; height: 26px; margin-bottom: -5px; } }
-/* Solur (Jesper 18/11): halvbuen er hele døgnet, båndets bund er horisonten. Én ad gangen som på himlen: solen 06-18 og månen 18-06 står op i venstre side, er øverst kl. 12 og kl. 0 og går ned i højre side; den anden ligger under horisonten (105deg). Ved sidevisning står den synlige op fra venstre (-105deg) og glider på plads. `.jump-s`/`.jump-m` slår animationen fra for den skjulte og når en af dem springer tilbage til venstre, så intet kører baglæns hen over buen. Månen drejes modsat, så den står lodret. */
-.sky { --r: 46px; --s: -105deg; --m: -105deg; position: relative; flex: none; width: calc(var(--r) * 2 + 16px); height: calc(var(--r) + 10px); margin: 0 10px -14px auto; overflow: hidden; }
-.sky::before { content: ""; position: absolute; left: 8px; bottom: calc(var(--r) * -1); width: calc(var(--r) * 2); height: calc(var(--r) * 2); box-sizing: border-box; border: 1.5px dashed rgba(185, 196, 216, 0.28); border-radius: 50%; }
-.orbit { position: absolute; left: 50%; bottom: 0; width: 0; height: 0; transform: rotate(var(--s)); transition: transform 2.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.orbit-moon { transform: rotate(var(--m)); }
-.sun, .moon { position: absolute; left: -7px; top: calc(var(--r) * -1 - 7px); width: 14px; height: 14px; border-radius: 50%; transition: opacity 1s; }
-.sun { background: #FF8A2A; box-shadow: 0 0 0 4px rgba(255, 138, 42, 0.18), 0 0 18px 4px rgba(255, 138, 42, 0.45); }
-.moon { left: -9px; box-shadow: 4px 0 0 0 #DDE3EE; transform: rotate(calc(-1 * var(--m))); transition: transform 2.6s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 1s; }
-.jump-s .orbit:not(.orbit-moon), .jump-m .orbit-moon, .jump-m .moon { transition: none; }
-/* På telefoner er der ikke plads mellem logo og menu (målt: 375 px blev 434 px bred). */
-@media (max-width: 540px) { .sky { display: none; } }
-@media (prefers-reduced-motion: reduce) { .orbit, .moon { transition: none; } }
-.site-foot { padding-block: 40px 56px; color: var(--mist); font-family: var(--font-read); font-size: 13px; border-top: 1px solid var(--line); margin-top: 64px; }
+@media (min-width: 720px) { .theme-btn span { display: none; } }
+@media (max-width: 719px) {
+  .js .menu-btn { display: block; }
+  .js .site-nav { display: none; }
+  .site-nav { order: 9; flex-basis: 100%; flex-direction: column; align-items: stretch; border-top: 1px solid var(--line); padding: 6px 0 10px; }
+  .js .menu-open .site-nav { display: flex; }
+}
+.site-foot { margin-top: 64px; padding-bottom: 48px; }
+.site-foot::before { content: ""; display: block; border-top: 1px solid var(--line); margin-bottom: 20px; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 0 22px; margin-bottom: 10px; }
+.foot-links a { color: var(--ink); font-weight: 600; padding: 6px 0; }
 
-.intro { padding-block: 36px 24px; }
-.intro .kicker { font-family: var(--font-read); font-size: 13px; font-weight: 800; color: var(--sun-ink); margin: 0 0 10px; }
-.intro h1 { font-weight: 900; font-size: clamp(30px, 6vw, 46px); line-height: 1.02; letter-spacing: -0.035em; margin: 0 0 14px; }
-.intro p { color: var(--mist); margin: 0; max-width: 56ch; }
+/* Udgavens hoved: dato og nummer, derefter AI-mærkningen */
+.tagline { font-size: 17px; font-weight: 600; line-height: 1.4; letter-spacing: 0; padding-top: 18px; }
+.ic-top { padding-top: 16px; }
+.issue-date { font-weight: 600; }
+.ic-top .issue-date { display: flex; justify-content: space-between; gap: 16px; color: var(--ink); }
+.disclosure { margin-top: 8px; max-width: 70ch; }
 
-.issue-list { list-style: none; padding: 0; margin: 24px 0 0; background: var(--paper); border-radius: 16px; padding-inline: 20px; }
-.issue-list li { border-bottom: 1px solid var(--line); }
-.issue-list li:last-child { border-bottom: 0; }
-.issue-list a { display: grid; gap: 2px; padding-block: 16px; color: var(--ink); text-decoration: none; }
-.issue-list a:hover .issue-title { color: var(--sun-ink); }
-.issue-list time { font-family: var(--font-read); font-size: 12px; font-weight: 700; color: var(--mist); font-variant-numeric: tabular-nums; }
-.issue-title { font-family: var(--font-read); font-weight: 800; font-size: 18px; line-height: 1.25; }
-.issue-summary { color: var(--mist); font-size: 16px; }
-.issue-list .empty { padding-block: 18px; color: var(--mist); }
+/* Historien: kilder i venstre spalte på brede skærme, under overskriften på telefon */
+.ic-story { border-top: 1px solid var(--line); margin-top: 36px; padding-top: 16px; }
+.ic-lead { border-top: 3px solid var(--ink); }
+.ic-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.ic-head > span:first-child { flex: 1; }
+.share-btn { display: inline-flex; align-items: center; gap: 5px; border: 0; background: none; padding: 6px 0; margin: -6px 0; font: 600 15px/1.3 var(--font); color: var(--mist); cursor: pointer; }
+.share-btn:hover { color: var(--accent); }
+.share-btn svg { width: 13px; height: 13px; }
+.st-h { font-size: 25px; margin-top: 6px; scroll-margin-top: 48px; }
+.st-h a { text-decoration: none; }
+.ic-lead .st-h { font-size: clamp(31px, 5vw, 44px); line-height: 1.1; }
+.ic-w-quick .st-h { font-size: 21px; }
+.src { margin-top: 10px; }
+.src ul { list-style: none; margin: 0; padding: 0; }
+.src li { padding: 1px 0; overflow-wrap: anywhere; }
+.src a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.src a:hover { text-decoration: underline; }
+.src .tag { text-transform: lowercase; }
+.ic-text > :first-child { margin-top: 14px; }
+.issue-body p:not(.ic-head), .issue-body li { max-width: 68ch; }
+.issue-body p, .issue-body ul, .issue-body ol, .issue-body blockquote { margin: 15px 0 0; }
+.issue-body p.ic-head { margin-top: 0; }
+.issue-body ul, .issue-body ol { padding-left: 22px; }
+.issue-body li + li { margin-top: 6px; }
+.issue-body .src ul, .issue-body .g-facts, .issue-body .g-steps { margin: 0; padding: 0; list-style: none; }
+.issue-body .src li + li { margin-top: 0; }
+.issue-body blockquote p:first-child { margin-top: 0; }
+.issue-body p.short, .lead-text { font-size: 20px; line-height: 1.5; }
+.issue-body p.short span, .why > b, .item-meta, .ic-w-quick p.short, .ic-w-quick .g-facts, .ic-w-quick .g-plain { display: none; }
+.ic-lead p.short, .ic-lead .g-facts, .ic-lead .g-plain { display: block; }
+.issue-body .why p { margin: 0; }
+.why { margin-top: 15px; }
+.ic-story h4 { font-size: 18px; line-height: 1.3; margin-top: 22px; }
+.ic-story h4 span { font-size: 15px; font-weight: 600; color: var(--mist); margin-right: 8px; }
+/* Afsnit mellem historierne: "Open source og lokal AI", "Dagens forskningsartikel", Rettelser */
+.issue-body > h2, .ic-extra h2 { font-size: 21px; margin: 48px 0 0; }
+.issue-body > h2 + .ic-story { margin-top: 12px; }
+@media (min-width: 860px) {
+  .ic-story { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: var(--gap); }
+  .ic-story > * { grid-column: 2; }
+  .ic-story > .src { grid-column: 1; grid-row: 1 / 4; margin-top: 0; }
+  .issue-body > h2, .ic-extra, .ic-ex, .ic-legend, .issue-cards > .issue-signup, .home .issue-signup, .home .arch, .ic-today, .page { margin-left: calc(var(--side) + var(--gap)); }
+}
 
-.issue { background: var(--paper); border-radius: 18px; padding: 24px clamp(18px, 4vw, 34px) 28px; margin-top: 24px; }
-.issue-date { font-family: var(--font-read); font-size: 12px; font-weight: 700; color: var(--mist); margin: 0 0 10px; font-variant-numeric: tabular-nums; }
-.issue h1 { font-weight: 900; font-size: clamp(27px, 5vw, 38px); line-height: 1.05; letter-spacing: -0.025em; margin: 0 0 12px; }
-.issue-lead { font-size: 19px; color: var(--mist); margin: 0 0 18px; }
+/* Dagen på 60 sekunder */
+.ic-today { border-top: 3px solid var(--ink); margin-top: 24px; padding-top: 14px; }
+.ic-today h2 { font-size: 19px; }
+.ic-today ol { list-style: none; margin: 10px 0 0; padding: 0; }
+.ic-today li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); line-height: 1.45; }
+.ic-n { font-weight: 600; }
+.ic-today a { text-decoration: none; }
+.ic-today small { display: block; font-size: 16px; color: var(--mist); }
 
-.disclosure { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-read); font-size: 12.5px; font-weight: 600; color: var(--mist); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; margin: 0 0 22px; }
-.disclosure::before { content: ""; width: 10px; height: 5px; border-radius: 10px 10px 0 0; background: var(--mist); flex: none; }
-.disclosure-reviewed { border-color: var(--sun); color: var(--ink); }
-.disclosure-reviewed::before { background: var(--sun); }
+/* Grafik fra items (_includes/issue-graphics.html): tal som tekst, søjler med samme skinne */
+.g-facts, .g-plain { margin-top: 14px; }
+.issue-body .g-facts li { margin-top: 2px; }
+.g-facts b { font-weight: 700; }
+.issue-body .g-title { margin: 0 0 6px; font-weight: 600; }
+.issue-body .g-steps { padding-left: 16px; border-left: 2px solid var(--line); }
+.g-bar { display: grid; grid-template-columns: 80px minmax(0, 1fr) 64px; gap: 12px; align-items: center; margin-top: 8px; font-size: 16px; font-weight: 600; line-height: 1.3; }
+.g-bar-l { overflow-wrap: anywhere; }
+.g-bar-track { display: block; height: 12px; background: var(--line); }
+.g-bar-fill { display: block; height: 12px; background: var(--mist); }
+.g-bar-hl { background: var(--ink); }
+.g-bar-v { text-align: right; font-variant-numeric: tabular-nums; }
 
-.issue-body { border-top: 1.5px solid var(--ink); }
-.issue-body h2 { font-size: 12px; font-weight: 800; color: var(--mist); margin: 36px 0 4px; }
-.issue-body h3 { font-weight: 800; font-size: 21px; line-height: 1.2; letter-spacing: -0.01em; margin: 26px 0 8px; }
-.issue-body p, .issue-body li { max-width: 65ch; }
-.issue-body ul { padding-left: 20px; }
-.issue-body blockquote { margin: 12px 0; padding: 10px 14px; background: var(--tint); border-left: 3px solid var(--sun); }
-.issue-body blockquote p { margin: 0; }
-.issue-body blockquote strong { font-family: var(--font-read); font-weight: 800; }
-.issue-body .sources { font-family: var(--font-read); font-size: 13px; font-weight: 600; color: var(--mist); }
-.issue-body hr { border: 0; border-top: 1.5px dashed var(--line); margin: 40px 0 0; }
-.issue-body hr + h2 { color: var(--sun-ink); }
-.issue-body code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.85em; background: var(--sky); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+/* Forklaret */
+.ic-ex, .ic-legend, .ic-extra { margin-top: 48px; }
+.ic-ex { border-top: 3px solid var(--ink); padding-top: 14px; }
+hr.bonus { display: none; }
+.ex-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; }
+.ex-head h2 { font-size: 19px; }
+.ex-main h3 { font-size: 26px; margin-top: 16px; }
+.ex-meta { display: flex; justify-content: space-between; gap: 16px; margin-top: 6px; }
+.lib-link { font-size: 16px; font-weight: 600; }
+.issue-body .more-title { font-weight: 600; margin: 30px 0 8px; }
+.ex-more { border-top: 1px solid var(--line); padding-bottom: 2px; }
+.ex-more:last-of-type { border-bottom: 1px solid var(--line); }
+.ex-more[open] { padding-bottom: 18px; }
+.ex-more summary { list-style: none; cursor: pointer; padding: 13px 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-weight: 700; line-height: 1.35; }
+.ex-more summary::-webkit-details-marker { display: none; }
+.ex-more summary small { display: block; font-size: 16px; font-weight: 400; color: var(--mist); }
+.ex-more .plus { font-size: 24px; font-weight: 400; line-height: 1; color: var(--accent); }
+.ex-more[open] .plus { transform: rotate(45deg); }
 
-.item-meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin: -2px 0 10px; }
-.share-btn { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 999px; padding: 3px 11px; font-family: var(--font-read); font-size: 12px; font-weight: 800; line-height: 1.3; cursor: pointer; }
-.share-btn:hover, .share-btn:focus-visible { border-color: var(--sun); outline: none; }
-.share-btn svg { width: 12px; height: 12px; }
-.topic-page .issue-date a { color: inherit; }
-.topic-list { list-style: none; padding: 0; margin: 18px 0 0; }
-.topic-list li { display: grid; gap: 2px; padding-block: 14px; border-bottom: 1px solid var(--line); }
-.topic-list time { font-family: var(--font-read); font-size: 12px; font-weight: 700; color: var(--mist); }
-.topic-title { font-family: var(--font-read); font-weight: 800; font-size: 18px; line-height: 1.25; color: var(--ink); text-decoration: none; }
-.topic-title:hover { color: var(--sun-ink); }
-.topic-list p { margin: 2px 0 0; color: var(--mist); font-size: 16px; }
-.topic-index { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
-.topic-index a { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); text-decoration: none; font-family: var(--font-read); font-weight: 700; }
-.topic-index a:hover { border-color: var(--sun); }
-.topic-index span { flex: 1; min-width: 0; }
-.topic-index b { color: var(--mist); font-variant-numeric: tabular-nums; }
-.legend a { color: var(--mist); }
-.legend a:hover { color: var(--sun-ink); }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 6px 0 0; }
-.stat { display: grid; gap: 2px; align-content: start; background: var(--sky); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
-.stat b { font-family: var(--font-read); font-size: 28px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
-.stat span { font-family: var(--font-read); font-size: 13px; font-weight: 600; line-height: 1.3; color: var(--mist); }
-.stat-sun b { color: var(--sun-ink); }
-.stats-note { font-family: var(--font-read); font-size: 13px; color: var(--mist); }
-.how .steps { padding-left: 1.2em; display: grid; gap: 10px; }
-.how li .tag { margin-right: 6px; }
-.corr-list { list-style: none; padding: 0; display: grid; gap: 14px; }
-.corr-list li { border-left: 3px solid var(--sun); padding-left: 14px; }
-.corr-date { font-family: var(--font-read); font-size: 13px; font-weight: 800; color: var(--sun-ink); }
-.corr-body p { margin: 4px 0 0; }
-.corr-empty { color: var(--mist); }
-.issue-signup { margin-top: 32px; padding: 20px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; }
-.issue-signup .signup { margin-top: 0; }
-.signal, .track { font-family: var(--font-read); font-size: 11px; font-weight: 800; line-height: 1.3; }
-.signal { padding: 3px 9px; border-radius: 999px; }
-.signal-big { background: var(--gold); color: var(--on-sun); }
-.signal-worth { border: 1.5px solid var(--sun); color: var(--sun-ink); padding: 1.5px 7.5px; }
-.signal-quick { border: 1.5px solid var(--line); color: var(--mist); padding: 1.5px 7.5px; }
-.track { color: var(--mist); }
-/* Spor (Build/Generelt/Europa) bliver i markdown til fravalg i fase 1, men siger ikke læseren noget (Jesper 16/12) */
-.item-meta .track { display: none; }
-
-.issue-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); font-family: var(--font-read); font-size: 14px; font-weight: 600; }
-
-/* Læselinjen: en tynd orange streg helt øverst, der vokser, mens man læser. Ingen sol, ingen tal og intet felt
-   over teksten (Jesper 12/11: den bevægende sol forstyrrede læsningen). */
+/* Kildemærker, forklaring, navigation, læselinje */
+.legend { display: flex; flex-wrap: wrap; gap: 2px 20px; border-top: 1px solid var(--line); padding-top: 14px; }
+.legend a { flex-basis: 100%; font-weight: 600; color: var(--ink); }
+.how li > .tag { font-weight: 700; font-size: inherit; color: var(--ink); }
+.how li > .tag::after { content: ":"; }
+.issue-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 16px; font-weight: 600; }
 .read-line { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 3; height: 3px; pointer-events: none; }
-.read-line span { display: block; height: 100%; width: var(--p, 0%); background: var(--sun); border-radius: 0 2px 2px 0; }
+.read-line span { display: block; height: 100%; width: var(--p, 0%); background: var(--accent); }
 
-/* Kildemærker og nøgletal (bruges af agenten fra trin 4). */
-.tag { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-read); font-size: 11px; font-weight: 800; color: var(--mist); }
-.tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 2px solid currentColor; }
-.tag-official { color: var(--sun-ink); }
-.tag-official::before { background: currentColor; }
-.tag-unconfirmed::before { border-style: dashed; }
-.number { display: inline-grid; gap: 2px; margin: 4px 0 8px; }
-.number b { font-family: var(--font-read); font-weight: 900; font-size: 44px; line-height: 0.9; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
-.number span { font-family: var(--font-read); font-size: 11px; font-weight: 700; color: var(--mist); }
-.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line); font-family: var(--font-read); font-size: 12px; color: var(--mist); }
-
-/* Tilmelding: primær knap i solorange med natblå tekst (hvid på orange er kun 2,35:1). */
-.signup { display: grid; gap: 8px; margin-top: 22px; max-width: 520px; }
-.signup-label { font-family: var(--font-read); font-size: 13px; font-weight: 800; color: var(--ink); }
-.signup-row { display: flex; gap: 10px; flex-wrap: wrap; }
-.signup input[type="email"] { flex: 1 1 220px; min-width: 0; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 999px; padding: 12px 16px; font: 16px var(--font-read); }
-.signup input[type="email"]:focus { border-color: var(--sun); outline: none; }
-.signup button { border: 0; background: var(--sun); color: var(--on-sun); border-radius: 999px; padding: 12px 22px; font-family: var(--font-read); font-weight: 800; font-size: 15px; white-space: nowrap; cursor: pointer; }
+/* Tilmelding og knapper */
+.btn, .signup button { display: inline-block; border: 0; border-radius: 4px; background: var(--accent); color: var(--on-accent); padding: 12px 20px; font: 700 17px/1.3 var(--font); text-decoration: none; white-space: nowrap; cursor: pointer; }
+.btn:hover, .signup button:hover { color: var(--on-accent); text-decoration: underline; }
+.issue-signup { border-top: 3px solid var(--ink); margin-top: 48px; padding-top: 16px; }
+.signup { display: grid; gap: 10px; }
+.signup-label { font-size: 21px; font-weight: 700; line-height: 1.3; }
+.signup-row { display: flex; gap: 10px; }
+.signup input[type="email"], .lib-search { flex: 1; min-width: 0; width: 100%; border: 1px solid var(--field); border-radius: 4px; background: var(--bg); color: var(--ink); padding: 11px 14px; font: 17px/1.3 var(--font); }
 .signup button:disabled { opacity: 0.6; cursor: wait; }
-.signup-note { margin: 0; font-family: var(--font-read); font-size: 12.5px; color: var(--mist); }
-.signup-msg { margin: 0; font-family: var(--font-read); font-size: 14px; font-weight: 700; padding: 8px 12px; border-radius: 10px; }
-.signup-ok { background: var(--tint); color: var(--ink); border-left: 3px solid var(--sun); }
-.signup-err { background: var(--paper); color: var(--sun-ink); border: 1px solid var(--line); }
-.signup-note a, .site-foot a { color: var(--mist); }
-.legal .issue-body { border-top: 0; }
-.legal .issue-body h3:first-of-type { font-size: 21px; font-weight: 800; }
+.signup-msg { font-weight: 700; font-size: 17px; }
+.signup-err::before { content: "! "; }
 .signup-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
-/* "Explained": bonus nederst i udgaven + biblioteket (/explained/). */
-.issue-body hr.bonus { margin-top: 40px; }
-.ex-time { color: var(--sun-ink); white-space: nowrap; }
-.ex-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; margin: 18px 0 2px; }
-.ex-head h2 { margin: 0; font-size: 12px; font-weight: 800; color: var(--sun-ink); }
-.ex-head span { font-family: var(--font-read); font-size: 12px; font-weight: 700; color: var(--mist); }
-.issue-body .ex-main h3 { font-size: clamp(22px, 3.4vw, 27px); font-weight: 900; margin: 10px 0 6px; }
-.ex-meta { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; font-family: var(--font-read); font-size: 11px; font-weight: 800; color: var(--mist); margin-bottom: 8px; }
-.ex-meta .pill { border: 1.5px solid var(--sun); color: var(--sun-ink); border-radius: 999px; padding: 1px 8px; }
-.lib-link { font-family: var(--font-read); font-size: 13px; font-weight: 700; margin: 4px 0 14px; }
-.lib-link a { color: var(--sun-ink); }
-.more-title { font-family: var(--font-read); font-size: 13px; font-weight: 800; color: var(--mist); margin: 26px 0 8px; }
-details.ex-more { border: 1.5px solid var(--line); border-radius: 12px; padding: 0 16px; margin-bottom: 10px; background: var(--paper); }
-details.ex-more[open] { border-color: var(--sun); }
-details.ex-more summary { list-style: none; cursor: pointer; padding: 14px 0; display: flex; justify-content: space-between; gap: 12px; align-items: center; font-family: var(--font-read); font-weight: 800; font-size: 17px; line-height: 1.3; }
-details.ex-more summary::-webkit-details-marker { display: none; }
-details.ex-more summary small { display: block; font-weight: 600; font-size: 13px; color: var(--mist); margin-top: 2px; }
-details.ex-more .plus { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; font-size: 16px; color: var(--sun-ink); }
-details.ex-more[open] .plus { transform: rotate(45deg); border-color: var(--sun); }
-@media (prefers-reduced-motion: no-preference) { details.ex-more .plus { transition: transform .2s; } }
-.lib { background: var(--paper); border-radius: 18px; padding: 20px clamp(18px, 4vw, 34px); margin-top: 8px; }
-.lib-label { display: block; font-family: var(--font-read); font-size: 12px; font-weight: 800; color: var(--mist); margin-bottom: 8px; }
-.lib-search { width: 100%; font: 16px var(--font-read); border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 999px; padding: 11px 16px; margin-bottom: 14px; }
-.lib-search:focus { border-color: var(--sun); outline: none; }
-.terms { list-style: none; margin: 0; padding: 0; }
-.terms li { border-top: 1px solid var(--line); }
-.terms li.letter { border-top: 0; font-family: var(--font-read); font-weight: 900; font-size: 13px; letter-spacing: 0.06em; color: var(--sun-ink); padding: 16px 0 4px; }
-.terms li.empty { border-top: 0; color: var(--mist); padding: 12px 0; }
-.terms a { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 14px 0; text-decoration: none; color: var(--ink); }
-.terms a:hover .t { color: var(--sun-ink); }
-.terms .t { font-family: var(--font-read); font-weight: 800; font-size: 17px; }
-.terms .d { grid-column: 1; color: var(--mist); font-size: 15px; }
-.terms .w { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-family: var(--font-read); font-size: 12px; font-weight: 700; color: var(--mist); font-variant-numeric: tabular-nums; }
-.explained-entry .issue-body { border-top: 0; }
-.seen-in { margin-top: 36px; }
-.seen-in h2 { font-size: 12px; font-weight: 800; color: var(--sun-ink); margin: 0; }
-.seen-in .topic-list { margin-top: 6px; }
-.seen-more { margin: 14px 0 0; font-family: var(--font-read); font-size: 14px; font-weight: 600; }
-.promise-list { list-style: none; padding: 0; margin: 18px 0 0; }
-.promise { padding-block: 18px; border-bottom: 1px solid var(--line); scroll-margin-top: 70px; }
-.promise p { margin: 0; }
-.promise-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; font-family: var(--font-read); font-size: 14px; color: var(--mist); }
-.status { border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 800; line-height: 1.3; }
-.status-delivered { background: var(--calm); color: var(--calm-ink); }
-.status-partial { background: var(--tint); color: var(--sun-ink); }
-.status-not_yet { background: var(--sky); color: var(--mist); border: 1px solid var(--line); }
-.status-late { background: var(--sun); color: var(--on-sun); }
-.promise .promise-text { margin-top: 6px; font-family: var(--font-read); font-size: 19px; font-weight: 800; line-height: 1.3; color: var(--ink); }
-.promise .promise-note { margin-top: 6px; font-size: 16px; color: var(--mist); }
-.promise .promise-meta { margin-top: 8px; font-family: var(--font-read); font-size: 13px; line-height: 1.5; color: var(--mist); }
-.promise-meta a { color: var(--mist); }
-.promise-meta a:hover { color: var(--sun-ink); }
-.promise-rules { margin-top: 20px; font-size: 15px; color: var(--mist); }
-.promise-rules a { color: var(--mist); }
-
-/* Historie-stil fra 19. okt.: kort fortalt, derfor er det vigtigt, samlede historier. */
-:root { --calm: #EAF2EC; --calm-ink: #1F6B3E; }
-.issue-body p.short { font-family: var(--font-read); font-size: 17px; line-height: 1.45; font-weight: 700; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin: 0 0 14px; max-width: none; }
-.issue-body p.short span { display: block; font-size: 11px; font-weight: 800; color: var(--sun-ink); margin-bottom: 2px; }
-.issue-body .why { background: var(--calm); border-radius: 12px; padding: 12px 16px; margin: 6px 0 12px; }
-.issue-body .why b { display: block; font-family: var(--font-read); font-size: 12px; font-weight: 800; color: var(--calm-ink); margin-bottom: 4px; }
-.issue-body .why p { margin: 0; }
-.issue-body p.todo { font-family: var(--font-read); font-size: 15px; font-weight: 600; }
-.issue-body p.todo b { color: var(--sun-ink); }
-.issue-body h4 { font-family: var(--font-read); font-size: 17px; font-weight: 800; line-height: 1.25; border-top: 1px solid var(--line); padding-top: 12px; margin: 16px 0 6px; }
-.issue-body h4 span { font-size: 11px; font-weight: 800; color: var(--mist); margin-right: 8px; }
-
-/* Udgavesiden som mailen (Jesper 12/11, variant A, _layouts/issue.html): ét kort pr. historie på
-   himmelblå, mailens skrift (Arial 17 px, linjeafstand 1,6), ingen versaler og ingen kursiv (læsevenligt
-   for ordblinde). Alt er afgrænset til .issue-cards, så andre sider bruger de gamle regler ovenfor. */
-:root { --tile: #0E1A33; --on-tile: #FFFFFF; --tile-sub: #D3DCEA; }
-.issue-cards { background: none; border-radius: 0; padding: 0; margin-top: 6px; font-size: 17px; line-height: 1.6; }
-.issue-cards h1, .issue-cards h2, .issue-cards h3, .issue-cards h4 { letter-spacing: 0; }
-em, i { font-style: normal; }
-.ic-top { padding: 10px 4px 0; }
-.issue-cards .issue-date { font-size: 15px; letter-spacing: 0; text-transform: none; margin: 0; }
-.issue-cards .issue-date b { color: var(--sun-ink); }
-.issue-cards h1 { font-size: clamp(27px, 5.4vw, 36px); line-height: 1.18; font-weight: 800; letter-spacing: -0.01em; margin: 10px 0 0; }
-.issue-cards .disclosure { display: flex; align-items: flex-start; border: 0; border-radius: 0; padding: 0; margin: 12px 0 0; font-size: 14px; font-weight: 400; line-height: 1.45; }
-.issue-cards .disclosure::before { margin-top: 6px; }
-.ic-card { background: var(--paper); border-radius: 16px; padding: 20px; margin: 0 0 16px; }
-@media (min-width: 600px) { .ic-card { padding: 24px 28px; } }
-.ic-today { border: 2px solid var(--ink); }
-.ic-today h2 { margin: 0; font-size: 15px; font-weight: 800; line-height: 1.3; color: var(--sun-ink); }
-.ic-today ol { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; }
-.ic-today li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; line-height: 1.55; }
-.ic-n { width: 26px; height: 26px; border-radius: 50%; background: var(--tile); color: var(--on-tile); font-size: 14px; font-weight: 800; line-height: 1; display: grid; place-items: center; margin-top: 1px; }
-.ic-today a { color: var(--ink); text-decoration: none; }
-.ic-today a:hover, .ic-today a:focus-visible { text-decoration: underline; color: var(--ink); }
-.ic-today small { display: block; margin-top: 2px; font-size: 15px; line-height: 1.45; color: var(--mist); }
-.issue-cards .issue-body { border-top: 0; }
-.issue-cards .issue-body > h2, .ic-extra h2 { display: flex; align-items: center; gap: 10px; margin: 28px 4px 12px; font-size: 18px; font-weight: 800; line-height: 1.3; letter-spacing: 0; text-transform: none; color: var(--ink); }
-.issue-cards .issue-body > h2::after { content: ""; flex: 1; height: 2px; background: var(--line); }
-.ic-extra h2 { margin: 0 0 8px; }
-.ic-extra h2 ~ h2 { margin-top: 20px; }
-.ic-head { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 15px; line-height: 1.3; font-weight: 700; color: var(--sun-ink); }
-.ic-head img { width: 40px; height: 40px; flex: none; display: block; }
-/* scroll-margin: ankre (#historie fra mailen og Del) lander, så ikonlinjen over overskriften kan ses. */
-.issue-cards .issue-body .ic-story h3 { font-size: 22px; line-height: 1.3; font-weight: 800; letter-spacing: 0; margin: 14px 0 0; scroll-margin-top: 84px; }
-.issue-cards .issue-body .ic-story h3:first-child { margin-top: 0; }
-.issue-cards .issue-body .ic-lead h3 { font-size: clamp(24px, 4.4vw, 28px); }
-.ic-story p { margin: 14px 0 0; max-width: none; }
-.issue-cards .item-meta { margin: 10px 0 0; }
-.issue-cards .signal, .issue-cards .track, .issue-cards .tag, .issue-cards .share-btn { text-transform: none; letter-spacing: 0; }
-.issue-cards .signal, .issue-cards .track { font-size: 14px; font-weight: 700; }
-.issue-cards .share-btn { font-size: 14px; font-weight: 700; padding: 4px 12px; }
-.issue-cards .share-btn svg { width: 13px; height: 13px; }
-.issue-cards .tag { font-size: 13px; font-weight: 700; }
-/* "Kort fortalt" står i teksten (mailen bruger det), men på siden følger hele historien, så den korte tekst er indledningen (Jesper 12/11). */
-.issue-cards .issue-body p.short { font-size: 18px; line-height: 1.55; font-weight: 700; border: 0; padding: 0; margin: 16px 0 0; }
-.issue-cards .issue-body p.short span { display: none; }
-.issue-cards .issue-body .why { margin: 16px 0 0; padding: 12px 14px; }
-.issue-cards .issue-body .why b { font-size: 15px; letter-spacing: 0; text-transform: none; }
-.issue-cards .issue-body .why p { margin: 4px 0 0; }
-.issue-cards .issue-body p.todo { font-size: 17px; font-weight: 400; margin: 16px 0 0; }
-.issue-cards .issue-body p.todo b { font-weight: 700; }
-.issue-cards .issue-body .sources { font-size: 14px; font-weight: 400; line-height: 1.6; margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line); }
-.issue-cards .issue-body p.claude-note { font-size: 14px; line-height: 1.6; color: var(--mist); margin: 12px 0 0; }
-.issue-cards .issue-body h4 { }
-.issue-cards .issue-body h4 span { font-size: 14px; font-weight: 700; letter-spacing: 0; text-transform: none; }
-.issue-cards .issue-body blockquote strong { }
-/* Grafik fra items (_includes/issue-graphics.html), samme regler som mailens. */
-.g-tiles { display: flex; gap: 10px; margin: 16px 0 0; }
-.g-tile { flex: 1 1 0; min-width: 0; background: var(--tint); color: var(--ink); border-radius: 12px; padding: 14px; overflow-wrap: anywhere; }
-.g-tile b { display: block; font-size: 34px; line-height: 1.1; font-weight: 800; }
-.g-tiles-2 .g-tile b { font-size: 28px; }
-.g-tiles-3 .g-tile b { font-size: 22px; }
-.g-tile span { display: block; margin-top: 6px; font-size: 15px; line-height: 1.45; }
-.g-tile-key { background: var(--tile); color: var(--on-tile); }
-.g-tile-key span { color: var(--tile-sub); }
-@media (max-width: 420px) { .g-tiles-3 { flex-direction: column; } }
-.g-box { margin: 16px 0 0; background: var(--sky); border-radius: 12px; padding: 14px; }
-.ic-story .g-title { margin: 0 0 8px; font-size: 15px; line-height: 1.4; font-weight: 700; color: var(--mist); }
-.g-steps { list-style: none; margin: 0; padding: 0; }
-.g-step { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 16px; line-height: 1.5; }
-.g-step:last-child { background: var(--tint); border-color: var(--sun); }
-.g-arrow { text-align: center; font-size: 18px; font-weight: 800; line-height: 1; padding: 3px 0; color: var(--sun-ink); }
-.g-bar { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 8px; align-items: center; margin-top: 8px; font-size: 15px; line-height: 1.3; }
-.g-bar-l { font-weight: 700; overflow-wrap: anywhere; }
-.g-bar-track { display: block; height: 24px; border-radius: 6px; background: var(--paper); }
-.g-bar-fill { display: block; height: 24px; border-radius: 6px; background: var(--ink); }
-.g-bar-hl { background: var(--sun); }
-.g-bar-v { min-width: 3ch; text-align: right; font-size: 16px; font-weight: 800; }
-/* Forklaret, kildemærker, tilmelding og navigation i samme stil. */
-.ic-ex hr.bonus { display: none; }
-.issue-cards .ex-head { margin: 0 0 2px; }
-.issue-cards .ex-head h2 { font-size: 15px; letter-spacing: 0; text-transform: none; }
-.issue-cards .ex-head span, .issue-cards .lib-link, .issue-cards .more-title { font-size: 15px; }
-.issue-cards .ex-meta { font-size: 14px; font-weight: 700; letter-spacing: 0; text-transform: none; }
-.issue-cards .issue-body .ex-main h3 { font-size: 22px; font-weight: 800; line-height: 1.3; letter-spacing: 0; }
-.issue-cards details.ex-more summary { }
-.issue-cards details.ex-more summary small { font-size: 15px; font-weight: 400; }
-.ic-legend .legend { margin: 0; padding: 0; border: 0; font-size: 14px; }
-.ic-legend .legend a { font-weight: 700; }
-.issue-cards .issue-signup { margin: 0 0 16px; border: 0; padding: 20px; }
-@media (min-width: 600px) { .issue-cards .issue-signup { padding: 24px 28px; } }
-.issue-cards .signup-label { font-size: 18px; letter-spacing: 0; text-transform: none; }
-.issue-cards .signup input[type="email"], .issue-cards .signup button { font-size: 17px; }
-.issue-cards .signup-note, .issue-cards .signup-msg { font-size: 14px; }
-.issue-cards .issue-nav { margin: 8px 4px 0; padding-top: 0; border-top: 0; font-size: 16px; font-weight: 700; }
-
-/* Designrunde 2 (Jesper 12/11: A, B og C). */
-/* A: velkomst til nye læsere øverst og tilmelding efter historie 3; skjult for læsere fra mailen (?ref=mail). */
-.welcome { background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-top: 4px solid var(--sun); border-radius: 16px; padding: 20px; margin: 18px 0 18px; }
-@media (min-width: 600px) { .welcome { padding: 24px 28px; } }
-.welcome-h { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 800; }
-.welcome-text { margin: 8px 0 0; color: var(--mist); font-size: 17px; line-height: 1.55; }
-.from-mail .welcome { display: none; }
-.signup-compact { margin-top: 14px; max-width: none; }
-.signup-compact .signup-label { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-.signup .signup-row input[type="email"], .signup .signup-row button { border-radius: 12px; font-size: 17px; }
-.ic-count { margin: 10px 0 0; font-size: 16px; color: var(--mist); }
-/* B: "Fangsten" som egen boks, kilder som knapper. */
-.issue-cards .catch { margin: 16px 0 0; background: var(--tint); border-radius: 12px; padding: 12px 14px; }
-.issue-cards .catch p { margin: 4px 0 0; }
-.issue-cards .catch .catch-label { margin: 0; font-size: 15px; font-weight: 800; color: var(--sun-ink); }
-.src { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line); }
-.issue-cards .src .src-label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mist); }
-.src ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.src li { max-width: 100%; }
-.src a { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; max-width: 100%; border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 14px; background: var(--paper); color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 700; line-height: 1.35; }
-.src a:hover, .src a:focus-visible { border-color: var(--sun); color: var(--ink); }
-.src-site { overflow-wrap: anywhere; }
-.src-arr { color: var(--mist); font-weight: 400; }
-/* C: forsiden i samme stil som udgaverne. */
-.intro { padding-block: 26px 8px; }
-.intro .kicker { font-size: 15px; }
-.intro h1 { font-weight: 800; font-size: clamp(28px, 6vw, 42px); line-height: 1.15; letter-spacing: -0.01em; }
-.intro > p { font-size: 18px; line-height: 1.55; }
-.intro-signup { background: var(--paper); border-radius: 16px; padding: 20px; margin-top: 18px; }
-@media (min-width: 600px) { .intro-signup { padding: 24px 28px; } }
-.intro-signup .signup { margin-top: 0; max-width: none; }
-.signup-label { font-size: 18px; }
-.latest { background: var(--paper); border: 2px solid var(--ink); border-radius: 16px; padding: 20px; margin: 18px 0 0; }
-@media (min-width: 600px) { .latest { padding: 24px 28px; } }
-.latest-label { margin: 0; font-size: 15px; font-weight: 800; color: var(--sun-ink); }
-.latest h2 { margin: 8px 0 0; font-size: clamp(22px, 4.4vw, 28px); line-height: 1.25; font-weight: 800; letter-spacing: 0; }
-.latest h2 a { color: var(--ink); text-decoration: none; }
-.latest h2 a:hover { color: var(--sun-ink); }
-.latest ol { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
-.latest li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; font-size: 17px; line-height: 1.5; }
-.latest > p:not(.latest-label) { margin: 12px 0 0; color: var(--mist); }
-.latest-go { display: inline-block; margin-top: 18px; background: var(--tile); color: var(--on-tile); border-radius: 12px; padding: 13px 20px; font-weight: 800; text-decoration: none; }
-.latest-go:hover, .latest-go:focus-visible { color: var(--on-sun); background: var(--sun); }
-.arch-h { margin: 32px 4px 10px; font-size: 18px; font-weight: 800; letter-spacing: 0; }
-.issue-list { margin-top: 0; }
-.issue-list time { font-size: 14px; }
-.issue-title { font-size: 19px; line-height: 1.3; }
-.issue-summary { line-height: 1.5; }
-
-/* Designrunde 3 (forslag 15/12): "redaktionel". Færre bokse, mere avis: linjer i stedet for kort,
-   ingen farvede bokse, piller eller cirkler, orange kun til knappen og læselinjen. Overskrifter i
-   Schibsted Grotesk (logoets skrift), brødtekst stadig Lexend. Ingen versaler, ingen kursiv. */
-:root { --font-head: "Schibsted Grotesk", Arial, sans-serif; --rule: var(--ink); }
-.intro h1, .issue-cards h1, .latest h2, .issue-title, .arch-h, .welcome-h,
-.issue-cards .issue-body .ic-story h3, .issue-cards .issue-body .ex-main h3, .ic-today h2,
-.issue-cards .issue-body > h2, .ic-extra h2, .issue-body h4, .issue-cards .issue-body h4 { font-family: var(--font-head); }
-
 /* Forsiden */
-.intro { padding-block: 34px 6px; }
-.intro > p.made-by { font-size: 15px; margin-top: 12px; }
-.disclosure a { color: inherit; }
-.intro .kicker { color: var(--mist); font-weight: 600; font-size: 15px; }
-.intro h1 { font-weight: 800; font-size: clamp(32px, 6.4vw, 52px); line-height: 1.04; letter-spacing: -0.025em; }
-.intro > p { color: var(--ink); font-size: 19px; }
-.intro-signup { background: none; border-radius: 0; padding: 18px 0 0; margin-top: 22px; border-top: 1px solid var(--line); }
-@media (min-width: 600px) { .intro-signup { padding: 18px 0 0; } }
-.signup-label { font-size: 16px; font-weight: 700; }
-.signup .signup-row input[type="email"], .signup .signup-row button { border-radius: 6px; }
-.signup input[type="email"] { border-color: #C9C4BA; }
-.latest { background: none; border: 0; border-top: 3px solid var(--rule); border-radius: 0; padding: 14px 0 0; margin: 40px 0 0; }
-@media (min-width: 600px) { .latest { padding: 14px 0 0; } }
-.latest-label { color: var(--ink); font-size: 15px; font-weight: 700; }
-.latest h2 { font-size: clamp(26px, 4.8vw, 34px); line-height: 1.12; letter-spacing: -0.02em; margin-top: 10px; }
-.latest ol { gap: 0; margin-top: 16px; }
-.latest li { grid-template-columns: 22px minmax(0, 1fr); padding: 10px 0; border-top: 1px solid var(--line); }
-.latest-go { border-radius: 6px; padding: 12px 18px; }
-.arch-h { margin: 48px 0 0; padding-top: 14px; border-top: 3px solid var(--rule); font-size: 22px; letter-spacing: -0.01em; }
-.issue-list { background: none; border-radius: 0; padding-inline: 0; }
-.issue-list a { padding-block: 14px; }
-@media (min-width: 600px) { .issue-list a { grid-template-columns: 120px minmax(0, 1fr); column-gap: 20px; } .issue-list time { grid-row: 1 / span 2; padding-top: 3px; } }
-.issue-title { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
-.issue-summary { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.home .ic-story { margin-top: 0; padding-block: 18px; }
+.home .ic-lead { margin-top: 18px; padding-bottom: 28px; }
+.lead-text { margin-top: 12px; max-width: 56ch; }
+.home-go { margin-top: 10px; }
+.arch { margin-top: 48px; }
+.arch h2 { font-size: 21px; border-top: 3px solid var(--ink); padding-top: 14px; }
+.arch-more { display: inline-block; margin-top: 16px; font-size: 16px; font-weight: 600; }
+.issue-list, .topic-list, .topic-index, .terms, .promise-list, .corr-list { list-style: none; margin: 10px 0 0; padding: 0; }
+.issue-list li, .topic-list li, .topic-index li, .terms li, .promise, .corr-list li { border-top: 1px solid var(--line); }
+.issue-list a { display: grid; gap: 0 20px; padding: 12px 0; text-decoration: none; }
+.issue-title, .topic-title, .terms .t { font-size: 18px; font-weight: 700; line-height: 1.32; text-decoration: none; }
+@media (min-width: 600px) { .issue-list a { grid-template-columns: 160px minmax(0, 1fr); } .issue-list time { padding-top: 2px; } }
 
-/* Tal i lister: almindelige tal, ingen cirkler */
-.ic-n { width: auto; height: auto; border-radius: 0; background: none; color: var(--ink); font-size: 17px; font-weight: 800; display: block; margin: 0; line-height: inherit; }
-
-/* Udgaven */
-.welcome { background: none; border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; padding: 16px 0 18px; }
-@media (min-width: 600px) { .welcome { padding: 16px 0 18px; } }
-.welcome-h { font-size: 19px; }
-.welcome-text { color: var(--ink); }
-.ic-top { padding: 10px 0 0; }
-.issue-cards h1 { font-size: clamp(30px, 6vw, 44px); line-height: 1.08; letter-spacing: -0.025em; }
-.issue-cards .issue-date b { color: var(--mist); }
-.ex-time { color: var(--mist); }
-.ic-card { background: none; border-radius: 0; padding: 0; margin: 0; }
-@media (min-width: 600px) { .ic-card { padding: 0; } }
-.ic-today { border: 0; border-top: 3px solid var(--rule); padding-top: 14px; margin-top: 26px; }
-.ic-today h2 { color: var(--ink); font-size: 18px; }
-.ic-today ol { gap: 0; }
-.ic-today li { grid-template-columns: 22px minmax(0, 1fr); padding: 10px 0; border-top: 1px solid var(--line); }
-.ic-story { border-top: 3px solid var(--rule); padding-top: 16px; margin-top: 44px; }
-.issue-cards .issue-body > h2, .ic-extra h2 { margin: 48px 0 0; font-size: 22px; }
-.issue-cards .issue-body > h2::after { display: none; }
-.issue-cards .issue-body > h2 + .ic-story { margin-top: 12px; }
-.ic-extra { border-top: 3px solid var(--rule); padding-top: 16px; margin-top: 44px; }
-.ic-head { color: var(--mist); font-size: 14px; font-weight: 600; }
-.ic-head img { display: none; }
-.issue-cards .issue-body .ic-story h3 { font-size: 26px; line-height: 1.15; letter-spacing: -0.015em; margin-top: 8px; }
-.issue-cards .issue-body .ic-lead h3 { font-size: clamp(28px, 5vw, 34px); }
-.signal { border-radius: 0; padding: 0; }
-.signal-big { background: none; color: var(--sun-ink); }
-.signal-worth, .signal-quick { border: 0; padding: 0; }
-.issue-cards .share-btn { border-radius: 6px; }
-.issue-cards .catch, .issue-cards .issue-body .why { background: none; border-radius: 0; border-left: 3px solid var(--sun); padding: 2px 0 2px 16px; }
-.issue-cards .issue-body .why { border-left-color: var(--ink); }
-.issue-cards .catch .catch-label, .issue-cards .issue-body .why b { color: var(--ink); }
-.g-tile { border-radius: 4px; }
-.g-box { border-radius: 4px; background: none; border: 1px solid var(--line); }
-.g-bar-track { background: var(--line); border-radius: 2px; }
-.g-bar-fill { border-radius: 2px; }
-.g-step { border-radius: 4px; }
-.src ul { gap: 4px 18px; }
-.src a { border: 0; border-radius: 0; padding: 0; background: none; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); font-size: 15px; }
-.src a:hover, .src a:focus-visible { text-decoration-color: var(--sun); }
-.ic-ex { border-top: 3px solid var(--rule); padding-top: 16px; margin-top: 44px; }
-details.ex-more { border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 0; margin: 0; background: none; }
-details.ex-more:last-of-type { border-bottom: 1px solid var(--line); }
-details.ex-more .plus { border: 0; }
-.ic-legend { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 40px; }
-.issue-cards .issue-signup { background: none; border: 0; border-top: 3px solid var(--rule); border-radius: 0; padding: 16px 0 0; margin-top: 32px; }
-@media (min-width: 600px) { .issue-cards .issue-signup { padding: 16px 0 0; } }
-.issue-cards .issue-nav { margin: 24px 0 0; }
-.welcome { border-top: 0; padding-top: 6px; }
-@media (min-width: 600px) { .welcome { padding-top: 6px; } }
-
-/* Rytme (Jesper 16/12): vægt efter mærke, ingen bokse, tal som fed tekst. */
-.issue-cards .issue-body .item-meta .signal { display: none; }
-.issue-cards .issue-body .why { background: none; border: 0; border-radius: 0; padding: 0; margin: 16px 0 0; }
-.issue-cards .issue-body .why > b { display: none; }
-.issue-cards .issue-body .why p { margin: 0; font-size: inherit; line-height: inherit; font-weight: inherit; }
-.issue-cards .issue-body .g-facts { list-style: none; margin: 16px 0 0; padding: 0; }
-.issue-cards .issue-body .g-facts li { margin: 4px 0 0; font-size: inherit; line-height: inherit; }
-.issue-cards .issue-body .g-facts b { font-weight: 800; color: var(--ink); }
-.issue-cards .issue-body .g-plain { margin: 16px 0 0; padding: 0; border: 0; background: none; border-radius: 0; }
-.issue-cards .issue-body .g-plain .g-title { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: var(--mist); }
-.issue-cards .issue-body .g-plain .g-steps { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 2px solid var(--line); }
-.issue-cards .issue-body .g-plain .g-step,
-.issue-cards .issue-body .g-plain .g-step:last-child { background: none; border: 0; border-radius: 0; padding: 0; margin: 6px 0 0; font-size: inherit; line-height: inherit; }
-.issue-cards .issue-body .g-plain .g-step:first-child { margin-top: 0; }
-.issue-cards .issue-body .g-plain .g-bar-fill { background: var(--mist); }
-.issue-cards .issue-body .g-plain .g-bar-fill.g-bar-hl { background: var(--ink); }
-.issue-cards .issue-body .ic-w-quick h3 { font-size: 20px; }
-.issue-cards .issue-body .ic-w-worth h3 { font-size: 23px; }
-.issue-cards .issue-body .ic-w-quick .g-facts,
-.issue-cards .issue-body .ic-w-quick .g-plain,
-.issue-cards .issue-body .ic-w-quick p.short { display: none; }
-.issue-cards .issue-body .ic-story.ic-w-quick { margin-top: 28px; border-top: 1px solid var(--line); }
-.issue-cards .issue-body .ic-story.ic-w-worth { border-top: 1px solid var(--rule); }
-.issue-cards .issue-body .ic-story.ic-lead { border-top: 3px solid var(--rule); margin-top: 44px; }
-.issue-cards .issue-body > h2 + .ic-story.ic-lead { margin-top: 12px; }
-.issue-cards .issue-body .ic-lead h3 { font-size: clamp(28px, 5vw, 34px); }
-.issue-cards .issue-body .ic-lead p.short { display: block; }
-.issue-cards .issue-body .ic-lead .g-facts, .issue-cards .issue-body .ic-lead .g-plain { display: block; }
-
-/* Opstramning (Jesper 22/12): designrunde 3 ført helt igennem. Regler og begrundelser i DESIGN.md. */
-/* Top: båndet uden kantspring, solurets glød skæres ikke af. */
-.site-head { box-shadow: none; clip-path: none; border-image: conic-gradient(var(--band) 0 0) fill 0 / 0 / 0 100vw; }
-.sky { width: calc(var(--r) * 2 + 64px); margin-right: 0; }
-.sky::before { left: 32px; }
-@media (max-width: 420px) { .head-nav { gap: 14px; } .head-link { font-size: 14px; } .site-head { padding-inline: 20px; } }
-
-/* Tekst: tre vægte (400, 600, 800) og færre størrelser. */
-.issue-cards .issue-body p.short { font-size: 20px; line-height: 1.5; font-weight: 400; margin-top: 14px; }
-.issue-cards .issue-date, .latest-label, .ic-head, .issue-list time, .issue-cards .src .src-label,
-.issue-cards .issue-body .g-plain .g-title, .issue-cards .ex-head h2, .issue-cards .ex-head span,
-.issue-cards .ex-meta, .issue-cards .more-title { font-size: 14px; font-weight: 600; color: var(--mist); font-family: var(--font-read); }
-.issue-cards .issue-date b { font-weight: 600; }
-.ic-n, .g-bar-l { font-weight: 600; }
-.issue-title, .welcome-h { font-weight: 800; }
-
-/* Orange kun til knappen og læselinjen. */
-.tag-official, .issue-cards .issue-body p.todo b, .issue-cards .lib-link a, details.ex-more .plus { color: var(--ink); }
-.issue-cards .tag { font-size: 14px; font-weight: 600; }
-.issue-cards .disclosure::before { display: none; }
-
-/* Del står på linjen over overskriften, ikke i sin egen række under den. */
-.ic-head { justify-content: space-between; }
-.ic-head .share-btn { border: 0; background: none; padding: 4px 0; font-size: 14px; font-weight: 600; color: var(--mist); margin: -4px 0; }
-.issue-cards .ic-head ~ .item-meta { display: none; }
-
-/* Søjler: samme skinne, så de kan sammenlignes. */
-.issue-cards .issue-body .g-bar { grid-template-columns: 80px minmax(0, 1fr) 64px; gap: 12px; }
-.g-bar-track, .g-bar-fill { height: 12px; }
-.g-bar-v { font-variant-numeric: tabular-nums; font-weight: 600; }
-
-/* Forklaret uden boks og pille. */
-.issue-cards .issue-body .ic-ex blockquote { background: none; border: 0; padding: 0; margin: 14px 0; }
-.issue-cards .issue-body .ex-main h3 { font-size: 26px; line-height: 1.15; letter-spacing: -0.015em; margin: 8px 0 4px; }
-.ex-meta .pill { border: 0; padding: 0; color: inherit; }
-.ex-meta .pill::after { content: " ·"; }
-.ex-meta { gap: 5px; }
-
-/* Tilmelding, forklaring af mærker og bund i samme spalte. */
-.signup, .signup-note { max-width: none; }
-.site-foot { border-top: 0; font-size: 14px; }
-.site-foot::before { content: ""; display: block; border-top: 1px solid var(--line); margin-bottom: 24px; }
-.foot-links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0 0 10px; }
-.foot-links a { color: var(--ink); font-weight: 600; }
-.site-foot p { margin: 0; }
-
-/* Forsiden: arkivet som en rolig liste. */
-.issue-list { margin-top: 8px; }
-.issue-list a { padding-block: 13px; }
-.issue-list time { padding-top: 4px; }
-.issue-title { font-size: 18px; line-height: 1.3; }
-.arch-more { display: inline-block; margin-top: 18px; font-weight: 600; font-size: 16px; }
-@media (min-width: 600px) { .issue-list a { grid-template-columns: 150px minmax(0, 1fr); } }
-.page-h { font-family: var(--font-head); font-weight: 800; font-size: clamp(32px, 6.4vw, 52px); line-height: 1.04; letter-spacing: -0.025em; margin: 34px 0 20px; }
-
-/* Undersiderne (metode, Forklaret, Leveret eller ej, emner): samme papir og streger, ingen kort. */
-.issue:not(.issue-cards), .lib { background: none; border-radius: 0; padding: 0; margin-top: 34px; }
-.lib { margin-top: 26px; }
-.issue:not(.issue-cards) h1 { font-family: var(--font-head); font-weight: 800; }
-.issue:not(.issue-cards) .issue-signup { background: none; border: 0; border-top: 3px solid var(--rule); border-radius: 0; padding: 16px 0 0; }
-.issue-body blockquote { background: none; border: 0; padding: 0; margin: 16px 0; }
-.disclosure { border: 0; border-radius: 0; padding: 0; }
-.lib-search { border-radius: 6px; }
-.terms li.letter, .seen-in h2 { color: var(--mist); }
-.status { border: 0; border-radius: 0; padding: 0; background: none; font-size: 14px; }
-.status-delivered, .status-partial, .status-late { color: var(--ink); }
-.stats { gap: 0 24px; }
-.stat { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 12px 0; }
-.stat b { font-weight: 800; }
-.stat-sun b, .corr-date { color: var(--ink); }
-.corr-list li { border-left: 0; border-top: 1px solid var(--line); padding: 14px 0 0; }
-.topic-index { gap: 0 24px; }
-.topic-index a { border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 14px 0; }
-@media (max-width: 599px) {
-  .terms a { grid-template-columns: 1fr; }
-  .terms .w { grid-row: auto; grid-column: 1; }
-}
+/* Undersider: metode, privatliv, emner, Forklaret, Leveret eller ej, velkomst */
+.page, .issue:not(.issue-cards), .intro, .lib { max-width: 680px; }
+.issue:not(.issue-cards), .intro, .page { padding-top: 28px; }
+.page-h, .intro h1, .issue:not(.issue-cards) h1 { font-size: clamp(31px, 5vw, 44px); line-height: 1.1; margin-top: 4px; }
+.issue-lead, .intro > p { font-size: 20px; line-height: 1.5; margin-top: 12px; }
+.issue:not(.issue-cards) .issue-body h2, .seen-in h2 { font-size: 23px; margin-top: 40px; }
+.issue:not(.issue-cards) .issue-body h3 { font-size: 21px; margin-top: 34px; }
+.topic-list li { display: grid; gap: 2px; padding: 13px 0; }
+.topic-list p { font-size: 17px; line-height: 1.5; color: var(--mist); }
+.topic-index { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0 32px; }
+.topic-index a { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; font-weight: 700; text-decoration: none; }
+.topic-index b { font-weight: 400; color: var(--mist); }
+.seen-more { margin-top: 14px; font-size: 16px; }
+.lib { margin-top: 24px; }
+.lib-label { display: block; font-weight: 600; margin-bottom: 6px; }
+.terms li.letter { border-top: 0; font-weight: 700; padding: 22px 0 4px; }
+.terms li.empty { padding: 12px 0; }
+.terms a { display: grid; gap: 2px; padding: 12px 0; text-decoration: none; }
+.terms .d { font-size: 17px; line-height: 1.5; color: var(--mist); }
+.promise { padding: 18px 0; scroll-margin-top: 24px; }
+.promise-head { display: flex; justify-content: space-between; gap: 12px; color: var(--ink); }
+.status { font-weight: 700; }
+.status-not_yet { font-weight: 400; color: var(--mist); }
+.promise-text { font-size: 20px; font-weight: 700; line-height: 1.3; margin-top: 6px; }
+.promise-note { font-size: 17px; line-height: 1.5; margin-top: 6px; }
+.promise-meta { margin-top: 8px; }
+.promise-meta a { color: var(--accent); font-weight: 600; }
+.promise-rules { border-top: 1px solid var(--line); padding-top: 16px; }
+/* Tallene på metodesiden som en almindelig liste, ikke store tal med små etiketter */
+.stats { margin-top: 14px; }
+.stat { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+.stat b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 17px; color: var(--ink); }
+.corr-list li { padding: 14px 0 0; }
+.corr-date { font-weight: 600; }
+.corr-empty { color: var(--mist); }
+.issue-cards > .page-h, .issue-cards header .page-h { margin-top: 20px; }

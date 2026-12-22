@@ -2,7 +2,6 @@
 {%- assign t = site.data.i18n[page.lang] -%}
 {%- if page.lang == 'da' -%}{%- assign docs = site.da -%}{%- else -%}{%- assign docs = site.posts -%}{%- endif -%}
 <article class="issue topic-page">
-  <p class="issue-date">7am AI</p>
   <h1>{{ t.topics_label }}</h1>
   <p class="issue-lead">{{ t.topics_lead }}</p>
   <ul class="topic-index">

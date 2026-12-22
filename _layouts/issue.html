@@ -2,10 +2,11 @@
 layout: default
 ---
 {%- comment -%}
-Udgavesiden (alle udgaver EN + DA) i mailens visuelle sprog (Jesper 12/11, variant A): ét kort pr. historie med emne-ikon,
-"1 · Emne · min", nøgletal/grafik fra `items`, hele teksten og grøn "Derfor"-boks.
-Teksten deles ved hver <h3> som i _layouts/email.html; ankeret finder historiens linje i `items:`.
-Indholdet ændres ikke, kun hvordan det vises ("Kort fortalt" skjules med CSS, fordi hele historien følger).
+Udgavesiden (alle udgaver EN + DA), Kildesporet (Jesper 22/12, DESIGN.md): én historie pr. blok med
+"1. Emne" og minutter, overskrift, kilderne i egen spalte (under overskriften på telefon), grafik
+fra `items` og hele teksten. Teksten deles ved hver <h3> (_includes/story-parts.html).
+Er udgavens titel den samme som hovedhistoriens overskrift, er den sidens <h1>, så den ikke står
+to gange. Labelen "Kort fortalt" skjules med CSS.
 {%- endcomment -%}
 {%- assign t = site.data.i18n[page.lang] -%}
 {%- if page.minutes -%}{%- assign mins = page.minutes -%}{%- else -%}{%- assign words = content | strip_html | number_of_words -%}{%- assign mins = words | plus: 199 | divided_by: 200 -%}{%- endif -%}
@@ -19,20 +20,18 @@ Indholdet ændres ikke, kun hvordan det vises ("Kort fortalt" skjules med CSS, f
     {%- assign ex_min = ex_words | plus: 199 | divided_by: 200 -%}
   {%- endif -%}
 {%- endif -%}
-{%- assign extra = 0 -%}{%- if page.items and page.today -%}{%- assign extra = page.items.size | minus: page.today.size -%}{%- endif -%}
-{%- comment -%} Læsere fra mailen er tilmeldt: velkomsten i toppen skjules for dem (Jesper 12/11, A). Ingen tilmelding midt i udgaven: den afbrød læsningen (Jesper 18/11). {%- endcomment %}
-<script>if (/[?&]ref=mail(&|$)/.test(location.search)) document.documentElement.classList.add('from-mail');</script>
+{%- assign chunks = content | split: '<h3' -%}
+{%- assign cmp_page = page.title | escape_once | replace: '&quot;', '"' | replace: '&#39;', "'" | strip -%}
+{%- assign lead_chunk = chunks[1] -%}{%- if lead_chunk -%}{%- include story-parts.html chunk=lead_chunk post=page -%}{%- endif -%}
+{%- assign cmp_lead = title | strip_html | replace: '“', '"' | replace: '”', '"' | replace: '’', "'" | replace: '&quot;', '"' | replace: '&#39;', "'" | strip -%}
+{%- assign same_title = false -%}{%- if cmp_lead == cmp_page -%}{%- assign same_title = true -%}{%- endif %}
 <article class="issue issue-cards" id="issue">
-  <section class="welcome" aria-labelledby="welcome-h">
-    <p class="welcome-h" id="welcome-h">{{ t.welcome_title }}</p>
-    <p class="welcome-text">{{ t.welcome_text }}</p>
-    {% include signup.html lang=page.lang sid="signup-top" compact=true %}
-  </section>
   <header class="ic-top">
-    <p class="issue-date"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% include date.html d=page.date %}</time> · <b>07:00</b></p>
-    <h1>{{ page.title }}</h1>
-    <p class="ic-count">{% if page.today %}{{ page.today.size }} {{ t.mail_count }}{% if extra > 0 %} {{ t.count_and }} {{ extra }} {{ t.count_more }}{% endif %} · {% endif %}{{ mins | ceil }} min{% if ex_min > 0 %} <span class="ex-time">+ {{ ex_min }} min {{ t.explained_name }}</span>{% endif %}</p>
-    <p class="disclosure{% if page.reviewed %} disclosure-reviewed{% endif %}"><span>{% if page.reviewed %}{{ t.disclosure_reviewed }}{% elsif page.checked %}{{ t.disclosure_checked }}{% else %}{{ t.disclosure_ai }}{% endif %} <a href="{{ t.how_url | relative_url }}#{% if page.lang == 'da' %}regler{% else %}rules{% endif %}">{{ t.rules_link }}</a></span></p>
+    {% assign issue_min = mins | ceil %}{% include issue-no.html d=page.date minutes=issue_min %}
+    {% include disclosure.html post=page %}
+    {%- unless same_title %}
+    <h1 class="page-h">{{ page.title }}</h1>
+    {%- endunless %}
   </header>
   <div class="read-line" id="read-line" aria-hidden="true"><span></span></div>
   {%- if page.today %}
@@ -47,7 +46,6 @@ Indholdet ændres ikke, kun hvordan det vises ("Kort fortalt" skjules med CSS, f
   </section>
   {%- endif %}
   <div class="issue-body">
-    {%- assign chunks = content | split: '<h3' -%}
     {%- assign pre = chunks[0] | strip -%}
     {%- if pre != '' -%}
       {%- assign pre_text = pre | strip_html | strip -%}
@@ -59,19 +57,7 @@ Indholdet ændres ikke, kun hvordan det vises ("Kort fortalt" skjules med CSS, f
       {%- endif -%}
     {%- endif -%}
     {%- for chunk in chunks offset:1 -%}
-      {%- assign head = chunk | split: '</h3>' | first -%}
-      {%- assign rest = chunk | remove_first: head | remove_first: '</h3>' -%}
-      {%- assign head_parts = head | split: '"' -%}
-      {%- assign anchor = head_parts[1] -%}
-      {%- assign title = head | split: '">' | last -%}
-      {%- assign item = page.items | where: "anchor", anchor | first -%}
-      {%- if item and item.n -%}
-        {%- assign num_prefix = item.n | append: '. ' -%}
-        {%- assign title_start = title | slice: 0, num_prefix.size -%}
-        {%- if title_start == num_prefix -%}{%- assign title = title | remove_first: num_prefix -%}{%- endif -%}
-      {%- endif -%}
-      {%- assign story = rest | split: '<h2' | first -%}
-      {%- assign tail = rest | remove_first: story | strip -%}
+      {%- include story-parts.html chunk=chunk post=page -%}
       {%- assign num = '' -%}{%- assign num_label = '' -%}{%- assign num_block = '' -%}
       {%- if story contains '<div class="number">' -%}
         {%- assign parts = story | split: '<div class="number">' -%}
@@ -95,59 +81,28 @@ Indholdet ændres ikke, kun hvordan det vises ("Kort fortalt" skjules med CSS, f
           {%- assign story = story | replace_first: meta_block, meta_graphics -%}
         {%- endif -%}
       {%- endif -%}
-      {%- assign item_min = '' -%}
-      {%- if story contains '<p class="item-meta">' -%}
-        {%- assign meta = story | split: '<p class="item-meta">' | last | split: '</p>' | first -%}
-        {%- assign last_track = meta | split: '<span class="track">' | last | split: '</span>' | first -%}
-        {%- if meta contains '<span class="track">' and last_track contains 'min' -%}
-          {%- assign item_min = last_track -%}
-          {%- assign min_span = '<span class="track">' | append: item_min | append: '</span>' -%}
-          {%- assign story = story | remove_first: min_span -%}
-        {%- endif -%}
-      {%- endif -%}
       {%- assign signal_text = '' -%}
-      {%- if story contains '<span class="signal ' -%}
-        {%- assign signal_text = story | split: '<span class="signal ' | last | split: '</span>' | first | split: '">' | last -%}
-      {%- endif -%}
-      {%- comment -%} Kilderne som knapper med kildemærket (B). Ukendt format: linjen bliver, som den er. {%- endcomment -%}
-      {%- if story contains '<p class="sources">' -%}
-        {%- assign s_inner = story | split: '<p class="sources">' | last | split: '</p>' | first -%}
-        {%- assign s_old = '<p class="sources">' | append: s_inner | append: '</p>' -%}
-        {%- assign s_head = s_inner | split: '<a ' | first -%}
-        {%- assign s_label = s_head | remove: ':' | strip -%}
-        {%- assign s_tokens = s_inner | remove_first: s_head | split: ' · ' -%}
-        {%- assign s_ok = true -%}{%- assign chip_open = false -%}{%- assign chips = '' -%}
-        {%- for tok in s_tokens -%}
-          {%- assign tk = tok | strip -%}
-          {%- if tk contains '<a ' -%}
-            {%- if chip_open -%}{%- assign chips = chips | append: '</a></li>' -%}{%- endif -%}
-            {%- assign a_open = tk | split: '>' | first | append: '>' -%}
-            {%- assign a_text = tk | remove_first: a_open | remove: '</a>' -%}
-            {%- capture chip %}<li>{{ a_open }}<span class="src-site">{{ a_text }} <span class="src-arr" aria-hidden="true">&#8599;</span></span>{% endcapture -%}
-            {%- assign chips = chips | append: chip -%}{%- assign chip_open = true -%}
-          {%- elsif chip_open and tk contains 'class="tag' -%}
-            {%- assign chips = chips | append: tk -%}
-          {%- else -%}
-            {%- assign s_ok = false -%}
-          {%- endif -%}
-        {%- endfor -%}
-        {%- if chip_open -%}{%- assign chips = chips | append: '</a></li>' -%}{%- endif -%}
-        {%- if s_ok and chip_open and s_label != '' -%}
-          {%- capture s_new %}<div class="src"><p class="src-label">{{ s_label }}</p><ul>{{ chips }}</ul></div>{% endcapture -%}
-          {%- assign story = story | replace_first: s_old, s_new -%}
-        {%- endif -%}
+      {%- if item.signal == 'big' and story contains '<span class="signal ' -%}
+        {%- assign signal_text = story | split: '<span class="signal ' | last | split: '</span>' | first | split: '">' | last | downcase -%}
       {%- endif -%}
       {%- assign topic = item.topic | default: 'news' %}
     <article class="ic-card ic-story ic-w-{{ item.signal | default: 'worth' }}{% if forloop.first %} ic-lead{% endif %}">
-      {%- if item %}
-      <p class="ic-head"><img src="{{ '/assets/mail-icons/' | append: topic | append: '.png' | relative_url }}" width="40" height="40" alt=""><span>{% if item.n %}{{ item.n }} · {% endif %}{{ t.topics[topic] | default: t.topics.news }}{% if signal_text != '' %} · {{ signal_text }}{% endif %}{% if item_min != '' %} · {{ item_min }}{% endif %}</span></p>
+      <p class="ic-head"><span>{% if item %}{% if item.n %}{{ item.n }}. {% endif %}{{ t.topics[topic] | default: t.topics.news }}{% if signal_text != '' %}, {{ signal_text }}{% endif %}{% endif %}</span>{% if item_min != '' %}<span>{{ item_min }}</span>{% endif %}</p>
+      {%- if forloop.first and same_title %}
+      <h1 class="st-h" id="{{ anchor }}">{{ title }}</h1>
+      {%- else %}
+      <h3 class="st-h" id="{{ anchor }}">{{ title }}</h3>
       {%- endif %}
-      <h3 id="{{ anchor }}">{{ title }}</h3>
+      {%- if src_items != '' %}
+      <div class="src"><p class="vh">{{ t.sources_label }}</p><ul>{{ src_items }}</ul></div>
+      {%- endif %}
+      <div class="ic-text">
       {{ story }}
-      {%- comment -%} Interessekonflikt (Jesper 22/12): fast linje, når overskriften nævner Anthropic eller Claude. Kun `checked`, fordi linjen siger, at historien er tjekket. {%- endcomment -%}
-      {%- if item.n and page.checked -%}{%- if title contains 'Anthropic' or title contains 'Claude' %}
+      {%- comment -%} Interessekonflikt (Jesper 22/12): fast linje, når overskriften nævner Anthropic eller Claude. {%- endcomment -%}
+      {%- if item.n -%}{%- if title contains 'Anthropic' or title contains 'Claude' %}
       <p class="claude-note">{{ t.claude_note }}</p>
       {%- endif -%}{%- endif %}
+      </div>
     </article>
       {%- if tail != '' -%}
         {%- assign tail_text = tail | strip_html | strip -%}

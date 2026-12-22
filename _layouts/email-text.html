@@ -62,6 +62,7 @@ historier som overskrifter med link.
 {%- endfor -%}
 7am AI · {% include date.html d=post.date %}
 {{ disclosure }}
+{{ t.method_label }}: {% if lang == 'da' %}{{ '/da/metode/' | absolute_url }}{% else %}{{ '/how-we-work/' | absolute_url }}{% endif %}?ref=mail
 
 
 {{ lead_txt }}
