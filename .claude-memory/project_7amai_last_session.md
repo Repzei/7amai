@@ -12,6 +12,11 @@ metadata:
 
 Detaljer i [[project-7amai-todo]]; gammel historik i [[project-7amai-todo-arkiv]]. Overskriv denne fil ved hver sessions afslutning.
 
+## Lavet (22-23/12, aften): nyt design "Kildesporet" LIVE 23/12 kl. 00:25
+- Hvid/sort, blå kun til kilder og handlinger, Atkinson Hyperlegible Next, kildespalte, dagens udgave er forsiden. Næste trin står i to-do'en.
+- Fælde: Liquid-includes tager ikke `chunks[1]` som parameter (assign først). kramdown laver `--flag` til en tankestreg (slået fra i _config) og springer ankre over, der starter med et tal.
+- Tjek lokalt: preview.yml-artefakt + Playwright fra hero-prototype med `channel: msedge`. Fjern beacon-kaldet i kopien, så statistikken ikke forurenes.
+
 ## Lavet (22/12, lokal session)
 - Afsendelse flyttet fra kl. 7 til kl. 6 dansk tid (commits 2716040 + 77c363e, workers deployet). Routine `0 4,5` UTC, udkast `30 2` UTC, guard SEND_TIME 06:00 (testet vinter og sommer), alarm 06:30, dashboard "Sådan virker det" opdateret.
 - Ny one-liner (Jesper valgte): EN "Daily AI news, every story sourced. 7 minutes, before 7am." DA "Dagens AI-nyheder med kilden ved hver historie. 7 minutter, før kl. 7." Live i i18n, _config, velkomstsider, how-we-work/metode, og.png, README. Tjekket på 7amai.com og /da/.

@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 357a3ff8-508a-4843-b7a6-d890875d466e
-  modified: 2026-12-22T16:47:53.225Z
+  modified: 2026-12-22T22:45:06.697Z
 ---
 
 # 7am AI: to-do (START HER, status opdateret 2026-12-22)
@@ -17,6 +17,8 @@ Historik, mockup-links og byggedetaljer til og med 26/11: [[project-7amai-todo-a
 Gainfully har sin egen to-do ([[gainfully-todo-liste-status]]); bland dem ikke. Marketing (Bluesky/Threads) er sit eget projekt.
 
 ## Nu
+- [x] **Seriøst, professionelt udtryk: "Kildesporet" LIVE 23/12 kl. 00:25 (e7d3558; begge workers deployet).** Hvid/sort, blå kun til kilder og handlinger, Atkinson Hyperlegible Next, logo kun navnet (solen droppet). Regler i `DESIGN.md`. Afvist af Jesper: "hygge/vibe".
+- [ ] **Efter Kildesporet:** (1) 23/12 morgen: kom mailen kl. 6, ser den rigtig ud i Gmail, og følger udkastet de nye skriveregler (nyhed i første sætning, ingen sammenligninger, højst 2 "Men")? (2) skift profilbillede på Bluesky og Threads til `assets/profile.png`. (3) spørg Jesper, om skriften er let nok at læse (ellers Lexend via `--font`). Derefter ugeudgaven.
 - [x] **Opstramning af designet. LIVE 22/12, både side og mail (Jesper: "Byg det hele", "Ja, brug den").** Regler i `DESIGN.md`. Første rigtige udsendelse med ny mail: 23/12 kl. 6, tjek at den kom og ser rigtig ud. `assets/mail-icons/` må ikke slettes (gamle mails henter derfra). Ændringer prøves på en gren `design/...` (preview.yml bygger uden at røre 7amai.com).
 - [x] **Afsendelse kl. 6 (Jesper 22/12, "enig"). LIVE 22/12.** Grund: dem, der møder kl. 7, skal have mailen før de tager afsted. Målt 13-22/12: udkast-routinen (cron `30 3` UTC) er færdig ca. 04:42 dansk tid, afsendelsen flyttes (cron `0 5,6` UTC -> `0 4,5`, timetjek 07 -> 06); udkastet flyttet senere til `30 2` UTC. Rører også guard.mjs ("Reviewed by Jesper" før kl. 6), alarmen 07:30 -> 06:30 i workeren, A0 sen afsendelse, i18n-tekster, how-we-work/metode, fanen "Sådan virker det", CLAUDE.md. Status 22/12: live (commits 2716040 + 77c363e, workers deployet). Ny one-liner valgt af Jesper: "7 minutes, before 7am" / "7 minutter, før kl. 7". Signatur "7am · 7 days · 7 minutes" og tidsstempel 07:00 beholdes. Rækkefølge: kl. 6 først, troværdighedsarbejdet bagefter. 375 px tjekket 22/12 (ingen vandret scroll; "before 7am" holdes nu samlet).
 - [ ] **Ugeudgave søndag (Jesper 22/12; genåbner STRATEGI 7.1 "laves ikke").** De vigtigste historier fra ugens 7 udgaver, ingen ny research (Sonnet, billig på ugekvoten). Læseren vælger dagligt/ugentligt ved tilmelding (felt i workerens D1 + segment). Navn-forslag "The week in 7" / "Ugen på 7". Besluttet 22/12 (Jesper: enig, søndag, ja); STRATEGI 7.1 genåbnet (punkt 5 i features). Åbent: navn ("The week in 7" / "Ugen på 7"), design, om daglige læsere også får den, felt dagligt/ugentligt i workerens D1 + segment.
