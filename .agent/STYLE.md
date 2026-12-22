@@ -112,22 +112,22 @@ sætning (højst ca. 15 ord), `why` er en kort halv sætning om, hvem det betyde
 vises kun på siden, ikke i mailen. Læseren skal kunne få hele dagen ud af boksen
 alene. Ingen nye fakta, kun det, der står i historierne.
 
-## Mailen (kort, Jesper 18. nov. 2026) og kortene på siden
+## Mailen (kort, Jesper 18. nov. 2026) og historierne på siden
 Mailen skal kunne læses uden at scrolle og skal skabe trafik til siden. Den viser kun: hovedhistorien
-(emne-ikon, overskrift, nøgletal, "Kort fortalt" og et link) og derefter de andre historiers
-overskrifter med emne-ikon som links til siden. "Derfor", "Gør dette", grafik og "Dagen på 60
+(emne, overskrift, "Kort fortalt" med link, og nøgletallet som en linje) og derefter de andre historiers
+overskrifter som nummererede links til siden. "Derfor", "Gør dette", grafik og "Dagen på 60
 sekunder" står kun på siden. Derfor:
 - **Hver overskrift skal fortælle nyheden alene** (hvem gjorde hvad), for i mailen er den alt, læseren
   ser. Ingen teaser-overskrifter og ingen clickbait.
 - Hovedhistoriens "Kort fortalt" skal give hele nyheden i 2 sætninger, og dens `number_label`
-  skal være kort (højst ca. 12 ord), fordi den står ved siden af tallet på første skærm.
+  skal være kort (højst ca. 12 ord), fordi den står på linje med tallet på første skærm.
 
-Udgavesiden viser hver historie som et kort: emne-ikon, nummer · emne · minutter, overskrift,
-nøgletal eller grafik, hele teksten, Derfor-boks. Disse felter skrives i historiens linje i `items:`
+Udgavesiden viser hver historie for sig: nummer · emne · minutter, overskrift,
+nøgletal eller grafik, hele teksten. Disse felter skrives i historiens linje i `items:`
 (alle historier, også Open source og Paper):
 - `topic` (skal med): ét af `security`, `price`, `money`, `chips`, `voice`, `research`, `model`,
-  `code`, `agent`, `law`, `open`, `local`, `business`, `image`, `news` (ikonerne i
-  `assets/mail-icons/`, navnene i `_data/i18n.yml`). Vælg det, læseren genkender emnet på.
+  `code`, `agent`, `law`, `open`, `local`, `business`, `image`, `news` (navnene i
+  `_data/i18n.yml`). Vælg det, læseren genkender emnet på.
 - `why` (skal med): den korte "Derfor", én sætning på højst ca. 20 ord (readability.py stopper ved 25).
   Kernen af "Derfor er det vigtigt" i almindeligt sprog, uden sammenligningen, hvis den kræver
   forklaring. Ingen nye fakta.

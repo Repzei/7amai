@@ -11,7 +11,7 @@
     {%- for p in docs -%}{%- for it in p.items -%}{%- if it.topic == key -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
     {%- if n > 0 -%}
       {%- if page.lang == 'da' -%}{%- assign s = site.data.topic_slugs[key] -%}{%- else -%}{%- assign s = key -%}{%- endif %}
-    <li><a href="{{ t.topics_url | append: s | append: '/' | relative_url }}"><img src="{{ '/assets/mail-icons/' | append: key | append: '.png' | relative_url }}" width="28" height="28" alt=""><span>{{ pair[1] }}</span><b>{{ n }}</b></a></li>
+    <li><a href="{{ t.topics_url | append: s | append: '/' | relative_url }}"><span>{{ pair[1] }}</span><b>{{ n }}</b></a></li>
     {%- endif -%}
   {%- endfor %}
   </ul>

@@ -360,7 +360,7 @@ footer { margin-top:24px; }
       <div class="card"><div class="role">Kode, historik og hjemmeside</div><h3>GitHub</h3><ul>
         <li>Repo <a href="https://github.com/Repzei/7amai" rel="noreferrer">Repzei/7amai</a> (offentligt)</li>
         <li>Én PR pr. udgave, branchen slettes automatisk ved merge</li>
-        <li>GitHub Pages bygger og hoster 7amai.com og mailen (Jekyll, _layouts/email.html; kort, ikoner og grafik i HTML)</li>
+        <li>GitHub Pages bygger og hoster 7amai.com og mailen (Jekyll, _layouts/email.html; samme stil som siden)</li>
         <li>.agent/: vejledning, stil, kriterier, kilder, scripts</li></ul></div>
       <div class="card"><div class="role">Domæne, mail og små servere</div><h3>Cloudflare</h3><ul>
         <li>DNS for 7amai.com (alle records "DNS only")</li>

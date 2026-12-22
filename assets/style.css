@@ -161,7 +161,6 @@ h1, h2, h3 { font-family: var(--font-read); line-height: 1.12; text-wrap: balanc
 .topic-index { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
 .topic-index a { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); text-decoration: none; font-family: var(--font-read); font-weight: 700; }
 .topic-index a:hover { border-color: var(--sun); }
-.topic-index img { border-radius: 7px; flex: none; }
 .topic-index span { flex: 1; min-width: 0; }
 .topic-index b { color: var(--mist); font-variant-numeric: tabular-nums; }
 .legend a { color: var(--mist); }
@@ -624,7 +623,6 @@ details.ex-more .plus { border: 0; }
 .corr-list li { border-left: 0; border-top: 1px solid var(--line); padding: 14px 0 0; }
 .topic-index { gap: 0 24px; }
 .topic-index a { border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 14px 0; }
-.topic-index img { display: none; }
 @media (max-width: 599px) {
   .terms a { grid-template-columns: 1fr; }
   .terms .w { grid-row: auto; grid-column: 1; }
