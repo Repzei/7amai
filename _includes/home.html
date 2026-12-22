@@ -1,38 +1,46 @@
 {%- comment -%}
-Forsiden pr. sprog (index.html, da/index.html): intro + tilmelding, seneste udgave med "Dagen på 60
-sekunder" og en knap, derefter de 7 udgaver før den og et link til alle (Jesper 22/12). Samme stil som udgaverne (Jesper 12/11, C). Parameter: lang.
+Forsiden pr. sprog (index.html, da/index.html): dagens udgave ER forsiden (Kildesporet, Jesper 22/12).
+Hovedhistorien med "Kort fortalt", de andre som overskrifter med kilder, derefter tilmelding og de
+7 udgaver før den. Parameter: lang.
 {%- endcomment -%}
 {%- assign t = site.data.i18n[include.lang] -%}
 {%- if include.lang == 'da' -%}{%- assign issues = site.da | sort: "date" | reverse -%}{%- else -%}{%- assign issues = site.posts -%}{%- endif -%}
-<section class="intro">
-  <h1>{{ t.tagline | replace: ". 7 ", ".<br>7&nbsp;" | replace: "before 7am", "before&nbsp;7am" | replace: "kl. 7", "kl.&nbsp;7" }}</h1>
-  <p>{{ t.intro }}</p>
-  <p class="made-by">{{ t.made_by }} <a href="{{ t.how_url | relative_url }}#{% if include.lang == 'da' %}regler{% else %}rules{% endif %}">{{ t.rules_link }}</a></p>
-  <div class="intro-signup">{% include signup.html lang=include.lang %}</div>
-</section>
 {%- assign latest = issues | first -%}
+<div class="home">
+  <h1 class="tagline">{{ t.tagline | replace: "7 min", "7&nbsp;min" | replace: "before 7am", "before&nbsp;7am" | replace: "kl. 7", "kl.&nbsp;7" }}</h1>
 {%- if latest %}
-<section class="latest" aria-labelledby="latest-h">
-  <p class="latest-label">{{ t.latest_label }} · <time datetime="{{ latest.date | date: '%Y-%m-%d' }}">{% include date.html d=latest.date %}</time>{% if latest.minutes %} · {{ latest.minutes }} min{% endif %}</p>
-  <h2 id="latest-h"><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h2>
-  {%- if latest.today %}
-  <ol>
-    {%- for d in latest.today %}
-    <li><span class="ic-n" aria-hidden="true">{{ forloop.index }}</span><span>{{ d.t }}</span></li>
-    {%- endfor %}
-  </ol>
-  {%- elsif latest.summary %}
-  <p>{{ latest.summary }}</p>
-  {%- endif %}
-  <a class="latest-go" href="{{ latest.url | relative_url }}">{{ t.latest_button }}</a>
-</section>
+  <div class="ic-top">
+    {% include issue-no.html d=latest.date minutes=latest.minutes %}
+    {% include disclosure.html post=latest %}
+  </div>
+  {%- assign latest_url = latest.url | relative_url -%}
+  {%- assign chunks = latest.content | split: '<h3' -%}
+  {%- for chunk in chunks offset:1 %}
+  {%- include story-parts.html chunk=chunk post=latest limit=2 %}
+  {%- assign topic = item.topic | default: 'news' %}
+  <article class="ic-story{% if forloop.first %} ic-lead{% endif %}">
+    <p class="ic-head"><span>{% if item.n %}{{ item.n }}. {% endif %}{{ t.topics[topic] | default: t.topics.news }}</span>{% if item_min != '' %}<span>{{ item_min }}</span>{% endif %}</p>
+    <h2 class="st-h"><a href="{{ latest_url }}#{{ anchor }}">{{ title }}</a></h2>
+    {%- if src_items != '' %}
+    <div class="src"><p class="vh">{{ t.sources_label }}</p><ul>{{ src_items }}</ul></div>
+    {%- endif %}
+    {%- if forloop.first and short_text != '' %}
+    <p class="lead-text">{{ short_text }}</p>
+    {%- endif %}
+  </article>
+  {%- endfor %}
+  <p class="home-go"><a class="btn" href="{{ latest_url }}">{{ t.latest_button }}</a></p>
+{%- else %}
+  <p class="lead-text">{{ t.empty }}</p>
 {%- endif %}
+  <section class="issue-signup">{% include signup.html lang=include.lang %}</section>
 {%- if issues.size > 1 %}
-<h2 class="arch-h">{{ t.earlier_issues }}</h2>
-<ol class="issue-list">
-{%- include issue-rows.html issues=issues offset=1 limit=7 short=true %}
-</ol>
-<a class="arch-more" href="{{ t.issues_url | relative_url }}">{{ t.see_all_issues | replace: "%n", issues.size }}</a>
-{%- elsif issues.size == 0 %}
-<p>{{ t.empty }}</p>
+  <section class="arch">
+    <h2>{{ t.earlier_issues }}</h2>
+    <ol class="issue-list">
+    {%- include issue-rows.html issues=issues offset=1 limit=7 short=true %}
+    </ol>
+    <a class="arch-more" href="{{ t.issues_url | relative_url }}">{{ t.see_all_issues | replace: "%n", issues.size }}</a>
+  </section>
 {%- endif %}
+</div>

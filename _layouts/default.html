@@ -59,30 +59,34 @@
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700;800;900&family=Lexend:wght@400;600;700;800;900&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700;800&display=swap" />
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
 </head>
 <body>
-  <header class="site-head">
-    <a class="logo" href="{{ t.home | relative_url }}" aria-label="7am AI"><svg class="mark" viewBox="0 0 120 100" aria-hidden="true"><path d="M59 66 A28 28 0 0 1 115 66 Z" fill="#FF8A2A"/><polygon points="8,20 64,20 64,34 45,66 27,66 46,34 8,34" fill="currentColor"/><rect x="4" y="66" width="112" height="7" rx="3.5" fill="currentColor"/></svg><span>7am AI</span></a>
-    <div class="sky" id="sky" aria-hidden="true"><div class="orbit"><div class="sun"></div></div><div class="orbit orbit-moon"><div class="moon"></div></div></div>
-    <nav class="head-nav">
-      {%- if page.other_lang_url -%}
+  <header class="site-head" id="site-head">
+    <div class="head-in">
+      <a class="logo" href="{{ t.home | relative_url }}">7am AI</a>
+      <nav class="site-nav" id="site-nav" aria-label="7am AI">
+        <a class="head-link" href="{{ t.issues_url | relative_url }}">{{ t.issues_label }}</a>
+        <a class="head-link" href="{{ t.topics_url | relative_url }}">{{ t.topics_label }}</a>
+        <a class="head-link" href="{{ t.explained_url | relative_url }}">{{ t.explained_name }}</a>
+        <a class="head-link" href="{{ t.how_url | relative_url }}">{{ t.method_label }}</a>
+        <button class="theme-btn" id="theme-btn" type="button" aria-label="{{ t.theme_toggle }}" title="{{ t.theme_toggle }}"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg><span>{{ t.theme_toggle }}</span></button>
+      </nav>
+      {%- if page.other_lang_url %}
       <a class="head-link" href="{{ page.other_lang_url | relative_url }}" hreflang="{% if lang == 'en' %}da{% else %}en{% endif %}">{{ t.other_lang_label }}</a>
-      {%- endif -%}
-      <a class="head-link" href="{{ t.topics_url | relative_url }}">{{ t.topics_label }}</a>
-      <a class="head-link" href="{{ t.explained_url | relative_url }}">{{ t.explained_name }}</a>
-      <button class="theme-btn" id="theme-btn" type="button" aria-label="{{ t.theme_toggle }}" title="{{ t.theme_toggle }}"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></button>
-    </nav>
+      {%- endif %}
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
   </header>
-  <script>document.getElementById('theme-btn').addEventListener('click',function(){var r=document.documentElement,cur=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),next=cur==='dark'?'light':'dark';r.setAttribute('data-theme',next);try{localStorage.setItem('theme',next)}catch(e){}});</script>
-  <script>(function(){var s=document.getElementById('sky'),ps=-1e9,pm=-1e9;function at(){var d=new Date(),h=d.getHours()+d.getMinutes()/60,day=h>=6&&h<18,t=(h+18)%12/12*200-100,a=day?t:105,b=day?105:t;s.classList.toggle('jump-s',!day||a<ps);s.classList.toggle('jump-m',day||b<pm);ps=a;pm=b;s.style.setProperty('--s',a+'deg');s.style.setProperty('--m',b+'deg')}requestAnimationFrame(function(){requestAnimationFrame(at)});setInterval(at,60000)})();</script>
+  <script>document.getElementById('menu-btn').addEventListener('click',function(){this.setAttribute('aria-expanded',document.getElementById('site-head').classList.toggle('menu-open'))});document.getElementById('theme-btn').addEventListener('click',function(){var r=document.documentElement,cur=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),next=cur==='dark'?'light':'dark';r.setAttribute('data-theme',next);try{localStorage.setItem('theme',next)}catch(e){}});</script>
   <main class="wrap">
     {{ content }}
   </main>
   <footer class="site-foot">
-    <nav class="foot-links"><a href="{{ t.how_url | relative_url }}">{{ t.how_label }}</a><a href="{{ t.shipped_url | relative_url }}">{{ t.shipped_label }}</a><a href="{{ t.issues_url | relative_url }}">{{ t.all_issues }}</a><a href="{{ t.privacy_url | relative_url }}">{{ t.privacy_label }}</a><a href="{{ t.feed | relative_url }}">RSS</a></nav>
-    <p>{{ site.title }}. {{ t.tagline }}</p>
+    <nav class="foot-links" aria-label="{{ t.foot_label }}"><a href="{{ t.how_url | relative_url }}">{{ t.how_label }}</a><a href="{{ t.how_url | relative_url }}#{% if lang == 'da' %}rettelser{% else %}corrections{% endif %}">{{ t.corrections_label }}</a><a href="{{ t.shipped_url | relative_url }}">{{ t.shipped_label }}</a><a href="{{ t.issues_url | relative_url }}">{{ t.all_issues }}</a><a href="{{ t.privacy_url | relative_url }}">{{ t.privacy_label }}</a><a href="{{ t.feed | relative_url }}">RSS</a></nav>
+    <p>{{ t.tagline }}</p>
+    <p>{{ t.publisher }} <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></p>
   </footer>
   {%- unless page.noindex %}
   {% include beacon.html %}

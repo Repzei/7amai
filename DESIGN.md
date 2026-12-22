@@ -2,67 +2,79 @@
 version: alpha
 name: 7am AI
 colors:
-  paper: "#F5F3EE"
-  ink: "#1A1D24"
-  mist: "#46526A"
-  line: "#DEDAD2"
-  band: "#0E1A33"
-  sun: "#FF8A2A"
-  field: "#FFFFFF"
-  paper-dark: "#14161B"
-  ink-dark: "#E6E8EC"
-  mist-dark: "#A3AAB8"
-  line-dark: "#2E323B"
+  bg: "#FFFFFF"
+  ink: "#14171A"
+  mist: "#51585F"
+  line: "#D9DDE2"
+  accent: "#1F3FBF"
+  on-accent: "#FFFFFF"
+  bg-dark: "#111417"
+  ink-dark: "#E8EAED"
+  mist-dark: "#A2AAB3"
+  line-dark: "#2C3238"
+  accent-dark: "#9DB1FF"
+  on-accent-dark: "#111417"
 typography:
-  headline: { fontFamily: "Schibsted Grotesk", fontWeight: 800 }
-  lead: { fontFamily: "Lexend", fontSize: 20px, fontWeight: 400 }
-  body: { fontFamily: "Lexend", fontSize: 17px, fontWeight: 400, lineHeight: 1.6 }
+  headline: { fontFamily: "Atkinson Hyperlegible Next", fontWeight: 700 }
+  lead: { fontFamily: "Atkinson Hyperlegible Next", fontSize: 20px, fontWeight: 400 }
+  body: { fontFamily: "Atkinson Hyperlegible Next", fontSize: 18px, fontWeight: 400, lineHeight: 1.6 }
+  meta: { fontFamily: "Atkinson Hyperlegible Next", fontSize: 15px, fontWeight: 400 }
   mail: { fontFamily: "Arial", fontSize: 16px, fontWeight: 400, lineHeight: 1.45 }
-rounded: { sm: 6px }
+rounded: { sm: 4px }
 components:
-  button-primary: { backgroundColor: "{colors.sun}", textColor: "{colors.band}", rounded: "{rounded.sm}" }
+  button-primary: { backgroundColor: "{colors.accent}", textColor: "{colors.on-accent}", rounded: "{rounded.sm}" }
 ---
 
 # DESIGN.md: 7am AI
 
-Godkendt af Jesper 15/12 (designrunde 3) og 22/12 (opstramning). Kilden til de præcise værdier er
-`assets/style.css`; her står reglerne og hvorfor.
+Retningen "Kildesporet", valgt af Jesper 22/12-2026, fordi det gamle udtryk virkede som et hyggeprojekt.
+Kilden til de præcise værdier er `assets/style.css`; her står reglerne og hvorfor.
 
 ## Overview
-En rolig morgenavis: papir, sort tekst og streger. Indholdet er produktet, så intet pynter ved siden af det.
+Et nøgternt nyhedsbrev, der viser sit løfte i stedet for at sige det: kilden står ved hver historie.
+Dagens udgave er forsiden. Nyheden kommer før alt, der handler om 7am AI selv.
 Siden og mailen skal ligne samme produkt.
 
 ## Colors
-- **Orange (`sun`) kun til handlingsknappen og læselinjen** (og solen i logo og top). Så ved man altid, hvad man kan trykke på.
-- "Officiel", "Prøv det", links, datoer og etiketter er sorte eller grå (`ink`, `mist`).
-- Tekst på orange er natblå. Hvid på orange kan ikke læses godt nok (2,35:1).
-- Mørk tilstand har egne værdier for de samme roller, aldrig blå bag brødtekst.
+- **Blåt (`accent`) betyder kilde eller handling**, aldrig pynt. Så ved man altid, hvad man kan trykke på.
+- Alt andet er sort, gråt og hvidt. Ingen flødefarve, orange eller sol.
+- Mørk tilstand har egne værdier for de samme roller. Knappen er lyseblå med mørk tekst.
 
 ## Typography
-- Schibsted Grotesk til overskrifter, Lexend til læsning. Lexend er valgt for læseflowet (Jesper er ordblind).
-- Tre vægte: 400 til læsning, 600 til små oplysninger, 800 til overskrifter. Indledningen er større, ikke fed.
-- Ingen versaler og ingen kursiv.
+- Atkinson Hyperlegible Next til alt. Den er tegnet, så bogstaver er lette at skelne (I, l og 1). Den er
+  ikke dokumenteret bedre for ordblinde; synes Jesper, den er sværere at læse end Lexend, skiftes `--font`.
+- Tre vægte: 400 til læsning, 600 til små oplysninger, 700 til overskrifter (800 kun i logoet).
+- Små oplysninger har én størrelse, 15 px. Ingen versaler og ingen kursiv.
 - Mailen bruger Arial, fordi mailprogrammer ikke henter skrifter.
 
 ## Layout
-- Én spalte. Tilmelding, tekst, lister og bund flugter.
-- Tyk streg over en ny del, tynd streg mellem linjer i en liste.
-- Datoer skrives som ord via `_includes/date.html`: "22. december 2026", "Dec 22, 2026".
-- Forsiden viser dagens udgave og de 7 før den. Resten ligger på `/issues/` og `/da/udgaver/`.
+- Brede skærme: kildespalte på 200 px til venstre, tekst på højst 680 px til højre. Alt uden kilder flugter med teksten.
+- Telefon: kilderne står lige under overskriften.
+- Tyk streg over hovedhistorien og nye dele, tynd streg mellem historier.
+- Datoer som ord med ugedag, og udgavenummer: "Tirsdag 22. december 2026", "Nr. 69" (`_includes/issue-no.html`).
 
 ## Shapes
-Ingen kort og ingen piller. Kun knapper og felter har runde hjørner (6 px).
+Ingen kort og ingen piller. Kun knapper og felter har runde hjørner (4 px).
+
+## Voice & Content Strategy
+- Nyheden i første sætning, forbeholdet ved tallet, konsekvensen til sidst (`.agent/STYLE.md`).
+- Ingen kaffe, ingen fornavn i toppen, ingen "hjælp os". Afsenderen er "7am AI"; udgiveren står i bunden.
+- AI-mærkningen er kort, præcis og synlig før første historie, med link til metoden. Foregiv aldrig mennesker.
 
 ## Components
-- **Historie:** linje med nummer, emne, vægt og minutter (Del til højre), overskrift, grafik, indledning, tekst, kilder.
+- **Historie:** "1. Emne" og minutter (Del til højre), overskrift, kilder, grafik, indledning, tekst.
+- **Kilde:** domæne i blåt og mærket som ord ("officiel", "rapporteret", "ubekræftet"). Aldrig symboler:
+  "officiel" betyder afsenderen selv, ikke at påstanden er bekræftet.
 - **Søjler:** samme længde skinne og tal i samme kolonne, ellers kan de ikke sammenlignes.
-- **Mail:** hovedhistorien først, resten som nummererede links, så man er orienteret uden at scrolle. Kun tabeller og inline styles.
+- **Mail:** hovedhistorien først, resten som nummererede links med kilder. Kun tabeller og inline styles.
 
 ## Do's and Don'ts
 - Gør: brug de eksisterende streger og vægte, før du laver noget nyt.
 - Gør: tjek 375 px, lys og mørk, dansk og engelsk. Ingen vandret scroll.
-- Undgå: hvide kort, farvede bokse, piller, talcirkler og små ikoner i lister.
+- Undgå: salgstekst eller tilmelding før dagens nyhed.
+- Undgå: kort, farvede bokse, piller, talcirkler og små ikoner i lister.
 - Undgå: ens ikon-og-tekst-kort, hero-tal med lille label, gradient-tekst, emoji som ikoner, dekorativ glas eller blur.
+- Undgå: tidsstrimmel over læsetiden. Historiernes afrundede minutter summer ikke til udgavens.
 - Undgå: hele afsnit med fed.
 
 ## Prøv ændringer af

@@ -304,10 +304,10 @@ def analyse(path, fix):
         problems.append('udråbstegn i teksten')
     if danish:
         problems.extend(check_danish(text))
-    like = 'Det er som' if danish else r"It(?:'s| is) like"
+    like = 'Det er som' if danish else r"It(?:'s| is) like\b"
     likes = len(re.findall(r'\b' + like, text))
-    if likes > 1 and not explainer:
-        problems.append(f'"{"Det er som" if danish else "It is like"}" står {likes} gange (højst 1; start sammenligningen med billedet, STYLE.md)')
+    if likes > 0 and not explainer:
+        problems.append(f'"{"Det er som" if danish else "It is like"}" står {likes} gange (ingen hverdagssammenligninger i historierne, STYLE.md "Rytme")')
     for p in paras:
         if len([s for s in SENTENCE_END.split(p) if words(s)]) > 3:
             notes.append(f'afsnit med mere end 3 sætninger: "{p[:70]}..."')

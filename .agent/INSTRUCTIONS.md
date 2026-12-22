@@ -170,12 +170,12 @@ Melder det, at kernen er over 7 minutter, så skær i teksten (STYLE.md regel 6)
 svageste historie; under 5: tilføj en stærk kandidat. Kør det igen bagefter.
 
 ### U4. Skriv den engelske udgave
-**Læs `.agent/STYLE.md` først og følg den.** Hver historie er en historie med én tråd (hvorfor
-er det interessant, hvad skete, hvor sikkert er det, derfor er det vigtigt), ikke en liste af fakta.
+**Læs `.agent/STYLE.md` først og følg den.** Hver historie er en historie med én tråd (hvad
+skete, hvor sikkert er det, hvem betyder det noget for) med nyheden i første sætning, ikke en liste af fakta.
 Skabelonen nedenfor er markup, ikke en opskrift på afsnittene: historierne må ikke være bygget ens
 (STYLE.md "Rytme").
 "Kort fortalt" først, højst 3 tal, sætninger der hænger sammen, og et "Derfor er det vigtigt",
-der giver læseren et aha.
+der siger konsekvensen direkte. Nøgtern tone, ingen hverdagssammenligninger uden for Explained.
 Fil: `_posts/<dato>-<slug>.md` (slug af titlen, små bogstaver, kun a-z, 0-9 og bindestreger).
 
 ```markdown
@@ -203,11 +203,11 @@ items:
 
 <p class="short"><span>The short version</span><Én sætning, det læseren skal huske.></p>
 
-<2-4 afsnit, der følger historien: hvorfor den er interessant, hvad der skete, med de 1-3 vigtigste
+<2-4 afsnit: nyheden i første sætning, derefter højst én sætning baggrund, med de 1-3 vigtigste
 fakta sat i forhold. Det ærlige forbehold står dér, hvor påstanden står, ikke i et fast "But ..."-afsnit
 til sidst (højst 2 historier pr. udgave, STYLE.md "Rytme"), og aldrig med labelen "The catch:".>
 
-<div class="why"><b>Why it matters</b><p><Konsekvensen sagt direkte: hvem mærker det, og hvad ændrer sig. Højst 2 hverdagssammenligninger i hele udgaven.></p></div>
+<div class="why"><b>Why it matters</b><p><Konsekvensen sagt direkte: hvem mærker det, og hvad ændrer sig. Ingen hverdagssammenligning.></p></div>
 
 <p class="todo"><b>Try it:</b> <kun hvis der er noget konkret at gøre; ellers udelad linjen></p>
 

@@ -1,5 +1,5 @@
 {%- comment -%}
-Udseende: samme papir, streger og farver som siden, orange kun på knappen (Jesper 22/12, DESIGN.md).
+Udseende: samme papir, streger og farver som siden, blåt kun til kilder og knappen (Kildesporet, Jesper 22/12, DESIGN.md).
 Den korte mail (Jesper 18/11, variant B): man skal være informeret uden at scrolle, og hele
 historien står på siden. Første skærm: hovedhistorien (nøgletal + Kort fortalt + link) og
 derefter resten af dagens historier som overskrifter med link. Under folden: hele udgaven,
@@ -42,6 +42,11 @@ Metadata til routinen: 7amai-date (udgavens dato) og 7amai-revision (den commit,
     {%- assign tail_head = tail | split: '</h2>' | first | split: '>' | last | strip -%}
     {%- if tail_text != tail_head -%}{%- capture tail_html %}{% include mail-style.html html=tail %}{% endcapture -%}{%- assign extra_html = extra_html | append: tail_html -%}{%- endif -%}
   {%- endif -%}
+  {%- if forloop.first -%}{%- assign src_limit = 6 -%}{%- else -%}{%- assign src_limit = 2 -%}{%- endif -%}
+  {%- include story-parts.html chunk=chunk post=post limit=src_limit -%}
+  {%- capture src_link %}<a style="color:#1F3FBF;font-weight:700;text-decoration:none;" href={% endcapture -%}
+  {%- assign src_line = src_items | replace: '<a href=', src_link | replace: '</li><li>', '<br>' | remove: '<li>' | remove: '</li>' -%}
+  {%- for w in t.source_words -%}{%- assign w_up = w | capitalize -%}{%- assign src_line = src_line | replace: w_up, w -%}{%- endfor -%}
   {%- if forloop.first -%}
     {%- assign item_min = '' -%}
     {%- if rest contains '<p class="item-meta">' -%}
@@ -65,18 +70,21 @@ Metadata til routinen: 7amai-date (udgavens dato) og 7amai-revision (den commit,
     {%- endif -%}
     {%- assign topic_label = t.topics[topic] | default: t.topics.news -%}
     {%- capture lead_html %}
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="border-top:3px solid #1A1D24;padding:10px 0 14px;{{ ff }}color:#1A1D24;">
-  <p style="margin:0;{{ ff }}font-size:14px;line-height:1.4;color:#46526A;">{{ topic_label }}{% if item_min != '' %} · {{ item_min }}{% endif %}</p>
-  <h2 style="margin:4px 0 0;{{ ff }}font-size:22px;line-height:1.18;font-weight:700;color:#1A1D24;"><a href="{{ story_url }}" style="color:#1A1D24;text-decoration:none;">{{ title }}</a></h2>
-  <p style="margin:8px 0 0;{{ ff }}font-size:16px;line-height:1.45;color:#1A1D24;">{% if short_text != '' %}{{ short_text }} {% endif %}<a href="{{ story_url }}" style="color:#1A1D24;font-weight:700;">{{ t.mail_story }}</a></p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="border-top:3px solid #14171A;padding:10px 0 14px;{{ ff }}color:#14171A;">
+  <p style="margin:0;{{ ff }}font-size:14px;line-height:1.4;color:#51585F;">1. {{ topic_label }}{% if item_min != '' %}, {{ item_min }}{% endif %}</p>
+  <h2 style="margin:4px 0 0;{{ ff }}font-size:24px;line-height:1.16;font-weight:700;color:#14171A;"><a href="{{ story_url }}" style="color:#14171A;text-decoration:none;">{{ title }}</a></h2>
+  <p style="margin:8px 0 0;{{ ff }}font-size:16px;line-height:1.45;color:#14171A;">{% if short_text != '' %}{{ short_text }} {% endif %}<a href="{{ story_url }}" style="color:#14171A;font-weight:700;">{{ t.mail_story }}</a></p>
+  {%- if src_line != '' %}
+  <p style="margin:8px 0 0;{{ ff }}font-size:14px;line-height:1.45;color:#51585F;">{{ src_line }}</p>
+  {%- endif %}
   {%- if num != '' %}
-  <p style="margin:8px 0 0;{{ ff }}font-size:14px;line-height:1.4;color:#46526A;"><b style="color:#1A1D24;">{{ num }}</b> {{ num_label }}</p>
+  <p style="margin:8px 0 0;{{ ff }}font-size:14px;line-height:1.4;color:#51585F;"><b style="color:#14171A;">{{ num }}</b> {{ num_label }}</p>
   {%- endif %}
 </td></tr></table>
     {%- endcapture -%}
   {%- else -%}
     {%- capture list_line %}
-  <tr><td width="24" valign="top" style="width:24px;padding:8px 0;border-top:1px solid #DEDAD2;{{ ff }}font-size:16px;line-height:1.3;font-weight:700;color:#1A1D24;">{{ forloop.index }}</td><td valign="top" style="padding:8px 0;border-top:1px solid #DEDAD2;{{ ff }}font-size:16px;line-height:1.3;"><a href="{{ story_url }}" style="color:#1A1D24;text-decoration:none;">{{ title }}</a></td></tr>
+  <tr><td width="24" valign="top" style="width:24px;padding:8px 0;border-top:1px solid #D9DDE2;{{ ff }}font-size:16px;line-height:1.3;font-weight:700;color:#14171A;">{{ forloop.index }}.</td><td valign="top" style="padding:8px 0;border-top:1px solid #D9DDE2;{{ ff }}font-size:16px;line-height:1.3;"><a href="{{ story_url }}" style="color:#14171A;text-decoration:none;font-weight:700;">{{ title }}</a>{% if src_line != '' %}<br><span style="font-size:14px;line-height:1.45;color:#51585F;">{{ src_line | replace: '<br>', ' &nbsp; ' }}</span>{% endif %}</td></tr>
     {%- endcapture -%}
     {%- assign list_html = list_html | append: list_line -%}
   {%- endif -%}
@@ -86,7 +94,7 @@ Metadata til routinen: 7amai-date (udgavens dato) og 7amai-revision (den commit,
   {%- assign ex_pool = site.explained | where: "lang", lang -%}
   {%- assign ex_main = ex_pool | where: "slug", post.explained.main | first -%}
   {%- if ex_main %}
-<p style="margin:14px 0 0;{{ ff }}font-size:15px;line-height:1.5;color:#46526A;">{{ t.explained_name }}: <a href="{{ ex_main.url | absolute_url }}?ref=mail" style="color:#1A1D24;font-weight:700;">{{ ex_main.title }}</a></p>
+<p style="margin:14px 0 0;{{ ff }}font-size:15px;line-height:1.5;color:#51585F;">{{ t.explained_name }}: <a href="{{ ex_main.url | absolute_url }}?ref=mail" style="color:#14171A;font-weight:700;">{{ ex_main.title }}</a></p>
   {%- endif -%}
 {%- endif -%}
 {%- endcapture -%}
@@ -103,45 +111,45 @@ Metadata til routinen: 7amai-date (udgavens dato) og 7amai-revision (den commit,
 <meta name="7amai-revision" content="{{ site.github.build_revision }}" />
 <title>7am AI · {{ subject_date }}: {{ post.title | escape }}</title>
 </head>
-<body style="margin:0;padding:0;background:#F5F3EE;">
+<body style="margin:0;padding:0;background:#FFFFFF;">
 <div style="display:none;max-height:0;overflow:hidden;">{{ post.summary | escape }}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5F3EE;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFFFFF;">
 <tr><td align="center" style="padding:12px 16px 28px;">
 <!--[if mso]><table role="presentation" width="600" align="center" cellpadding="0" cellspacing="0"><tr><td><![endif]-->
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;{{ ff }}color:#1A1D24;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;{{ ff }}color:#14171A;">
 <tr><td style="padding:0 0 10px;{{ ff }}">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-    <td valign="middle"><a href="{{ home_url }}?ref=mail" style="text-decoration:none;color:#1A1D24;"><img src="{{ '/assets/logo-mail.png' | absolute_url }}" width="28" height="28" alt="" style="display:inline-block;vertical-align:middle;border:0;border-radius:6px;"><span style="{{ ff }}font-size:18px;font-weight:700;vertical-align:middle;margin-left:8px;">7am AI</span></a></td>
-    <td align="right" valign="middle" style="{{ ff }}font-size:14px;color:#46526A;">{% include date.html d=post.date short=true %}</td>
+    <td valign="middle"><a href="{{ home_url }}?ref=mail" style="text-decoration:none;color:#14171A;"><span style="{{ ff }}font-size:24px;line-height:1.1;font-weight:700;">7am AI</span></a></td>
+    <td align="right" valign="middle" style="{{ ff }}font-size:14px;color:#51585F;">{% include date.html d=post.date short=true %}</td>
   </tr></table>
-  <p style="margin:6px 0 0;{{ ff }}font-size:12px;line-height:1.4;color:#46526A;">{{ disclosure }}</p>
+  <p style="margin:6px 0 0;{{ ff }}font-size:13px;line-height:1.4;color:#51585F;">{{ disclosure }}</p>
 </td></tr>
 <tr><td>
 {{ lead_html }}
 {%- if list_html != '' %}
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0;"><tr><td style="border-top:3px solid #1A1D24;padding:8px 0 0;{{ ff }}">
-  <p style="margin:0 0 6px;{{ ff }}font-size:16px;line-height:1.3;font-weight:700;color:#1A1D24;">{{ t.mail_also_today }}</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0;"><tr><td style="border-top:3px solid #14171A;padding:8px 0 0;{{ ff }}">
+  <p style="margin:0 0 6px;{{ ff }}font-size:16px;line-height:1.3;font-weight:700;color:#14171A;">{{ t.mail_also_today }}</p>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0">{{ list_html }}
   </table>
 </td></tr></table>
 {%- endif %}
 </td></tr>
 <tr><td style="padding:18px 0 0;{{ ff }}">
-  <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="background:#FF8A2A;border-radius:6px;mso-padding-alt:13px 20px;"><a href="{{ issue_url }}?ref=mail" style="display:inline-block;padding:13px 20px;{{ ff }}font-size:16px;line-height:1.2;font-weight:700;color:#0E1A33;text-decoration:none;">{{ t.mail_issue | remove: " on 7amai.com" | remove: " på 7amai.com" }} · {{ post.minutes }}&nbsp;min</a></td></tr></table>
+  <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="background:#1F3FBF;border-radius:6px;mso-padding-alt:13px 20px;"><a href="{{ issue_url }}?ref=mail" style="display:inline-block;padding:13px 20px;{{ ff }}font-size:16px;line-height:1.2;font-weight:700;color:#FFFFFF;text-decoration:none;">{{ t.mail_issue | remove: " on 7amai.com" | remove: " på 7amai.com" }} · {{ post.minutes }}&nbsp;min</a></td></tr></table>
   {{ explained_line }}
 </td></tr>
 {%- if extra_html != '' %}
 <tr><td style="padding:14px 0 0;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #DEDAD2;"><tr><td style="padding:4px 0 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #D9DDE2;"><tr><td style="padding:4px 0 0;">
 {{ extra_html }}
 </td></tr></table>
 </td></tr>
 {%- endif %}
 <tr><td style="padding:26px 0 0;{{ ff }}">
-  <p style="margin:0;padding:16px 0 0;border-top:1px solid #DEDAD2;{{ ff }}font-size:15px;line-height:1.5;color:#1A1D24;"><b>{{ t.mail_pass_on }}</b> <span style="color:#46526A;">{{ t.mail_pass_on_note }}</span></p>
-  <p style="margin:8px 0 0;{{ ff }}font-size:15px;line-height:1.5;color:#46526A;">{{ t.mail_forward }} <a href="{{ home_url }}?ref=forward#signup" style="color:#1A1D24;font-weight:700;">{{ t.mail_forward_cta }}</a></p>
-  <p style="margin:12px 0 0;{{ ff }}font-size:14px;line-height:1.5;color:#46526A;"><a href="{{ other_url }}?ref=mail" style="color:#46526A;">{{ t.mail_other }}</a> · <a href="{{ home_url }}?ref=mail" style="color:#46526A;">{{ t.mail_archive }}</a></p>
-  <p style="margin:6px 0 0;{{ ff }}font-size:14px;line-height:1.5;color:#46526A;">7am AI · {{ t.tagline }}</p>
+  <p style="margin:0;padding:16px 0 0;border-top:1px solid #D9DDE2;{{ ff }}font-size:15px;line-height:1.5;color:#14171A;"><b>{{ t.mail_pass_on }}</b> <span style="color:#51585F;">{{ t.mail_pass_on_note }}</span></p>
+  <p style="margin:8px 0 0;{{ ff }}font-size:15px;line-height:1.5;color:#51585F;">{{ t.mail_forward }} <a href="{{ home_url }}?ref=forward#signup" style="color:#14171A;font-weight:700;">{{ t.mail_forward_cta }}</a></p>
+  <p style="margin:12px 0 0;{{ ff }}font-size:14px;line-height:1.5;color:#51585F;"><a href="{{ other_url }}?ref=mail" style="color:#51585F;">{{ t.mail_other }}</a> · <a href="{{ home_url }}?ref=mail" style="color:#51585F;">{{ t.mail_archive }}</a></p>
+  <p style="margin:6px 0 0;{{ ff }}font-size:14px;line-height:1.5;color:#51585F;">7am AI · {{ t.tagline }}</p>
 </td></tr>
 </table>
 <!--[if mso]></td></tr></table><![endif]-->
