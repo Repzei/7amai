@@ -116,6 +116,10 @@ nemmere frem for dig, og en læser kan ikke se forskel på det og reklame. Derfo
   grænsen nået, så står historien længere nede, og den stærkeste anden kandidat er lead.
 - Giv dem aldrig ekstra point i trin B for at være "relevante for Claude-brugere". Spørg dig selv:
   ville historien få samme plads, hvis den handlede om OpenAI eller Google?
+- Skriv ikke selv "7am AI skrives med Claude ..." i historien: siden sætter linjen på automatisk
+  under hver hovedhistorie, der har Anthropic eller Claude i overskriften (`claude_note` i i18n,
+  `_layouts/issue.html`, Jesper 22/12). Nævn derfor Anthropic eller Claude i overskriften, når
+  historien handler om dem (også ved modelnavne som Opus, Fable og Mythos).
 `readability.py` håndhæver de to grænser (overskrifter, hvor Anthropic, Claude, Fable, Mythos
 eller Opus/Sonnet/Haiku + tal står blandt de første 3 ord, og lead-overskriften), så ret, til den
 melder OK.

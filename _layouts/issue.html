@@ -144,6 +144,10 @@ Indholdet ændres ikke, kun hvordan det vises ("Kort fortalt" skjules med CSS, f
       {%- endif %}
       <h3 id="{{ anchor }}">{{ title }}</h3>
       {{ story }}
+      {%- comment -%} Interessekonflikt (Jesper 22/12): fast linje, når overskriften nævner Anthropic eller Claude. Kun `checked`, fordi linjen siger, at historien er tjekket. {%- endcomment -%}
+      {%- if item.n and page.checked -%}{%- if title contains 'Anthropic' or title contains 'Claude' %}
+      <p class="claude-note">{{ t.claude_note }}</p>
+      {%- endif -%}{%- endif %}
     </article>
       {%- if tail != '' -%}
         {%- assign tail_text = tail | strip_html | strip -%}

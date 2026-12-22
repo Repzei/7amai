@@ -342,6 +342,7 @@ em, i { font-style: normal; }
 .issue-cards .issue-body p.todo { font-size: 17px; font-weight: 400; margin: 16px 0 0; }
 .issue-cards .issue-body p.todo b { font-weight: 700; }
 .issue-cards .issue-body .sources { font-size: 14px; font-weight: 400; line-height: 1.6; margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line); }
+.issue-cards .issue-body p.claude-note { font-size: 14px; line-height: 1.6; color: var(--mist); margin: 12px 0 0; }
 .issue-cards .issue-body h4 { }
 .issue-cards .issue-body h4 span { font-size: 14px; font-weight: 700; letter-spacing: 0; text-transform: none; }
 .issue-cards .issue-body blockquote strong { }
