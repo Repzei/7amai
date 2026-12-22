@@ -22,7 +22,7 @@ to gange. Labelen "Kort fortalt" skjules med CSS.
 {%- endif -%}
 {%- assign chunks = content | split: '<h3' -%}
 {%- assign cmp_page = page.title | escape_once | replace: '&quot;', '"' | replace: '&#39;', "'" | strip -%}
-{%- if chunks.size > 1 -%}{%- include story-parts.html chunk=chunks[1] post=page -%}{%- endif -%}
+{%- assign lead_chunk = chunks[1] -%}{%- if lead_chunk -%}{%- include story-parts.html chunk=lead_chunk post=page -%}{%- endif -%}
 {%- assign cmp_lead = title | strip_html | replace: '“', '"' | replace: '”', '"' | replace: '’', "'" | replace: '&quot;', '"' | replace: '&#39;', "'" | strip -%}
 {%- assign same_title = false -%}{%- if cmp_lead == cmp_page -%}{%- assign same_title = true -%}{%- endif %}
 <article class="issue issue-cards" id="issue">
