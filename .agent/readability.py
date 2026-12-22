@@ -152,6 +152,9 @@ def main_headings(text):
 
 MAX_QUICK_WORDS = 60
 CATCH_LABEL = re.compile(r'(?m)^(?:The catch|Fangsten|Forbeholdet|Hagen):')
+MAX_CAVEAT_STORIES = 2
+CAVEAT_START = re.compile(r'(?:Men|Dog|Alligevel|Til gengæld|Der er (?:en hage|et forbehold)|'
+                          r'But|However|Still|Yet|That said|There is a catch)\b')
 
 
 def check_rhythm(front, core):
@@ -176,7 +179,11 @@ def check_rhythm(front, core):
             if n > MAX_QUICK_WORDS:
                 problems.append(f'#{anchor} er Kort nyt, men har {n} ord (højst {MAX_QUICK_WORDS}; forkort eller giv den signal worth)')
     if CATCH_LABEL.search(core):
-        problems.append('"Fangsten:"/"The catch:" som label: skriv forbeholdet som en sætning ("Men ...", STYLE.md "Rytme")')
+        problems.append('"Fangsten:"/"The catch:" som label: skriv forbeholdet dér, hvor påstanden står (STYLE.md "Rytme")')
+    but = [anchor for anchor, part in stories(core) if any(CAVEAT_START.match(p) for p in clean(part)[1])]
+    if len(but) > MAX_CAVEAT_STORIES:
+        problems.append(f'{len(but)} historier har et afsnit, der starter med forbeholdet ("Men ..."/"But ..."; højst {MAX_CAVEAT_STORIES}): {", ".join(f"#{a}" for a in but)}. '
+                        'Byt ikke ordet ud, men flyt forbeholdet hen til påstanden (STYLE.md "Rytme")')
     return problems
 
 

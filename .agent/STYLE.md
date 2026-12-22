@@ -13,9 +13,9 @@ Hver historie har én tråd, som læseren kan følge:
 1. **Hvorfor er det interessant?** Start med det, læseren allerede kender eller bekymrer sig om
    (en pris, et problem, et mysterium). Det giver en grund til at læse videre.
 2. **Hvad skete der?** Nyheden, med de 1-3 vigtigste fakta.
-3. **Hvad er fangsten?** Det ærlige forbehold (hvem målte, hvad mangler, hvem kan bruge det),
-   skrevet som en sætning i teksten ("Men tallet er OpenAIs eget ..."), aldrig under en label som
-   "The catch:"/"Fangsten:".
+3. **Hvad er forbeholdet?** Det ærlige forbehold (hvem målte, hvad mangler, hvem kan bruge det)
+   står dér, hvor påstanden står, ikke i sit eget afsnit til sidst: "I OpenAIs egen test, som ingen
+   har efterprøvet, ..." Aldrig under en label som "The catch:"/"Fangsten:".
 4. **Derfor er det vigtigt:** aha-forklaringen (se nedenfor).
 
 ## Rytme: ikke fem ens historier (Jesper 16/12)
@@ -31,6 +31,18 @@ En udgave må ikke ligne en formular, der er fyldt ud fem gange. Vægten følger
 - Siden viser ikke labelen "Derfor er det vigtigt"/"Why it matters" (den står stadig i markup, og
   mailen bruger `why`). Skriv derfor Derfor-afsnittet, så det kan læses som et almindeligt afsnit:
   start med konsekvensen, ikke med "Det er som".
+- **Højst 2 historier pr. udgave må have et afsnit, der starter med forbeholdet** ("Men ...",
+  "Dog ...", "Der er en hage", "But ...", "Still ..."). 17-22/12 sluttede op til 5 af 6 historier
+  med et "Men ..."-afsnit, og så var skabelonen tilbage under et nyt navn. Byt ikke bare ordet ud:
+  flyt forbeholdet hen til påstanden, eller lad det være historiens vinkel fra start.
+  `readability.py` tjekker det.
+- **Højst 2 hverdagssammenligninger pr. udgave** (uden for Explained), og kun hvor læseren ellers
+  ikke ville forstå det. 22/12 sluttede fem af seks historier med et billede (butik, røgalarm,
+  fremvisningshus ...). De fleste Derfor-afsnit skal sige konsekvensen direkte: hvem mærker det,
+  og hvad ændrer sig for dem.
+- Historierne må ikke alle åbne ens. "Mange/Alle/De fleste ..." som første ord højst én gang.
+- Eksemplerne i denne fil viser princippet. Genbrug aldrig deres billeder eller formuleringer
+  (taxaen herfra endte i udgaven 19/12).
 - Nøgletal vises som en fed linje, ikke som et stort tal. Brug `number` kun, når tallet bærer
   historien; intet tal er bedre end et tvunget.
 
@@ -53,8 +65,8 @@ forklarer noget, eller som en opslagstavle?
    licensnavne, priser pr. 1.000 kald og parameterantal hører kun med, hvis historien handler om
    dem. Resten står i kilden, som er linket.
 7. **"Derfor er det vigtigt" giver aha-følelsen.** Ikke en ordre og ikke "change nothing". Forklar
-   konsekvensen i almindeligt sprog, gerne med en hverdagssammenligning, der passer, så læseren
-   tænker "nå, okay". 1-3 sætninger.
+   konsekvensen direkte i almindeligt sprog, så læseren tænker "nå, okay". 1-3 sætninger. En
+   hverdagssammenligning er undtagelsen (højst 2 pr. udgave, se "Rytme").
 8. **"Prøv det" / "Gør dette" kun når der er noget at gøre** (en frist, en konkret handling, et
    værktøj der kan prøves i dag). Ellers udelades linjen helt.
 9. **Overskriften er en hel, kort sætning** med udsagnsord, højst ca. 12 ord, og den lover kun
@@ -87,15 +99,12 @@ ny. Fælles "Kort fortalt" øverst, hver del 1-2 korte afsnit, ét fælles "Derf
 > When you use an AI agent to write code, you do not pay for the answer. You pay for every word the
 > model reads and writes on the way there. So the real price is the cost of finishing a task.
 >
-> That is where DeepSeek's new Flash model stands out. On DeepSeek's own coding test, a task costs
-> just under $0.20, while rivals land at $2 or more. It also scores a little above Claude Opus 5.
+> That is where DeepSeek's new Flash model stands out. On DeepSeek's own coding test, which nobody
+> has checked yet, a task costs just under $0.20, while rivals land at $2 or more. It also scores a
+> little above Claude Opus 5 there, though Opus 5 is still ahead on most other tests.
 >
-> There is a catch. DeepSeek ran the test itself, and nobody has checked it yet. On most other
-> tests, Opus 5 is still ahead.
->
-> **Why it matters:** Think of it like a taxi that now charges per trip instead of per minute, and
-> the trip got ten times cheaper. Tasks that were too expensive to hand to an agent may now be
-> worth it.
+> **Why it matters:** At $2 a task, you think twice before handing an agent the small jobs. At
+> twenty cents, it may be worth letting it try.
 
 ## Dagen på 60 sekunder (`today:` i front matter)
 Én linje pr. hovedhistorie (også samlede historier), i samme rækkefølge: `t` er nyheden i én
@@ -159,14 +168,14 @@ Eksempel: udgaven 26. oktober 2026 (`_posts/2026-10-26-*.md` og `_da/2026-10-26-
   - "GitLab dæmper de skjulte ordrer, det giver AI-kodeagenter" -> "GitLab dæmper skjulte instruktioner til AI-kodeagenter"
   - "OpenAI's AI holder et angreb på NGINX i gang, hvor et script giver op" -> "En OpenAI-model holder et NGINX-angreb kørende, hvor et fast script giver op"
   - "En AI-agent finder HDMI-kopibeskyttelsens nøgler i skærmes offentlige software" -> "En AI-agent finder HDMI-nøgler i offentlig skærmsoftware"
+  - "Bedt om at rette fejlmarkerede data digtede AI-modeller oftest tallene" -> "AI-modeller finder på tal, når de skal rette fejl i data"
 - Aldrig "OpenAI's AI" eller "dets AI": skriv "en OpenAI-model" eller modellens navn.
 - Oversæt meningen, ikke ordene: "orders" til en AI er "instruktioner", ikke "ordrer";
   "stopped in every attempt they saw" er "slog fejl hver gang", ikke "stoppede i hvert forsøg, de så".
 - Genitiv: apostrof kun efter forkortelse, tal eller stort bogstav (EU's, Ai2's, OpenAI's), ellers
   bare s (Googles, Coheres, Hugging Faces, Claudes). `readability.py` tjekker det.
-- "Det er som ..." (engelsk "It's like ...") højst én gang pr. udgave på hvert sprog. Start ellers
-  sammenligningen direkte med billedet: "To taxaer koster det samme pr. km, men den ene kender en
-  kortere vej." `readability.py` tjekker det.
+- "Det er som ..." (engelsk "It's like ...") højst én gang pr. udgave på hvert sprog, og højst 2
+  sammenligninger i alt ("Rytme"). `readability.py` tjekker "Det er som".
 
 ## Paper of the day og Explained
 - **Paper:** Samme tråd: hvilket problem, hvad de prøvede, hvad de fandt (ét tal, sat i forhold),
