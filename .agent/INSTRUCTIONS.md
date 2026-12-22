@@ -247,7 +247,7 @@ Source: ... (alle kilder for delene)
 ### <Overskrift der siger hvad artiklen viser> {#<anker>}
 <p class="item-meta"><span class="signal signal-worth">Worth knowing</span><span class="track">General</span><span class="track">1 min</span></p>
 
-<short, hvilket problem, hvad de fandt (ét tal i forhold), why> + Source: [arxiv.org](<url>) · <span class="tag tag-official">Official</span>
+<short, hvad de fandt (ét tal i forhold), hvilket problem og hvordan, why> + Source: [arxiv.org](<url>) · <span class="tag tag-official">Official</span>
 ```
 Explained skrives IKKE i udgavens brødtekst: layoutet viser det automatisk ud fra `explained:`
 i front matter (slugs = filnavne i `_explained/` uden `.md`). Brug samme slugs i den danske udgave.
@@ -267,7 +267,7 @@ i front matter (slugs = filnavne i `_explained/` uden `.md`). Brug samme slugs i
   ords brødtekst og ingen "Why it matters"-boks: sidste sætning siger, hvad det betyder (STYLE.md
   "Rytme"). "Try it" / "Do this" kun når der er noget konkret at gøre. Ingen "So what"-blockquote.
   Siden viser ikke labelen "Why it matters", så afsnittet skal kunne stå alene.
-- `{#anker}` er unikt, små bogstaver og bindestreger.
+- `{#anker}` er unikt, små bogstaver, tal og bindestreger, og starter med et bogstav (`onepassword-...`, ikke `1password-...`).
 - Efter Paper of the day, kun hvis nødvendigt: `## Corrections` med hvad der var forkert, og hvor.
 - Open source- og Paper-historierne har samme opbygning som hovedhistorierne (meta, short, tråd,
   why, kilde) og står i `items`. De står ikke i `today:` (kun hovedhistorierne).

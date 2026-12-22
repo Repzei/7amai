@@ -261,6 +261,8 @@ def analyse(path, fix):
                 problems.append(f'minutes i front matter skal være {want} (kør med --fix)')
         if not MIN_CORE <= want <= MAX_CORE:
             problems.append(f'kernens læsetid er {want} min (skal være {MIN_CORE}-{MAX_CORE}; {core_words} ord ved {WPM} ord/min)')
+        for bad in re.findall(r'\{#([^a-z}][^}]*)\}', body):
+            problems.append(f'anker "#{bad}" skal starte med et lille bogstav (kramdown springer det ellers over)')
         for anchor, part in stories(core):
             m = half_up(count(part))
             meta = TRACK_MIN.findall(part)
@@ -304,7 +306,7 @@ def analyse(path, fix):
         problems.append('udråbstegn i teksten')
     if danish:
         problems.extend(check_danish(text))
-    like = 'Det er som' if danish else r"It(?:'s| is) like\b"
+    like = r'Det er som\b(?! (?:regel|oftest))' if danish else r"It(?:'s| is) like\b"
     likes = len(re.findall(r'\b' + like, text))
     if likes > 0 and not explainer:
         problems.append(f'"{"Det er som" if danish else "It is like"}" står {likes} gange (ingen hverdagssammenligninger i historierne, STYLE.md "Rytme")')

@@ -98,8 +98,8 @@ to gange. Labelen "Kort fortalt" skjules med CSS.
       {%- endif %}
       <div class="ic-text">
       {{ story }}
-      {%- comment -%} Interessekonflikt (Jesper 22/12): fast linje, når overskriften nævner Anthropic eller Claude. Kun `checked`, fordi linjen siger, at historien er tjekket. {%- endcomment -%}
-      {%- if item.n and page.checked -%}{%- if title contains 'Anthropic' or title contains 'Claude' %}
+      {%- comment -%} Interessekonflikt (Jesper 22/12): fast linje, når overskriften nævner Anthropic eller Claude. {%- endcomment -%}
+      {%- if item.n -%}{%- if title contains 'Anthropic' or title contains 'Claude' %}
       <p class="claude-note">{{ t.claude_note }}</p>
       {%- endif -%}{%- endif %}
       </div>

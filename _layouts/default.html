@@ -5,7 +5,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>try{var th=localStorage.getItem('theme');if(th==='light'||th==='dark')document.documentElement.setAttribute('data-theme',th)}catch(e){}</script>
+  <script>document.documentElement.className='js';try{var th=localStorage.getItem('theme');if(th==='light'||th==='dark')document.documentElement.setAttribute('data-theme',th)}catch(e){}</script>
   {%- assign thin = false -%}
   {%- if page.topic -%}{%- include topic-count.html -%}{%- assign thin = topic_thin -%}{%- endif -%}
   {%- if page.noindex or thin %}

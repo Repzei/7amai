@@ -115,11 +115,11 @@ alene. Ingen nye fakta, kun det, der står i historierne.
 
 ## Mailen (kort, Jesper 18. nov. 2026) og historierne på siden
 Mailen skal kunne læses uden at scrolle og skal skabe trafik til siden. Den viser kun: hovedhistorien
-(emne, overskrift, "Kort fortalt" med link, og nøgletallet som en linje) og derefter de andre historiers
-overskrifter som nummererede links til siden. "Derfor", "Gør dette", grafik og "Dagen på 60
+(emne, overskrift, "Kort fortalt" med link, kilder og nøgletallet som en linje) og derefter de andre
+historiers overskrifter som nummererede links til siden, hver med sin første kilde. "Derfor", "Gør dette", grafik og "Dagen på 60
 sekunder" står kun på siden. Derfor:
-- **Hver overskrift skal fortælle nyheden alene** (hvem gjorde hvad), for i mailen er den alt, læseren
-  ser. Ingen teaser-overskrifter og ingen clickbait.
+- **Hver overskrift skal fortælle nyheden alene** (hvem gjorde hvad), for i mailen ser læseren kun
+  den og kilden. Ingen teaser-overskrifter og ingen clickbait.
 - Hovedhistoriens "Kort fortalt" skal give hele nyheden i 2 sætninger, og dens `number_label`
   skal være kort (højst ca. 12 ord), fordi den står på linje med tallet på første skærm.
 
@@ -178,8 +178,8 @@ Eksempel: udgaven 26. oktober 2026 (`_posts/2026-10-26-*.md` og `_da/2026-10-26-
 - Ingen "Det er som ..." (engelsk "It's like ...") i historierne ("Rytme").
 
 ## Paper of the day og Explained
-- **Paper:** Samme tråd: hvilket problem, hvad de prøvede, hvad de fandt (ét tal, sat i forhold),
-  og derfor er det vigtigt. Skriv som til en nysgerrig kollega uden forskerbaggrund. Ingen formler.
+- **Paper:** Samme tråd: hvad de fandt (ét tal, sat i forhold), hvilket problem det handler om, hvad
+  de prøvede, og derfor er det vigtigt. Skriv som til en nysgerrig kollega uden forskerbaggrund. Ingen formler.
 - **Explained:** Skriv til en klog person, der aldrig har arbejdet med AI. Start med, hvad det er,
   i én enkel sætning. Brug én hverdagssammenligning ("Think of it like this" / "Tænk på det sådan
   her"), der faktisk passer. Forklar hvordan det virker uden formler, og slut med "Why it matters

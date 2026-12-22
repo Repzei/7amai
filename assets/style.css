@@ -67,9 +67,10 @@ pre { overflow-x: auto; }
 :root[data-theme="dark"] .theme-btn .i-moon { display: none; }
 @media (min-width: 720px) { .theme-btn span { display: none; } }
 @media (max-width: 719px) {
-  .menu-btn { display: block; }
-  .site-nav { display: none; order: 9; flex-basis: 100%; flex-direction: column; align-items: stretch; border-top: 1px solid var(--line); padding: 6px 0 10px; }
-  .menu-open .site-nav { display: flex; }
+  .js .menu-btn { display: block; }
+  .js .site-nav { display: none; }
+  .site-nav { order: 9; flex-basis: 100%; flex-direction: column; align-items: stretch; border-top: 1px solid var(--line); padding: 6px 0 10px; }
+  .js .menu-open .site-nav { display: flex; }
 }
 .site-foot { margin-top: 64px; padding-bottom: 48px; }
 .site-foot::before { content: ""; display: block; border-top: 1px solid var(--line); margin-bottom: 20px; }
@@ -104,6 +105,7 @@ pre { overflow-x: auto; }
 .ic-text > :first-child { margin-top: 14px; }
 .issue-body p:not(.ic-head), .issue-body li { max-width: 68ch; }
 .issue-body p, .issue-body ul, .issue-body ol, .issue-body blockquote { margin: 15px 0 0; }
+.issue-body p.ic-head { margin-top: 0; }
 .issue-body ul, .issue-body ol { padding-left: 22px; }
 .issue-body li + li { margin-top: 6px; }
 .issue-body .src ul, .issue-body .g-facts, .issue-body .g-steps { margin: 0; padding: 0; list-style: none; }

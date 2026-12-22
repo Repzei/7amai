@@ -15,6 +15,8 @@ markdown: kramdown
 # får ikke smart quotes); ellers står "OpenAI's" og "OpenAI’s" side om side (16/12).
 kramdown:
   smart_quotes: "apos,apos,ldquo,rdquo"
+  # Ellers bliver "--flag" vist som en tankestreg: forkert kommando, og fetch-mail.sh stopper mailen.
+  typographic_symbols: { ndash: "--", mdash: "---" }
 plugins:
   - jekyll-feed
   - jekyll-redirect-from
