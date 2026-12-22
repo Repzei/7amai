@@ -12,7 +12,7 @@
   {%- for e in entries -%}
     {%- assign first = e.term | slice: 0 | upcase -%}
     {%- if first != letter %}{% assign letter = first %}<li class="letter" data-letter>{{ letter }}</li>{% endif %}
-    <li><a href="{{ e.url | relative_url }}"><span class="t">{{ e.term }}</span><span class="d">{{ e.summary }}</span><span class="w">{{ e.date | date: t.date_format }}</span></a></li>
+    <li><a href="{{ e.url | relative_url }}"><span class="t">{{ e.term }}</span><span class="d">{{ e.summary }}</span><span class="w">{% include date.html d=e.date %}</span></a></li>
   {%- else -%}
     <li class="empty">{{ t.explained_empty }}</li>
   {%- endfor %}

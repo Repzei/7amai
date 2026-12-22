@@ -34,7 +34,9 @@
         showInAddressBar();
       }
     });
-    meta.appendChild(btn);
+    // Knappen står på linjen over overskriften ("1 · Emne · min"); ældre udgaver har ikke den linje.
+    var head = h.previousElementSibling;
+    (head && head.classList.contains("ic-head") ? head : meta).appendChild(btn);
   });
 })();
 </script>

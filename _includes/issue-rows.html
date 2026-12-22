@@ -1,0 +1,9 @@
+{%- comment -%} Rækker i listen over udgaver (forsiden og siden med alle udgaver). Parametre: issues, offset, limit, short. {%- endcomment -%}
+{%- for post in include.issues offset: include.offset limit: include.limit %}
+  <li>
+    <a href="{{ post.url | relative_url }}">
+      <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{% include date.html d=post.date short=include.short %}</time>
+      <span class="issue-title">{{ post.title }}</span>
+    </a>
+  </li>
+{%- endfor %}

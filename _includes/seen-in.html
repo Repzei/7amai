@@ -14,7 +14,7 @@ Ingen udgaver = intet vises.
       {%- assign seen_count = seen_count | plus: 1 -%}
       {%- if seen_count <= seen_max %}
     <li>
-      <time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: t.date_format }}</time>
+      <time datetime="{{ p.date | date: '%Y-%m-%d' }}">{% include date.html d=p.date %}</time>
       <a class="topic-title" href="{{ p.url | relative_url }}{% if p.explained.main == seen_slug %}#explained-{{ seen_slug }}{% endif %}">{{ p.title }}</a>
     </li>
       {%- endif -%}

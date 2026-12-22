@@ -550,3 +550,58 @@ details.ex-more .plus { border: 0; }
 .issue-cards .issue-body .ic-lead h3 { font-size: clamp(28px, 5vw, 34px); }
 .issue-cards .issue-body .ic-lead p.short { display: block; }
 .issue-cards .issue-body .ic-lead .g-facts, .issue-cards .issue-body .ic-lead .g-plain { display: block; }
+
+/* Opstramning (Jesper 22/12): designrunde 3 ført helt igennem. Regler og begrundelser i DESIGN.md. */
+/* Top: båndet uden kantspring, solurets glød skæres ikke af. */
+.site-head { box-shadow: none; clip-path: none; border-image: conic-gradient(var(--band) 0 0) fill 0 / 0 / 0 100vw; }
+.sky { width: calc(var(--r) * 2 + 64px); margin-right: 0; }
+.sky::before { left: 32px; }
+@media (max-width: 420px) { .head-nav { gap: 14px; } .head-link { font-size: 14px; } .site-head { padding-inline: 20px; } }
+
+/* Tekst: tre vægte (400, 600, 800) og færre størrelser. */
+.issue-cards .issue-body p.short { font-size: 20px; line-height: 1.5; font-weight: 400; margin-top: 14px; }
+.issue-cards .issue-date, .latest-label, .ic-head, .issue-list time, .issue-cards .src .src-label,
+.issue-cards .issue-body .g-plain .g-title, .issue-cards .ex-head h2, .issue-cards .ex-head span,
+.issue-cards .ex-meta, .issue-cards .more-title { font-size: 14px; font-weight: 600; color: var(--mist); font-family: var(--font-read); }
+.issue-cards .issue-date b { font-weight: 600; }
+.ic-n, .g-bar-l { font-weight: 600; }
+.issue-title, .welcome-h { font-weight: 800; }
+
+/* Orange kun til knappen og læselinjen. */
+.tag-official, .issue-cards .issue-body p.todo b, .issue-cards .lib-link a, details.ex-more .plus { color: var(--ink); }
+.issue-cards .tag { font-size: 14px; font-weight: 600; }
+.issue-cards .disclosure::before { display: none; }
+
+/* Del står på linjen over overskriften, ikke i sin egen række under den. */
+.ic-head { justify-content: space-between; }
+.ic-head .share-btn { border: 0; background: none; padding: 4px 0; font-size: 14px; font-weight: 600; color: var(--mist); margin: -4px 0; }
+.issue-cards .ic-head ~ .item-meta { display: none; }
+
+/* Søjler: samme skinne, så de kan sammenlignes. */
+.issue-cards .issue-body .g-bar { grid-template-columns: 80px minmax(0, 1fr) 64px; gap: 12px; }
+.g-bar-track, .g-bar-fill { height: 12px; }
+.g-bar-v { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+/* Forklaret uden boks og pille. */
+.issue-cards .issue-body .ic-ex blockquote { background: none; border: 0; padding: 0; margin: 14px 0; }
+.issue-cards .issue-body .ex-main h3 { font-size: 26px; line-height: 1.15; letter-spacing: -0.015em; margin: 8px 0 4px; }
+.ex-meta .pill { border: 0; padding: 0; color: inherit; }
+.ex-meta .pill::after { content: " ·"; }
+.ex-meta { gap: 5px; }
+
+/* Tilmelding, forklaring af mærker og bund i samme spalte. */
+.signup, .signup-note { max-width: none; }
+.site-foot { border-top: 0; font-size: 14px; }
+.site-foot::before { content: ""; display: block; border-top: 1px solid var(--line); margin-bottom: 24px; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0 0 10px; }
+.foot-links a { color: var(--ink); font-weight: 600; }
+.site-foot p { margin: 0; }
+
+/* Forsiden: arkivet som en rolig liste. */
+.issue-list { margin-top: 8px; }
+.issue-list a { padding-block: 13px; }
+.issue-list time { padding-top: 4px; }
+.issue-title { font-size: 18px; line-height: 1.3; }
+.arch-more { display: inline-block; margin-top: 18px; font-weight: 600; font-size: 16px; }
+@media (min-width: 600px) { .issue-list a { grid-template-columns: 150px minmax(0, 1fr); } }
+.page-h { font-family: var(--font-head); font-weight: 800; font-size: clamp(32px, 6.4vw, 52px); line-height: 1.04; letter-spacing: -0.025em; margin: 34px 0 20px; }

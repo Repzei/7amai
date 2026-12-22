@@ -1,0 +1,7 @@
+{%- comment -%} Alle udgaver, nyeste først (/issues/ og /da/udgaver/). Parameter: lang. {%- endcomment -%}
+{%- assign t = site.data.i18n[include.lang] -%}
+{%- if include.lang == 'da' -%}{%- assign issues = site.da | sort: "date" | reverse -%}{%- else -%}{%- assign issues = site.posts -%}{%- endif -%}
+<h1 class="page-h">{{ t.all_issues }}</h1>
+<ol class="issue-list">
+{%- include issue-rows.html issues=issues offset=0 limit=5000 %}
+</ol>

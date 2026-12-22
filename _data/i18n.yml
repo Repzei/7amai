@@ -8,6 +8,9 @@ en:
   desc_prefix: "AI news"
   intro: "One cup of coffee, and you're on top of today's AI news. You'll be done before it gets cold."
   all_issues: "All issues"
+  issues_url: /issues/
+  earlier_issues: "Earlier issues"
+  see_all_issues: "See all %n issues"
   empty: "The first issue arrives tomorrow before 7am."
   other_lang_label: "Dansk"
   theme_toggle: "Switch between light and dark"
@@ -105,6 +108,9 @@ da:
   desc_prefix: "AI-nyheder"
   intro: "En kop kaffe, og du har styr på dagens AI-nyheder. Du er færdig, før den bliver kold."
   all_issues: "Alle udgaver"
+  issues_url: /da/udgaver/
+  earlier_issues: "Tidligere udgaver"
+  see_all_issues: "Se alle %n udgaver"
   empty: "Første danske udgave kommer i morgen før kl. 7."
   other_lang_label: "English"
   theme_toggle: "Skift mellem lys og mørk"

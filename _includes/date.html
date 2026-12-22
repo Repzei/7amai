@@ -1,0 +1,9 @@
+{%- comment -%} Dato i sidens sprog: "22. december 2026" / "Dec 22, 2026". short=true udelader året. Bruger `t` fra den side, der inkluderer (kun dansk har t.months). Parametre: d, short. {%- endcomment -%}
+{%- if t.months -%}
+  {%- assign date_mi = include.d | date: '%-m' | minus: 1 -%}
+  {{- include.d | date: '%-d' }}. {{ t.months[date_mi] }}{% unless include.short %} {{ include.d | date: '%Y' }}{% endunless -%}
+{%- elsif include.short -%}
+  {{- include.d | date: '%b %-d' -}}
+{%- else -%}
+  {{- include.d | date: t.date_format -}}
+{%- endif -%}
