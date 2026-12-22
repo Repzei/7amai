@@ -151,7 +151,7 @@ h1, h2, h3 { font-family: var(--font-read); line-height: 1.12; text-wrap: balanc
 .share-btn { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 999px; padding: 3px 11px; font-family: var(--font-read); font-size: 12px; font-weight: 800; line-height: 1.3; cursor: pointer; }
 .share-btn:hover, .share-btn:focus-visible { border-color: var(--sun); outline: none; }
 .share-btn svg { width: 12px; height: 12px; }
-.topic-page .issue-date a { color: var(--sun-ink); text-decoration: none; }
+.topic-page .issue-date a { color: inherit; }
 .topic-list { list-style: none; padding: 0; margin: 18px 0 0; }
 .topic-list li { display: grid; gap: 2px; padding-block: 14px; border-bottom: 1px solid var(--line); }
 .topic-list time { font-family: var(--font-read); font-size: 12px; font-weight: 700; color: var(--mist); }
