@@ -62,7 +62,8 @@ Ingen kort og ingen piller. Kun knapper og felter har runde hjørner (4 px).
 - AI-mærkningen er kort, præcis og synlig før første historie, med link til metoden. Foregiv aldrig mennesker.
 
 ## Components
-- **Logo:** kun navnet "7am AI" i vægt 800 (Jesper 23/12). Hvidt 7-tal på blåt som faneikon og profilbillede
+- **Logo:** kun navnet "7am AI" i vægt 800 (Jesper 23/12). Hvidt 7-tal på sort som faneikon og profilbillede;
+  faneikonet vender farverne i mørk tilstand
   (`assets/favicon.svg`, `assets/profile.png`). Solen er droppet; i sort lignede den et nul ("70").
 - **Historie:** "1. Emne" og minutter (Del til højre), overskrift, kilder, grafik, indledning, tekst.
 - **Kilde:** domæne i blåt og mærket som ord ("officiel", "rapporteret", "ubekræftet"). Aldrig symboler:
