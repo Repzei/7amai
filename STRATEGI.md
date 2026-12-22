@@ -60,11 +60,11 @@ holder ikke ved"; den rene er fremtidssikret. 70'er-solen må bruges til særlig
 - Skrift: Schibsted Grotesk (overskrifter, mærker, tal) og Newsreader (brødtekst).
 - Solorange og guld er kun til mærket, Big deal, officielle kilder og den primære knap.
 
-**One-liner (låst 19. okt. 2026, ændret af Jesper 15. dec. 2026):** "Daily AI news, every story sourced. 7 minutes at 7am."
-Dansk: "Dagens AI-nyheder med kilden ved hver historie. 7 minutter kl. 7." Før 15/12: "Daily AI news you can trust" / "du kan stole på"; ændret, fordi en påstand om tillid lyder som AI-skabelon, mens kilden ved hver historie viser den. Signatur over den: "7am · 7 days ·
+**One-liner (låst 19. okt. 2026, ændret af Jesper 15. og 22. dec. 2026):** "Daily AI news, every story sourced. 7 minutes, before 7am."
+Dansk: "Dagens AI-nyheder med kilden ved hver historie. 7 minutter, før kl. 7." Før 22/12: "7 minutes at 7am." / "7 minutter kl. 7." (ændret, fordi mailen nu sendes kl. 6). Før 15/12: "Daily AI news you can trust" / "du kan stole på"; ændret, fordi en påstand om tillid lyder som AI-skabelon, mens kilden ved hver historie viser den. Signatur over den: "7am · 7 days ·
 7 minutes" / "Kl. 7 · 7 dage · 7 minutter". Bruges ens overalt: forsidens overskrift, sidens titel og
 beskrivelse i Google (søgeordet "daily AI news" forrest), mailens bundlinje, delekortet, velkomstsider,
-bekræftelsesmailen og profiler på sociale medier. Salgsværdier: tid (7 minutter kl. 7) og vished
+bekræftelsesmailen og profiler på sociale medier. Salgsværdier: tid (7 minutter før kl. 7) og vished
 (kilder og kildemærker); status ("start the day ahead") i introen og i marketing. Identiteten er
 7-tallet, ikke "Today in 60 seconds" (det er en funktion i udgaven). Connection er fravalgt, indtil
 der er mange læsere. Mockup: https://claude.ai/artifact/7YgEtCuFvcMKfu7Qt8RdqA
@@ -73,7 +73,7 @@ der er mange læsere. Mockup: https://claude.ai/artifact/7YgEtCuFvcMKfu7Qt8RdqA
 
 Mailen sendes kl. 7 i læserens egen tidszone (Resend kan planlægge pr. modtager). Så holder
 navnet i hele verden, og det bliver en feature i sig selv. Bygges i fase 1, når der er læsere
-uden for Danmark. Indtil da: kl. 7 dansk tid.
+uden for Danmark. Indtil da: kl. 6 dansk tid.
 
 ### 1.3 Kilder: Official, Reported, Unconfirmed
 
@@ -134,7 +134,7 @@ EU AI Act artikel 50(4) har gældt siden 2. august 2026 (ikke udskudt af Digital
 AI-genereret tekst om emner af offentlig interesse skal mærkes, medmindre et menneske har
 gennemgået den og har det redaktionelle ansvar.
 
-- **Standard:** udgaven sendes kl. 7 med mærkningen *"Written by AI. Every claim links to
+- **Standard:** udgaven sendes kl. 6 med mærkningen *"Written by AI. Every claim links to
   its primary source."*
 - **Redaktørkontrol (fra 2026-10-14):** hver udgave tjekkes automatisk mod Jespers kriterier
   (`.agent/EDITORIAL.md`) før den lægges som udkast: kilder åbnes igen, forkerte mærker rettes,
@@ -142,7 +142,7 @@ gennemgået den og har det redaktionelle ansvar.
   person read it before it was sent."* (Jesper 16/12: et menneske bag, kun fornavn; reglerne
   står for læseren på /how-we-work/#rules.) Kontrollen er ikke en menneskelig gennemgang
   og giver derfor ALDRIG mærket "Reviewed by Jesper" (art. 50(4) kræver et menneske).
-- **Når Jesper når det:** merge PR'en før kl. 7 (udkastet er klar ca. 5:30; ingen kladde-mail fra 15. okt., Jesper får den endelige mail som tilmeldt). Godkendt udgave sendes
+- **Når Jesper når det:** merge PR'en før kl. 6 (udkastet er klar ca. 3:45, i sommertid 4:45; ingen kladde-mail fra 15. okt., Jesper får den endelige mail som tilmeldt). Godkendt udgave sendes
   som *"Reviewed by Jesper"*. Godkendelse er en bonus, aldrig en flaskehals.
 - **Jesper's pick (fredag, valgfri):** 2-3 linjer i Jespers egen stemme. Det giver en
   person bag nyhedsbrevet, uden at det koster tid hver dag.
@@ -213,7 +213,7 @@ emnesider + danske søgeord, (4) "Shipped or not?", (5) mål og justér ca. 25. 
 
 **Afsendelse kl. 6 (Jesper 22/12):** dem, der møder kl. 7, skal have den, før de tager afsted.
 Udkastet er færdigt ca. kl. 4:45 dansk tid (målt 13-22/12), så kun afsendelsen flyttes.
-One-lineren "7 minutter kl. 7" (låst 15/12) skal omformuleres; Jesper vælger ordlyden.
+One-lineren "7 minutter kl. 7" (låst 15/12) blev derfor omformuleret til "7 minutter, før kl. 7" (afsnit 1.1).
 
 **Nej, droppet efter kritik:**
 - Pristracker for modeller: Artificial Analysis og OpenRouter gør det bedre.

@@ -9,10 +9,10 @@ Hovedudgaven er på engelsk på https://7amai.com; en dansk udgave laves ud fra 
 Strategi og identitet: `STRATEGI.md` (læs afsnit 1 og 4, hvis du er i tvivl om tonen).
 
 Der er to kørsler hver dag, også i weekenden. Prompten siger, hvilken du er:
-- **UDKAST** (ca. 05:30 dansk tid, 04:30 i vintertid): research, skriv udgaven, læg den som pull
-  request. Ingen udkast-mail (Jesper 15/10: han får den endelige mail kl. 7 som tilmeldt, og
+- **UDKAST** (ca. 04:30 dansk tid, 03:30 i vintertid): research, skriv udgaven, læg den som pull
+  request. Ingen udkast-mail (Jesper 15/10: han får den endelige mail kl. 6 som tilmeldt, og
   godkender kun via PR'en de dage, han er oppe).
-- **AFSENDELSE** (07:00 dansk tid): udgiv udgaven (godkendt eller ej) og send den endelige mail
+- **AFSENDELSE** (06:00 dansk tid): udgiv udgaven (godkendt eller ej) og send den endelige mail
   til alle tilmeldte (engelsk og dansk segment).
 
 **Test:** står der `DATO-OVERRIDE: ÅÅÅÅ-MM-DD` i prompten, så brug den dato, spring weekend- og
@@ -33,7 +33,7 @@ Fælles regler:
 - Emnelinjen sendes altid uforkortet. Afsendelsesscriptet klarer Resends grænse på 70 tegn for
   det interne navn; forkort aldrig emnet på grund af en fejl om `name`.
 - Hårde regler håndhæves af `.claude/hooks/guard.mjs` og blokerer handlingen med en forklaring:
-  `reviewed: true` kun når Jesper har merget før kl. 07:00, ingen merge før kl. 07:00, ingen PR
+  `reviewed: true` kun når Jesper har merget før kl. 06:00, ingen merge før kl. 06:00, ingen PR
   så længe udgaven har `control: pending` (U5d), ingen mail
   med em/en dash eller `{{`, Resend kun via `send-mail.mjs`/`broadcast.mjs`, ingen em/en dash i tekstfiler.
   Bliver du blokeret: ret årsagen. Prøv aldrig at komme uden om reglen.
@@ -381,14 +381,14 @@ Afslut med én linje: PR-URL, titel, antal historier, kernens læsetid, dagens t
 ## AFSENDELSE
 
 ### A0. Skal der sendes nu?
-1. `TZ=Europe/Copenhagen date +%H` skal være `07`. Ellers stop straks uden at gøre noget
-   (routinen kører både 05 og 06 UTC for at ramme kl. 7 i både sommer- og vintertid).
+1. `TZ=Europe/Copenhagen date +%H` skal være `06`. Ellers stop straks uden at gøre noget
+   (routinen kører både 04 og 05 UTC for at ramme kl. 6 i både sommer- og vintertid).
 2. Står `<dato>` allerede i `.agent/sent.log` på `main`: stop.
 
 **Sen afsendelse:** kun når prompten indeholder linjen `SEN AFSENDELSE` (Jesper starter den selv, når
-udgaven mangler). Så gælder i stedet for punkt 1: timen skal være 07 eller senere, og `<dato>` er altid
+udgaven mangler). Så gælder i stedet for punkt 1: timen skal være 06 eller senere, og `<dato>` er altid
 i dag. Send aldrig en ældre udgave. Er der ingen PR for i dag, så stop. Følg derefter A1-A3 med én
-forskel i A1: `reviewed: true` sættes kun, hvis `merged_at` er før kl. 07:00 dansk tid i dag. Er PR'en
+forskel i A1: `reviewed: true` sættes kun, hvis `merged_at` er før kl. 06:00 dansk tid i dag. Er PR'en
 merget senere, forbliver den `false`, og du sender bare videre fra `main`. Siger `broadcast.mjs`, at
 segmentet allerede har fået udgaven, så fortsæt og log den i A3.
 

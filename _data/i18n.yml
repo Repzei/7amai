@@ -1,14 +1,14 @@
 en:
   home: /
   feed: /feed.xml
-  tagline: "Daily AI news, every story sourced. 7 minutes at 7am."
+  tagline: "Daily AI news, every story sourced. 7 minutes, before 7am."
   kicker: "7am · 7 days · 7 minutes"
-  home_title: "Daily AI news, every story sourced, 7 minutes at 7am"
-  home_desc: "Daily AI news, every story sourced. 7 minutes at 7am. Models, developer tools, business and regulation, with a link to the primary source and a label for how sure we are."
+  home_title: "Daily AI news, every story sourced, 7 minutes before 7am"
+  home_desc: "Daily AI news, every story sourced. 7 minutes, before 7am. Models, developer tools, business and regulation, with a link to the primary source and a label for how sure we are."
   desc_prefix: "AI news"
   intro: "One cup of coffee, and you're on top of today's AI news. You'll be done before it gets cold."
   all_issues: "All issues"
-  empty: "The first issue arrives tomorrow at 7am."
+  empty: "The first issue arrives tomorrow before 7am."
   other_lang_label: "Dansk"
   theme_toggle: "Switch between light and dark"
   disclosure_ai: "Written by AI. Every story links to its source. No person read it before it was sent."
@@ -83,7 +83,7 @@ en:
   mail_pass_on_note: "Forward this email. It is the easiest way to help 7am AI grow."
   mail_also_today: "Also today"
   welcome_title: "This is 7am AI"
-  welcome_text: "One cup of coffee, and you're on top of today's AI news. You'll be done before it gets cold. In your inbox at 7am every morning."
+  welcome_text: "One cup of coffee, and you're on top of today's AI news. You'll be done before it gets cold. In your inbox before 7am every morning."
   count_and: "and"
   count_more: "more"
   catch_words: ["The catch"]
@@ -97,14 +97,14 @@ en:
 da:
   home: /da/
   feed: /feed/da.xml
-  tagline: "Dagens AI-nyheder med kilden ved hver historie. 7 minutter kl. 7."
+  tagline: "Dagens AI-nyheder med kilden ved hver historie. 7 minutter, før kl. 7."
   kicker: "Kl. 7 · 7 dage · 7 minutter"
-  home_title: "Dagens AI-nyheder med kilden ved hver historie, 7 minutter kl. 7"
-  home_desc: "Dagens AI-nyheder med kilden ved hver historie. 7 minutter kl. 7. Gratis nyhedsbrev på dansk om kunstig intelligens: modeller, udviklerværktøjer, forretning og regulering, med link til primærkilden og mærke for, hvor sikre vi er."
+  home_title: "Dagens AI-nyheder med kilden ved hver historie, 7 minutter før kl. 7"
+  home_desc: "Dagens AI-nyheder med kilden ved hver historie. 7 minutter, før kl. 7. Gratis nyhedsbrev på dansk om kunstig intelligens: modeller, udviklerværktøjer, forretning og regulering, med link til primærkilden og mærke for, hvor sikre vi er."
   desc_prefix: "AI-nyheder"
   intro: "En kop kaffe, og du har styr på dagens AI-nyheder. Du er færdig, før den bliver kold."
   all_issues: "Alle udgaver"
-  empty: "Første danske udgave kommer i morgen kl. 7."
+  empty: "Første danske udgave kommer i morgen før kl. 7."
   other_lang_label: "English"
   theme_toggle: "Skift mellem lys og mørk"
   disclosure_ai: "Skrevet og oversat af AI. Hver historie linker til sin kilde. Intet menneske har læst den, før den blev sendt."
@@ -179,7 +179,7 @@ da:
   mail_pass_on_note: "Videresend mailen. Det er den nemmeste måde at hjælpe 7am AI med at vokse."
   mail_also_today: "Også i dag"
   welcome_title: "Det her er 7am AI"
-  welcome_text: "En kop kaffe, og du har styr på dagens AI-nyheder. Du er færdig, før den bliver kold. I din indbakke kl. 7 hver morgen."
+  welcome_text: "En kop kaffe, og du har styr på dagens AI-nyheder. Du er færdig, før den bliver kold. I din indbakke før kl. 7 hver morgen."
   count_and: "og"
   count_more: "ekstra"
   catch_words: ["Fangsten", "Forbeholdet", "Hagen"]

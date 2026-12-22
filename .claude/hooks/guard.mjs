@@ -4,9 +4,9 @@
 // vises for agenten. Interne fejl blokerer IKKE (exit 0), undtagen regel 1, hvor tvivl skal
 // give det sikre resultat: ingen "Reviewed by Jesper".
 //
-// 1. reviewed: true kun hvis Jesper har merget PR'en for issue/<dato> FOER kl. 07:00 dansk tid
-//    (agenten merger tidligst kl. 7, saa en merge foer kl. 7 er Jespers godkendelse).
-// 2. Agenten maa ikke merge en PR foer kl. 07:00 dansk tid.
+// 1. reviewed: true kun hvis Jesper har merget PR'en for issue/<dato> FOER SEND_TIME dansk tid
+//    (agenten merger tidligst ved SEND_TIME, saa en tidligere merge er Jespers godkendelse).
+// 2. Agenten maa ikke merge en PR foer SEND_TIME dansk tid.
 // 3. Ingen mail med em/en dash eller tilbagevaerende {{ fra skabelonen.
 // 4. Kald til Resend og workerens /broadcast kun via .agent/send-mail.mjs og .agent/broadcast.mjs.
 // 5. Ingen em/en dash i filer der skrives i repoet.
@@ -20,6 +20,8 @@ import { execFileSync } from 'child_process'
 // Tegnkoder i stedet for tegnene selv, saa denne fil ikke selv indeholder dem.
 const DASHES = new RegExp('[' + String.fromCharCode(0x2013, 0x2014) + ']')
 const REPO = 'Repzei/7amai'
+// Afsendelsestidspunktet, dansk tid (TT:MM). Ogsaa Jespers frist for at godkende.
+const SEND_TIME = '06:00'
 
 let data
 try { data = JSON.parse(fs.readFileSync(0, 'utf8')) } catch { process.exit(0) }
@@ -48,7 +50,8 @@ if (tool === 'Edit' || tool === 'Write' || tool === 'MultiEdit') {
   process.exit(0)
 }
 
-const beforeSeven = () => copenhagen(process.env.GUARD_NOW || new Date().toISOString()).time < '07:00'
+const beforeSend = () => copenhagen(process.env.GUARD_NOW || new Date().toISOString()).time < SEND_TIME
+const MERGE_BLOCKED = `agenten maa ikke merge foer kl. ${SEND_TIME} dansk tid. En merge foer da betyder "godkendt af Jesper".`
 
 // Regel 6: kun filer, der er nye eller aendrede i forhold til main. Baade HEAD og arbejdskopien
 // tjekkes, saa hverken en glemt commit eller en uncommittet rettelse slipper igennem.
@@ -69,8 +72,8 @@ const blockIfPending = () => {
 // merge efter samme regel som gh api, men ikke skrive filer: saa ville regel 1 kunne omgaas,
 // fordi den tjekker git commit/push.
 if (/^mcp__github__/.test(tool)) {
-  if (/merge/i.test(tool) && beforeSeven()) {
-    block('agenten maa ikke merge foer kl. 07:00 dansk tid. En merge foer kl. 7 betyder "godkendt af Jesper".')
+  if (/merge/i.test(tool) && beforeSend()) {
+    block(MERGE_BLOCKED)
   }
   if (/create_pull_request/i.test(tool)) blockIfPending()
   if (/create_or_update_file|push_files|delete_file|create_branch|update_pull_request_branch/i.test(tool)) {
@@ -103,18 +106,18 @@ for (const m of cmd.matchAll(new RegExp(`(?:send-mail|broadcast)\\.mjs\\s+(?:(?:
   }
 }
 
-// Regel 2: ingen merge foer kl. 07:00 dansk tid.
+// Regel 2: ingen merge foer SEND_TIME dansk tid.
 if (/pulls\/\d+\/merge/.test(cmd) && /(-X|--method)\s*PUT/i.test(cmd)) {
   // GUARD_NOW bruges kun af testene til at simulere et tidspunkt.
-  if (beforeSeven()) {
-    block('agenten maa ikke merge foer kl. 07:00 dansk tid. En merge foer kl. 7 betyder "godkendt af Jesper".')
+  if (beforeSend()) {
+    block(MERGE_BLOCKED)
   }
 }
 
 // Regel 6: oprettelse af PR (POST til /pulls med head, eller gh pr create). Opslag har head i selve URL'en.
 if (/\bgh\s+pr\s+create\b/.test(cmd) || (/repos\/[^\s"']+\/pulls["']?(?=\s|$)/.test(cmd) && /\bhead["']?\s*[=:]/.test(cmd))) blockIfPending()
 
-// Regel 1: reviewed: true kraever Jespers merge foer kl. 07:00.
+// Regel 1: reviewed: true kraever Jespers merge foer SEND_TIME.
 const isCommit = /\bgit\b[^|;&]*?\bcommit\b/.test(cmd)
 const isPush = /\bgit\b[^|;&]*?\bpush\b/.test(cmd)
 if (!isCommit && !isPush) process.exit(0)
@@ -153,9 +156,9 @@ for (const file of [...new Set(changed.map(s => s.trim()))].filter(f => /^_posts
   }
   if (!pr.merged_at) block(`PR'en for issue/${date} er ikke merget. Behold "reviewed: false" i ${file}.`)
   const m = copenhagen(pr.merged_at)
-  const approved = m.date < date || (m.date === date && m.time < '07:00')
+  const approved = m.date < date || (m.date === date && m.time < SEND_TIME)
   if (!approved) {
-    block(`PR'en for issue/${date} blev merget ${m.date} kl. ${m.time} dansk tid, altsaa ikke af Jesper foer kl. 7. Behold "reviewed: false" i ${file}.`)
+    block(`PR'en for issue/${date} blev merget ${m.date} kl. ${m.time} dansk tid, altsaa ikke af Jesper foer kl. ${SEND_TIME}. Behold "reviewed: false" i ${file}.`)
   }
 }
 process.exit(0)

@@ -1,7 +1,7 @@
 # CLAUDE.md: 7am AI
 
 ## Projektbeskrivelse
-**7am AI** er et dagligt AI-nyhedsbrev, klar kl. 7 alle ugens 7 dage. Hver udgave
+**7am AI** er et dagligt AI-nyhedsbrev, sendt kl. 6 (klar før kl. 7) alle ugens 7 dage. Hver udgave
 udgives på https://7amai.com og sendes som en kort mail med links til hvert punkt.
 Indholdet skrives af en planlagt Claude Code cloud-routine. Lige nu er det en prototype
 til ejeren selv; det er bygget, så det kan åbnes som offentligt nyhedsbrev senere.
@@ -12,7 +12,7 @@ Sprog: engelsk hovedudgave på `/`, dansk udgave på `/da/`. Format: kerne på c
 - **Jekyll på GitHub Pages** fra `main`. Ingen build-script, ingen npm-pakker til siden.
 - **jekyll-feed** til `feed.xml`.
 - **Resend** til mail (afsender `brief@7amai.com`), kaldt med `curl` fra `.agent/send-mail.mjs`.
-- **To Claude Code cloud-routines** (Sonnet 5.5, separat cloud-miljø): udkast kl. 5:30 / 4:30 vinter (Opus 5.5 med fire parallelle research-specialister via Agent-værktøjet; PR til valgfri godkendelse, ingen udkast-mail) og afsendelse kl. 7 (godkendt = "Reviewed by Jesper", ellers AI-mærket).
+- **To Claude Code cloud-routines** (Sonnet 5.5, separat cloud-miljø): udkast kl. 4:30 / 3:30 vinter (Opus 5.5 med fire parallelle research-specialister via Agent-værktøjet; PR til valgfri godkendelse, ingen udkast-mail) og afsendelse kl. 6 (godkendt = "Reviewed by Jesper", ellers AI-mærket).
 - Domæne registreret hos simply.com; DNS og Email Routing (privacy@, rettelser@ og brief@7amai.com til Jespers Gmail) hos Cloudflare fra 2026-10-14, alle records "DNS only". HTTPS via GitHub Pages (Let's Encrypt, fornyes automatisk).
 
 ## Filstruktur
@@ -41,13 +41,13 @@ Sprog: engelsk hovedudgave på `/`, dansk udgave på `/da/`. Format: kerne på c
 | `.agent/og-source.html` | Kilde til delingsbilledet assets/og.png (render: headless Edge 1200x630) |
 | `.agent/sent.log` | Datoer der er sendt (idempotens) |
 | `.claude-memory/` | Kopi af Claude-memory for projektet + `restore-memory.ps1` |
-| `.claude/settings.json`, `.claude/hooks/guard.mjs` | Hårde regler (PreToolUse-hook), kører også i cloud-routinen: "Reviewed by Jesper" kun ved Jespers merge før kl. 7, ingen agent-merge før kl. 7, ingen PR så længe udgaven har `control: pending` (gemt før redaktørkontrollen, INSTRUCTIONS U5d), mail uden em dash og `{{`, Resend/broadcast kun via send-mail.mjs og broadcast.mjs. Test: `GUARD_NOW=<iso>` simulerer tidspunktet |
+| `.claude/settings.json`, `.claude/hooks/guard.mjs` | Hårde regler (PreToolUse-hook), kører også i cloud-routinen: "Reviewed by Jesper" kun ved Jespers merge før kl. 6, ingen agent-merge før kl. 6, ingen PR så længe udgaven har `control: pending` (gemt før redaktørkontrollen, INSTRUCTIONS U5d), mail uden em dash og `{{`, Resend/broadcast kun via send-mail.mjs og broadcast.mjs. Test: `GUARD_NOW=<iso>` simulerer tidspunktet |
 | `_includes/beacon.html` | Anonym besøgsstatistik (ingen cookies/IP; GPC/DNT respekteres): sender side, sprog, kilde, aktiv læsetid, scroll til `POST /hit`. Kilder via `?ref=`: mail, bluesky, threads, forward (videresend-linjen øverst i mailen), share (Del-knappen). Ikke på `noindex`-sider |
 | `how-we-work.html`, `da/metode.html`, `_includes/trust-stats.html` | "How we work" / "Sådan arbejder vi" (29/10): proces, kildemærker, AI-mærkning, rettelser. Tal for de 7 seneste udgaver og rettelseslisten regnes af Jekyll (tag-klasser, `items`, overskriften `## Corrections`/`## Rettelser`). Linket fra sidefoden og fra "How sure are we?" i hver udgave. Ingen link til GitHub (Jesper 29/10). Fejl-adresse: `contact_email` i `_config.yml` |
 | `_layouts/topic.html`, `topics/`, `da/emner/`, `_includes/topic-count.html`, `_includes/topics-index.html`, `_data/topic_slugs.yml` | Emnesider (live 2/11): én side pr. emne i `i18n.topics` (EN `/topics/<key>/`, DA `/da/emner/<dansk slug>/`) med alle historier, hvis `items` har `topic: <key>` (kun udgaver fra 26/10). Oversigt `/topics/`, `/da/emner/`, link i menuen. Emner under 3 historier får automatisk noindex i default.html (tyndt indhold). Nyt emne: i18n `topics` (begge sprog) + `topic_slugs.yml` + en side pr. sprog + ikon |
 | `_data/promises.yml`, `shipped.html`, `da/leveret.html`, `_includes/promises-list.html` | "Shipped or not?" / "Leveret eller ej?" (live 4/11): daterede løfter fra AI-firmaer og om de kom, kun Official-kilder. Vedligeholdes af udkast-routinen (INSTRUCTIONS U5c, kontrol i U6, med i PR'en). Linket fra sidefoden og fra /how-we-work/ (ikke menuen: den er fuld ved 375 px) |
 | `_includes/share.html` | Del-knap ved hver historie på udgavesiden (i `.item-meta`): telefonens del-menu eller kopiér link med `?ref=share#anker`. Udgaven har også tilmeldingsformular nederst og et link til den øverst (29/10) |
-| `worker/` | Tilmeldings-worker `7amai-signup`: /subscribe, /confirm, /broadcast, /hit (D1 `7amai-stats`, EU) + intern RPC-entrypoint `Stats` (tæller tilmeldte; Resend-nøglen ligger kun her). Cron 07:30 dansk tid: mailer redaktøren (secret `ALERT_TO`), hvis dagens dato mangler i `.agent/sent.log` (uden om Claude, så den også virker ved ugegrænsen). /broadcast afviser samme dato + sprog to gange (tabellen `sends`, oprettes af workeren selv). Skema: `worker/schema.sql` |
+| `worker/` | Tilmeldings-worker `7amai-signup`: /subscribe, /confirm, /broadcast, /hit (D1 `7amai-stats`, EU) + intern RPC-entrypoint `Stats` (tæller tilmeldte; Resend-nøglen ligger kun her). Cron 06:30 dansk tid: mailer redaktøren (secret `ALERT_TO`), hvis dagens dato mangler i `.agent/sent.log` (uden om Claude, så den også virker ved ugegrænsen). /broadcast afviser samme dato + sprog to gange (tabellen `sends`, oprettes af workeren selv). Skema: `worker/schema.sql` |
 | `worker/stats/` | Privat dashboard `7amai-stats` (https://7amai-stats.jesperkhl.workers.dev, Basic Auth med secret STATS_PASSWORD): tilmeldte, besøg, kilder, læsetid, læst til ende, top-udgaver. Henter tilmeldte via service binding til `Stats` |
 | `.agent/roadmap.json` | Køreplanen (faser + status) som dashboardet viser live. Opdateres sammen med to-do'en, når noget bliver færdigt eller planen ændres |
 | `.agent/EDITORIAL.md` | Jespers 10 redaktionelle kriterier (redaktørkontrol, trin U6) |
@@ -71,7 +71,7 @@ Sprog: engelsk hovedudgave på `/`, dansk udgave på `/da/`. Format: kerne på c
 - Kør routinen manuelt via RemoteTrigger `run` (eller claude.ai/code/routines). Efter 00:00 dansk
   tid laver en manuel kørsel næste dags udgave.
 - Mangler dagens udgave: kør "7am AI · udkast" (genoptager, hvis branchen findes uden PR), og derefter
-  "7am AI · SEN AFSENDELSE (manuel)" (INSTRUCTIONS A0; kun samme dag, kl. 7 eller senere).
+  "7am AI · SEN AFSENDELSE (manuel)" (INSTRUCTIONS A0; kun samme dag, kl. 6 eller senere).
 - Fejlfinding: RemoteTrigger `list_runs` og `get_run_log`. "Sendt <dato>"-commit = mail sendt.
 - Visuel kontrol: åbn udgaven på 375 px bredde i lys og mørk tilstand; ingen vandret scroll.
 

@@ -88,7 +88,7 @@ async function systemStatus() {
       date, title: pr.title.replace(/^7am AI \d{4}-\d{2}-\d{2}: /, ""), pr: pr.number, prUrl: pr.html_url,
       created: cph(pr.created_at).time, state: pr.merged_at ? "merged" : pr.state,
       mergedAt: merged ? `${merged.date} ${merged.time}` : null,
-      approved: merged ? (merged.date < date || (merged.date === date && merged.time < "07:00")) : null,
+      approved: merged ? (merged.date < date || (merged.date === date && merged.time < "06:00")) : null,
       url: `https://7amai.com/${date.replace(/-/g, "/")}/`,
     };
   }
@@ -274,14 +274,14 @@ footer { margin-top:24px; }
     <h2>Flowdiagram: sådan bliver udgaven til</h2>
     <div class="card">
       <div class="fd">
-        <div class="fd-node claude"><span class="who">Claude · 05:30</span><b>Udkast-agenten</b><small>Opus 5.5 + 4 research-specialister i skyen</small></div>
+        <div class="fd-node claude"><span class="who">Claude · 04:30</span><b>Udkast-agenten</b><small>Opus 5.5 + 4 research-specialister i skyen</small></div>
         <div class="fd-arrow"><span>research, skriv, tjek</span></div>
         <div class="fd-row">
           <div class="fd-node gh"><span class="who">GitHub</span><b>Pull request</b><small>Udgave EN + DA, nye Explained-begreber, kontrolrapport</small></div>
-          <div class="fd-node jesper"><span class="who">Jesper · valgfrit</span><b>Merger før 07:00</b><small>Så står der "Reviewed by Jesper"</small></div>
+          <div class="fd-node jesper"><span class="who">Jesper · valgfrit</span><b>Merger før 06:00</b><small>Så står der "Reviewed by Jesper"</small></div>
         </div>
-        <div class="fd-arrow"><span>kl. 07:16</span></div>
-        <div class="fd-node claude"><span class="who">Claude · 07:16</span><b>Afsendelses-agenten</b><small>Sonnet 5.5: merger PR, henter og sender mails</small></div>
+        <div class="fd-arrow"><span>kl. 06:00</span></div>
+        <div class="fd-node claude"><span class="who">Claude · 06:00</span><b>Afsendelses-agenten</b><small>Sonnet 5.5: merger PR, henter og sender mails</small></div>
         <div class="fd-arrow"><span>merge</span></div>
         <div class="fd-node gh"><span class="who">GitHub Pages</span><b>Bygger siden og mailen</b><small>Jekyll, samme kilde, et par minutter</small></div>
         <div class="fd-split">
@@ -298,7 +298,7 @@ footer { margin-top:24px; }
             <div class="fd-node rs"><span class="who">Resend</span><b>Sender mailen</b><small>Segment EN og DA, med afmeldingslink</small></div>
           </div>
         </div>
-        <div class="fd-arrow"><span>kl. 7</span></div>
+        <div class="fd-arrow"><span>kl. 6</span></div>
         <div class="fd-node reader"><span class="who">Læserne</span><b>Indbakken og 7amai.com</b><small>Engelsk eller dansk</small></div>
       </div>
       <div class="fd-legend">
@@ -319,7 +319,7 @@ footer { margin-top:24px; }
           <div class="fd-arrow"><span>læseren klikker</span></div>
           <div class="fd-node cf"><span class="who">Cloudflare</span><b>/confirm</b><small>Tjekker signaturen</small></div>
           <div class="fd-arrow"></div>
-          <div class="fd-node rs"><span class="who">Resend</span><b>Segment EN eller DA</b><small>Får næste udgave kl. 7</small></div>
+          <div class="fd-node rs"><span class="who">Resend</span><b>Segment EN eller DA</b><small>Får næste udgave kl. 6</small></div>
         </div>
         <div class="fd-col">
           <p class="fd-title">Anonyme tal (ingen cookies)</p>
@@ -340,21 +340,21 @@ footer { margin-top:24px; }
 
     <h2>En morgen i 7am AI</h2>
     <ol class="flow">
-      <li class="key"><div class="t">05:30</div><div class="b"><strong>Udkastet starter i skyen</strong><span>En planlagt Claude-agent (Opus 5.5) i Anthropics sky starter med repoet tjekket ud. Den læser sin vejledning (.agent/INSTRUCTIONS.md) og stilguiden. Kl. 04:30 i vintertid.</span><div class="chips"><span class="chip">Claude routine</span><span class="chip">miljø 7am-ai</span></div></div></li>
+      <li class="key"><div class="t">04:30</div><div class="b"><strong>Udkastet starter i skyen</strong><span>En planlagt Claude-agent (Opus 5.5) i Anthropics sky starter med repoet tjekket ud. Den læser sin vejledning (.agent/INSTRUCTIONS.md) og stilguiden. Kl. 04:30 i vintertid.</span><div class="chips"><span class="chip">Claude routine</span><span class="chip">miljø 7am-ai</span></div></div></li>
       <li><div class="t">05:31</div><div class="b"><strong>Fire research-specialister</strong><span>Agenten sender fire hjælpere ud samtidig: modeller og laboratorier, udviklerværktøjer, open source og lokal AI, forskning og regulering. Mindst 15 kandidater med kilder kommer tilbage og får point.</span><div class="chips"><span class="chip">WebSearch</span><span class="chip">WebFetch</span><span class="chip">SOURCES.md</span></div></div></li>
       <li><div class="t">05:40</div><div class="b"><strong>Skriver udgaven på to sprog</strong><span>Kerne på 5-7 min på engelsk og dansk: højst 5 hovedhistorier (nyheder fra samme firma samles i én), Open source og lokal AI og Paper of the day. Hver historie fortælles med "Kort fortalt", en tråd og "Derfor er det vigtigt". Øverst "Dagen på 60 sekunder", nederst dagens tre Explained-begreber.</span><div class="chips"><span class="chip">_posts</span><span class="chip">_da</span><span class="chip">_explained</span></div></div></li>
       <li><div class="t">05:45</div><div class="b"><strong>Redaktørkontrol</strong><span>Alle kilder åbnes igen, 10 kriterier tjekkes, og readability.py måler sætningslængde og skriver de ærlige læsetider (200 ord/min, rundet op). og-image.py tegner dagens delingsbillede (link-kortet på Bluesky m.fl.) ud fra lead-historiens nøgletal. "Shipped or not?" (_data/promises.yml) får nye daterede løfter, og åbne løfter tjekkes igen, kun mod firmaernes egne kilder. Rapporten kommer øverst i PR'en.</span><div class="chips"><span class="chip">EDITORIAL.md</span><span class="chip">readability.py</span><span class="chip">promises.yml</span></div></div></li>
       <li class="key"><div class="t">05:50</div><div class="b"><strong>Pull request på GitHub</strong><span>Udgaven lægges på branchen issue/&lt;dato&gt;. Ingen mail til Jesper. En hook (guard.mjs) holder øje med hvert skridt og blokerer, hvis en regel brydes.</span><div class="chips"><span class="chip">GitHub</span><span class="chip">guard.mjs</span></div></div></li>
-      <li><div class="t">før 07:00</div><div class="b"><strong>Valgfrit: Jesper godkender</strong><span>Merger Jesper PR'en før kl. 7 (fx i GitHub-appen), står der "Reviewed by Jesper". Ellers står der det ærlige mærke "checked against our editorial standards".</span><div class="chips"><span class="chip">EU AI Act art. 50</span></div></div></li>
-      <li class="key"><div class="t">07:16</div><div class="b"><strong>Afsendelsen</strong><span>En anden agent (Sonnet 5.5) merger PR'en, så GitHub Pages bygger 7amai.com på et par minutter. Jekyll bygger også mailen på begge sprog (/mail/en/ og /mail/da/) fra samme filer som siden, så agenten skriver ikke selv mailen. Mailen er kort, så den kan læses uden at scrolle: hovedhistorien med nøgletal og kort fortalt, og de andre historiers overskrifter som links til siden (?ref=mail), hvor hele historien, Derfor og grafikken står. fetch-mail.sh venter, til Pages har bygget den nyeste commit, henter mailen og tjekker den. Så sendes den via broadcast.mjs til tilmeldings-workeren, som beder Resend sende den til alle i segmentet (med afmeldingslink). Dagen skrives i sent.log.</span><div class="chips"><span class="chip">GitHub Pages</span><span class="chip">fetch-mail.sh</span><span class="chip">Cloudflare worker</span><span class="chip">Resend</span></div></div></li>
+      <li><div class="t">før 06:00</div><div class="b"><strong>Valgfrit: Jesper godkender</strong><span>Merger Jesper PR'en før kl. 6 (fx i GitHub-appen), står der "Reviewed by Jesper". Ellers står der det ærlige mærke "checked against our editorial standards".</span><div class="chips"><span class="chip">EU AI Act art. 50</span></div></div></li>
+      <li class="key"><div class="t">06:00</div><div class="b"><strong>Afsendelsen</strong><span>En anden agent (Sonnet 5.5) merger PR'en, så GitHub Pages bygger 7amai.com på et par minutter. Jekyll bygger også mailen på begge sprog (/mail/en/ og /mail/da/) fra samme filer som siden, så agenten skriver ikke selv mailen. Mailen er kort, så den kan læses uden at scrolle: hovedhistorien med nøgletal og kort fortalt, og de andre historiers overskrifter som links til siden (?ref=mail), hvor hele historien, Derfor og grafikken står. fetch-mail.sh venter, til Pages har bygget den nyeste commit, henter mailen og tjekker den. Så sendes den via broadcast.mjs til tilmeldings-workeren, som beder Resend sende den til alle i segmentet (med afmeldingslink). Dagen skrives i sent.log.</span><div class="chips"><span class="chip">GitHub Pages</span><span class="chip">fetch-mail.sh</span><span class="chip">Cloudflare worker</span><span class="chip">Resend</span></div></div></li>
       <li><div class="t">hele dagen</div><div class="b"><strong>Læserne</strong><span>Folk læser mailen og siden. Siden sender anonyme tal (side, kilde, læsetid, scroll) til /hit, som gemmer dem i databasen D1 i EU. Det er dem, fanen "Tal" viser. Nye læsere tilmelder sig via formularen.</span><div class="chips"><span class="chip">beacon</span><span class="chip">D1</span><span class="chip">dette dashboard</span></div></div></li>
     </ol>
 
     <h2>Tjenesterne, og hvad de gør</h2>
     <div class="svc">
       <div class="card"><div class="role">Hjernen</div><h3>Anthropic / Claude</h3><ul>
-        <li>Routine <b>udkast</b>: kl. 05:30, Opus 5.5 + 4 research-hjælpere</li>
-        <li>Routine <b>afsendelse</b>: kl. 07:16, Sonnet 5.5</li>
+        <li>Routine <b>udkast</b>: kl. 04:30 (03:30 i vintertid), Opus 5.5 + 4 research-hjælpere</li>
+        <li>Routine <b>afsendelse</b>: kl. 06:00, Sonnet 5.5</li>
         <li>Miljø <b>7am-ai</b>: fuldt netværk, network secrets til Resend og broadcast</li>
         <li><a href="https://claude.ai/code/routines" rel="noreferrer">Routines og kørselslogs</a></li></ul></div>
       <div class="card"><div class="role">Kode, historik og hjemmeside</div><h3>GitHub</h3><ul>
@@ -365,7 +365,7 @@ footer { margin-top:24px; }
       <div class="card"><div class="role">Domæne, mail og små servere</div><h3>Cloudflare</h3><ul>
         <li>DNS for 7amai.com (alle records "DNS only")</li>
         <li>Email Routing: privacy@, rettelser@ og brief@7amai.com til Jespers Gmail</li>
-        <li>Worker <b>7amai-signup</b>: /subscribe, /confirm, /broadcast, /hit og alarmen kl. 07:30</li>
+        <li>Worker <b>7amai-signup</b>: /subscribe, /confirm, /broadcast, /hit og alarmen kl. 06:30</li>
         <li>Worker <b>7amai-stats</b>: dette dashboard (adgangskode)</li>
         <li>D1-database <b>7amai-stats</b> i EU: anonyme besøg</li></ul></div>
       <div class="card"><div class="role">Mailudsendelse</div><h3>Resend</h3><ul>
@@ -388,7 +388,7 @@ footer { margin-top:24px; }
       <li>Læseren skriver sin mail i formularen på 7amai.com (engelsk eller dansk side).</li>
       <li>Tilmeldings-workeren laver et signeret link (gyldigt i 72 timer) og sender en bekræftelsesmail via Resend.</li>
       <li>Læseren klikker på linket. Workeren tjekker signaturen og lægger kontakten i segmentet EN eller DA i Resend.</li>
-      <li>Læseren lander på velkomstsiden og får den næste udgave kl. 7. Afmelding sker med ét klik i hver mail.</li>
+      <li>Læseren lander på velkomstsiden og får den næste udgave kl. 6. Afmelding sker med ét klik i hver mail.</li>
     </ol>
 
     <h2>Hvor hemmelighederne ligger</h2>
@@ -407,8 +407,8 @@ footer { margin-top:24px; }
     <h2>Sikkerhedsnet</h2>
     <div class="svc">
       <div class="card"><h3>Hårde regler (guard.mjs)</h3><ul>
-        <li>"Reviewed by Jesper" kun ved Jespers merge før 07:00</li>
-        <li>Agenten må ikke merge før 07:00</li>
+        <li>"Reviewed by Jesper" kun ved Jespers merge før 06:00</li>
+        <li>Agenten må ikke merge før 06:00</li>
         <li>Ingen PR, før redaktørkontrollen er færdig (control: pending)</li>
         <li>Ingen mail med em dash eller {{-rester</li>
         <li>Tal i mailens grafik skal stå i historien (readability.py i redaktørkontrollen)</li>
@@ -419,7 +419,7 @@ footer { margin-top:24px; }
         <li>readability.py: korte sætninger og ærlige læsetider</li>
         <li>Kun fakta fra kilder, agenten selv har åbnet</li></ul></div>
       <div class="card"><h3>Når noget fejler</h3><ul>
-        <li>Udgaven mangler i sent.log kl. 07:30: workeren mailer Jesper (kører uden om Claude, også når ugegrænsen er brugt op)</li>
+        <li>Udgaven mangler i sent.log kl. 06:30: workeren mailer Jesper (kører uden om Claude, også når ugegrænsen er brugt op)</li>
         <li>Udkastet afbrydes i redaktørkontrollen: teksten ligger på issue-branchen uden PR, så intet sendes. Køres udkastet igen samme dag, fortsætter det fra kontrollen</li>
         <li>Mailen er ikke bygget efter 10 min: intet sendes, fejlen står i kørselsloggen</li>
         <li>Udgaven mangler, og der er plads igen samme dag: Jesper starter routinen "SEN AFSENDELSE (manuel)"</li>
@@ -506,7 +506,7 @@ footer { margin-top:24px; }
     var st = !i ? "-" : i.state === "merged" ? (i.approved ? '<span class="dot ok"></span>Reviewed by Jesper' : '<span class="dot ok"></span>Udgivet, AI-mærket') : i.state === "open" ? '<span class="dot warn"></span>Venter (PR åben)' : '<span class="dot bad"></span>Lukket uden merge';
     cards.push('<div class="card"><div class="label">Godkendelse</div><div class="v">' + st + '</div><div class="sub">' + (i ? 'PR <a href="' + esc(i.prUrl) + '" rel="noreferrer">#' + i.pr + '</a> oprettet ' + esc(i.created) + (i.mergedAt ? ", merget " + esc(i.mergedAt.slice(11)) : "") : "") + '</div></div>');
     cards.push('<div class="card"><div class="label">Afsendelse</div><div class="v">' + (sentToday ? '<span class="dot ok"></span>Sendt i dag' : '<span class="dot warn"></span>Ikke sendt i dag endnu') + '</div><div class="sub">Senest sendt: ' + (s.lastSent ? dk(s.lastSent) : "-") + " · " + s.sentCount + ' udgaver i alt</div></div>');
-    cards.push('<div class="card"><div class="label">Næste kørsler</div><div class="v">05:30 og 07:16</div><div class="sub">Udkast og afsendelse, alle 7 dage (04:30 / 07:16 i vintertid)</div></div>');
+    cards.push('<div class="card"><div class="label">Næste kørsler</div><div class="v">04:30 og 06:00</div><div class="sub">Udkast og afsendelse, alle 7 dage (03:30 / 06:00 i vintertid)</div></div>');
     el.innerHTML = cards.join("");
     renderRoadmap(s.roadmap);
   }

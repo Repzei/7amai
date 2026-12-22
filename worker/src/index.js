@@ -3,7 +3,7 @@
 // GET  /confirm    -> tjekker signaturen og tilføjer kontakten til EN- eller DA-segmentet i Resend
 // Afmelding klares af Resend via {{{RESEND_UNSUBSCRIBE_URL}}} i hver udsendelse.
 // POST /hit        -> anonym besøgsstatistik i D1 "7amai-stats" (se schema.sql), læses af worker/stats
-// Cron 07:30       -> mailer redaktøren (secret ALERT_TO), hvis dagens dato mangler i .agent/sent.log
+// Cron 06:30       -> mailer redaktøren (secret ALERT_TO), hvis dagens dato mangler i .agent/sent.log
 
 import { WorkerEntrypoint } from "cloudflare:workers";
 import { subscriberStats } from "./subscribers.js";
@@ -44,12 +44,12 @@ export default {
 };
 
 // Kører uden om Claude, så alarmen også virker, når ugegrænsen er brugt op.
-// Cron er UTC og rammer to gange; kun den, der er kl. 07 dansk tid, gør noget (sommer- og vintertid).
+// Cron er UTC og rammer to gange; kun den, der er kl. 06 dansk tid, gør noget (sommer- og vintertid).
 async function watchIssue(now, env) {
   const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", {
     timeZone: "Europe/Copenhagen", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23",
   }).formatToParts(now).map((x) => [x.type, x.value]));
-  if (p.hour !== "07") return;
+  if (p.hour !== "06") return;
   if (!env.ALERT_TO || !env.RESEND_API_KEY) throw new Error("alarm: ALERT_TO eller RESEND_API_KEY mangler");
 
   const day = `${p.year}-${p.month}-${p.day}`;
@@ -57,7 +57,7 @@ async function watchIssue(now, env) {
   try {
     const res = await fetch(`${env.SENT_LOG}?t=${now.getTime()}`);
     if (!res.ok) problem = `Kunne ikke læse sent.log (HTTP ${res.status}), så det er ukendt, om udgaven ${day} er sendt.`;
-    else if (!(await res.text()).split("\n").some((line) => line.trim() === day)) problem = `Udgaven ${day} er ikke sendt: datoen manglede i sent.log kl. 07:30.`;
+    else if (!(await res.text()).split("\n").some((line) => line.trim() === day)) problem = `Udgaven ${day} er ikke sendt: datoen manglede i sent.log kl. 06:30.`;
   } catch (e) {
     problem = `Kunne ikke læse sent.log (${e.message}), så det er ukendt, om udgaven ${day} er sendt.`;
   }
@@ -246,8 +246,8 @@ async function verify(token, secret) {
 // --- bekræftelsesmailen (First Light, mail-sikre skrifttyper, natblå tekst på solorange) ---
 function confirmationMail(lang, link, site) {
   const t = lang === "da"
-    ? { subject: "Bekræft din tilmelding til 7am AI", h: "Bekræft din tilmelding", p: "Tryk på knappen, så får du dagens AI-nyheder kl. 7 hver morgen på 7 minutter, med kilden ved hver historie.", b: "Bekræft tilmelding", n: "Har du ikke bedt om det, kan du bare ignorere mailen. Linket virker i 3 døgn." }
-    : { subject: "Confirm your 7am AI subscription", h: "Confirm your subscription", p: "Tap the button and you will get daily AI news at 7am every morning, in 7 minutes, every story sourced.", b: "Confirm subscription", n: "If you did not ask for this, just ignore this email. The link works for 3 days." };
+    ? { subject: "Bekræft din tilmelding til 7am AI", h: "Bekræft din tilmelding", p: "Tryk på knappen, så får du hver morgen før kl. 7 dagens AI-nyheder på 7 minutter, med kilden ved hver historie.", b: "Bekræft tilmelding", n: "Har du ikke bedt om det, kan du bare ignorere mailen. Linket virker i 3 døgn." }
+    : { subject: "Confirm your 7am AI subscription", h: "Confirm your subscription", p: "Tap the button and you will get daily AI news before 7am every morning, in 7 minutes, every story sourced.", b: "Confirm subscription", n: "If you did not ask for this, just ignore this email. The link works for 3 days." };
   const html = `<!DOCTYPE html><html><body style="margin:0;padding:0;background:#EEF3FA;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#EEF3FA;"><tr><td align="center" style="padding:28px 12px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#FFFFFF;border-radius:16px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#0E1A33;"><tr><td style="padding:26px 26px 8px;"><img src="${site}/assets/logo-mail.png" width="40" height="40" alt="" style="vertical-align:middle;border-radius:9px;"><span style="font-size:19px;font-weight:800;vertical-align:middle;margin-left:8px;">7am AI</span></td></tr><tr><td style="padding:12px 26px 26px;"><h1 style="font-size:24px;line-height:1.15;margin:0 0 10px;">${t.h}</h1><p style="font-family:Georgia,serif;font-size:16px;line-height:1.5;color:#55627A;margin:0 0 20px;">${t.p}</p><a href="${link}" style="display:inline-block;background:#FF8A2A;color:#0E1A33;text-decoration:none;font-weight:800;font-size:15px;padding:12px 22px;border-radius:999px;">${t.b}</a><p style="font-size:12px;line-height:1.5;color:#55627A;margin:20px 0 0;">${t.n}</p></td></tr></table></td></tr></table></body></html>`;
   const text = `${t.h}\n\n${t.p}\n\n${t.b}: ${link}\n\n${t.n}`;
   return { subject: t.subject, html, text };

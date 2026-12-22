@@ -102,7 +102,7 @@
       "status": "next",
       "items": [
         {
-          "t": "One-liner låst: \"Daily AI news you can trust. 7 minutes at 7am.\" (side, Google, mail, delekort)",
+          "t": "One-liner låst: \"Daily AI news, every story sourced. 7 minutes, before 7am.\" (ændret 22/12) (side, Google, mail, delekort)",
           "s": "done"
         },
         {
@@ -167,7 +167,7 @@
           "s": "next"
         },
         {
-          "t": "Overvågning: besked til Jesper, hvis udgaven ikke er sendt kl. 7:15",
+          "t": "Overvågning: besked til Jesper, hvis udgaven ikke er sendt kl. 6:30",
           "s": "next"
         },
         {
