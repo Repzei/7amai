@@ -5,8 +5,8 @@ Brug: python3 .agent/og-image.py _posts/<dato>-<slug>.md _da/<dato>-<slug>.md
 Skriver assets/og/<dato>.png (engelsk) og assets/og/da/<dato>.png (dansk). _layouts/default.html
 bruger billedet på udgavesiden, når filen findes; ellers assets/og.png.
 
-Variant B: lead-historiens nøgletal (items, n: 1) stort, nøgletallets forklaring og overskriften.
-Variant A (lead-historien har intet nøgletal): overskriften stort og solen på horisontstregen.
+Dato og læsetid øverst, tyk streg, overskriften stort og lead-historiens nøgletal (items, n: 1) med
+forklaring på en linje nederst, hvis den har et. Samme udtryk som siden (DESIGN.md).
 Al tekst kommer fra udgavens egen front matter; scriptet skriver aldrig noget nyt.
 Kræver Pillow. Skrifterne ligger i .agent/fonts (OFL).
 """
@@ -18,25 +18,20 @@ from datetime import date
 from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1200, 630
-SKY, INK, SUN, SUN_INK, MIST = '#EEF3FA', '#0E1A33', '#FF8A2A', '#B4500A', '#55627A'
+BG, INK, MIST = '#FFFFFF', '#14171A', '#51585F'
 PAD = 80
-LINE_Y = H - 64 - 10  # horisontstregen: 10 px høj, 64 px fra bunden (som assets/og.png)
+LINE_Y = 140
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 FONTS = os.path.join(ROOT, '.agent', 'fonts')
-DAYS = {'en': ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'], 'da': ['MAN', 'TIR', 'ONS', 'TOR', 'FRE', 'LØR', 'SØN']}
-MONTHS = {'en': ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'],
-          'da': ['JAN', 'FEB', 'MAR', 'APR', 'MAJ', 'JUN', 'JUL', 'AUG', 'SEP', 'OKT', 'NOV', 'DEC']}
+DAYS = {'en': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        'da': ['Mandag', 'Tirsdag', 'Onsdag', 'Torsdag', 'Fredag', 'Lørdag', 'Søndag']}
+MONTHS = {'en': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+          'da': ['januar', 'februar', 'marts', 'april', 'maj', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'december']}
 
 
 def grotesk(size, weight):
     f = ImageFont.truetype(os.path.join(FONTS, 'SchibstedGrotesk.ttf'), size)
     f.set_variation_by_axes([weight])
-    return f
-
-
-def newsreader(size):
-    f = ImageFont.truetype(os.path.join(FONTS, 'Newsreader.ttf'), size)
-    f.set_variation_by_axes([400, min(72, max(6, size))])
     return f
 
 
@@ -89,64 +84,46 @@ def fit(text, make_font, sizes, width, max_lines):
     return font, sizes[-1], wrap(text, font, width) or [text]
 
 
-def spaced(draw, xy, text, font, fill, spacing, anchor_right=False):
-    """Tekst med ekstra bogstavafstand (Pillow har ingen letter-spacing)."""
-    widths = [font.getlength(c) for c in text]
-    total = sum(widths) + spacing * (len(text) - 1)
-    x, y = xy
-    if anchor_right:
-        x -= total
-    for c, w in zip(text, widths):
-        draw.text((x, y), c, font=font, fill=fill)
-        x += w + spacing
-
-
 def render(issue, lang, out):
-    img = Image.new('RGB', (W, H), SKY)
+    img = Image.new('RGB', (W, H), BG)
     d = ImageDraw.Draw(img)
-    d.text((PAD, 56), '7am AI', font=grotesk(44, 800), fill=INK)
-    meta = f'{DAYS[lang][issue["day"].weekday()]} {issue["day"].day} {MONTHS[lang][issue["day"].month - 1]}'
+    d.text((PAD, 104), '7am AI', font=grotesk(56, 800), fill=INK, anchor='ls')
+    day, month = issue['day'].day, MONTHS[lang][issue['day'].month - 1]
+    meta = DAYS[lang][issue['day'].weekday()] + (f' {day}. {month}' if lang == 'da' else f', {month} {day}')
     if issue['minutes']:
-        meta += f' · {issue["minutes"].replace(".", ",") if lang == "da" else issue["minutes"]} MIN'
-    spaced(d, (W - PAD, 68), meta, grotesk(26, 700), SUN_INK, 3, anchor_right=True)
-    d.rectangle((0, LINE_Y, W, LINE_Y + 10), fill=INK)
+        meta += f', {issue["minutes"].replace(".", ",") if lang == "da" else issue["minutes"]} min'
+    d.text((W - PAD, 104), meta, font=grotesk(30, 600), fill=MIST, anchor='rs')
+    d.rectangle((PAD, LINE_Y, W - PAD, LINE_Y + 5), fill=INK)
     text_w = W - 2 * PAD
 
-    if issue['number']:
-        y = 150
-        nf, ns, nl = fit(issue['number'], lambda s: grotesk(s, 800), range(150, 59, -6), text_w, 1)
-        d.text((PAD - 4, y), nl[0], font=nf, fill=SUN, anchor='lt')
-        y += int(ns * 1.0) + 18
-        if issue['label']:
-            lf, ls, ll = fit(issue['label'], newsreader, range(40, 25, -2), text_w, 2)
-            for line in ll:
-                d.text((PAD, y), line, font=lf, fill=MIST, anchor='lt')
-                y += int(ls * 1.25)
-            y += 22
-        room = LINE_Y - 36 - y
-        tf, ts, tl = fit(issue['title'], lambda s: grotesk(s, 600), range(48, 25, -2), text_w, 3)
-        while len(tl) * ts * 1.2 > room and ts > 26:
-            tf, ts, tl = fit(issue['title'], lambda s: grotesk(s, 600), range(ts - 2, 25, -2), text_w, 3)
-        for line in tl:
-            d.text((PAD, y), line, font=tf, fill=INK, anchor='lt')
-            y += int(ts * 1.2)
-    else:
-        sun_w = 180
-        d.pieslice((W - 120 - sun_w, LINE_Y - sun_w // 2, W - 120, LINE_Y + sun_w // 2), 180, 360, fill=SUN)
-        width = W - PAD - 120 - sun_w - 40
-        tf, ts, tl = fit(issue['title'], lambda s: grotesk(s, 800), range(84, 39, -4), width, 4)
-        block = len(tl) * int(ts * 1.1)
-        y = 150 + max(0, (LINE_Y - 40 - 150 - block) // 2)
-        for line in tl:
-            d.text((PAD - 2, y), line, font=tf, fill=INK, anchor='lt')
-            y += int(ts * 1.1)
+    bottom = H - 56
+    fact = f'{issue["number"]}  {issue["label"]}'.strip() if issue['number'] else ''
+    if fact:
+        ff, fs, fl = fit(fact, lambda s: grotesk(s, 600), range(32, 23, -2), text_w, 2)
+        y = bottom - len(fl) * int(fs * 1.3)
+        d.line((PAD, y - 24, W - PAD, y - 24), fill='#D9DDE2', width=2)
+        bottom = y - 24
+        for line in fl:
+            d.text((PAD, y), line, font=ff, fill=MIST, anchor='lt')
+            y += int(fs * 1.3)
+
+    top = LINE_Y + 44
+    for ts in range(84, 39, -4):
+        tf = grotesk(ts, 700)
+        tl = wrap(issue['title'], tf, text_w)
+        if tl and top + len(tl) * int(ts * 1.12) <= bottom - 20:
+            break
+    y = top
+    for line in tl or [issue['title']]:
+        d.text((PAD - 2, y), line, font=tf, fill=INK, anchor='lt')
+        y += int(ts * 1.12)
 
     os.makedirs(os.path.dirname(out), exist_ok=True)
     img.save(out, optimize=True)
     size = os.path.getsize(out)
     if size >= 1_000_000:
         sys.exit(f'{out}: {size} bytes, skal være under 1 MB')
-    print(f'{out}: {"B" if issue["number"] else "A"}, {size} bytes')
+    print(f'{out}: {size} bytes')
 
 
 if __name__ == '__main__':

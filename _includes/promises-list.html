@@ -2,7 +2,6 @@
 {%- assign t = site.data.i18n[page.lang] -%}
 {%- assign promises = site.data.promises | sort: 'status_on' | reverse -%}
 <article class="issue promises-page">
-  <p class="issue-date">7am AI</p>
   <h1>{{ t.shipped_label }}</h1>
   <p class="issue-lead">{{ t.shipped_lead }}</p>
   <ul class="promise-list">

@@ -102,7 +102,7 @@ pre { overflow-x: auto; }
 .src a:hover { text-decoration: underline; }
 .src .tag { text-transform: lowercase; }
 .ic-text > :first-child { margin-top: 14px; }
-.issue-body p, .issue-body li { max-width: 68ch; }
+.issue-body p:not(.ic-head), .issue-body li { max-width: 68ch; }
 .issue-body p, .issue-body ul, .issue-body ol, .issue-body blockquote { margin: 15px 0 0; }
 .issue-body ul, .issue-body ol { padding-left: 22px; }
 .issue-body li + li { margin-top: 6px; }
@@ -239,3 +239,4 @@ hr.bonus { display: none; }
 .corr-list li { padding: 14px 0 0; }
 .corr-date { font-weight: 600; }
 .corr-empty { color: var(--mist); }
+.issue-cards > .page-h, .issue-cards header .page-h { margin-top: 20px; }

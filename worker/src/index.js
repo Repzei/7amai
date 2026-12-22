@@ -130,7 +130,7 @@ async function broadcast(request, env) {
   };
 
   const unsub = b.lang === "da" ? "Afmeld" : "Unsubscribe";
-  const footer = `<p style="font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#55627A;text-align:center;margin:16px 0;"><a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#55627A;">${unsub}</a></p>`;
+  const footer = `<p style="font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#51585F;text-align:center;margin:16px 0;"><a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#51585F;">${unsub}</a></p>`;
   const html = b.html.includes("{{{RESEND_UNSUBSCRIBE_URL}}}") ? b.html : b.html.replace(/<\/body>/i, `${footer}</body>`);
   const text = `${b.text || ""}\n\n${unsub}: {{{RESEND_UNSUBSCRIBE_URL}}}`;
 
@@ -243,12 +243,12 @@ async function verify(token, secret) {
   }
 }
 
-// --- bekræftelsesmailen (First Light, mail-sikre skrifttyper, natblå tekst på solorange) ---
+// --- bekræftelsesmailen (Kildesporet, se DESIGN.md; mail-sikre skrifttyper) ---
 function confirmationMail(lang, link, site) {
   const t = lang === "da"
     ? { subject: "Bekræft din tilmelding til 7am AI", h: "Bekræft din tilmelding", p: "Tryk på knappen, så får du hver morgen før kl. 7 dagens AI-nyheder på 7 minutter, med kilden ved hver historie.", b: "Bekræft tilmelding", n: "Har du ikke bedt om det, kan du bare ignorere mailen. Linket virker i 3 døgn." }
     : { subject: "Confirm your 7am AI subscription", h: "Confirm your subscription", p: "Tap the button and you will get daily AI news before 7am every morning, in 7 minutes, every story sourced.", b: "Confirm subscription", n: "If you did not ask for this, just ignore this email. The link works for 3 days." };
-  const html = `<!DOCTYPE html><html><body style="margin:0;padding:0;background:#EEF3FA;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#EEF3FA;"><tr><td align="center" style="padding:28px 12px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#FFFFFF;border-radius:16px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#0E1A33;"><tr><td style="padding:26px 26px 8px;"><img src="${site}/assets/logo-mail.png" width="40" height="40" alt="" style="vertical-align:middle;border-radius:9px;"><span style="font-size:19px;font-weight:800;vertical-align:middle;margin-left:8px;">7am AI</span></td></tr><tr><td style="padding:12px 26px 26px;"><h1 style="font-size:24px;line-height:1.15;margin:0 0 10px;">${t.h}</h1><p style="font-family:Georgia,serif;font-size:16px;line-height:1.5;color:#55627A;margin:0 0 20px;">${t.p}</p><a href="${link}" style="display:inline-block;background:#FF8A2A;color:#0E1A33;text-decoration:none;font-weight:800;font-size:15px;padding:12px 22px;border-radius:999px;">${t.b}</a><p style="font-size:12px;line-height:1.5;color:#55627A;margin:20px 0 0;">${t.n}</p></td></tr></table></td></tr></table></body></html>`;
+  const html = `<!DOCTYPE html><html><body style="margin:0;padding:0;background:#FFFFFF;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:16px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;font-family:Arial,Helvetica,sans-serif;color:#14171A;"><tr><td style="padding:0 0 10px;border-bottom:3px solid #14171A;font-size:24px;line-height:1.1;font-weight:700;">7am AI</td></tr><tr><td style="padding:20px 0;"><h1 style="font-size:24px;line-height:1.16;margin:0 0 10px;">${t.h}</h1><p style="font-size:16px;line-height:1.5;margin:0 0 20px;">${t.p}</p><a href="${link}" style="display:inline-block;background:#1F3FBF;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:16px;line-height:1.2;padding:12px 20px;border-radius:4px;">${t.b}</a><p style="font-size:14px;line-height:1.5;color:#51585F;margin:20px 0 0;">${t.n}</p></td></tr></table></td></tr></table></body></html>`;
   const text = `${t.h}\n\n${t.p}\n\n${t.b}: ${link}\n\n${t.n}`;
   return { subject: t.subject, html, text };
 }
