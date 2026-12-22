@@ -605,3 +605,27 @@ details.ex-more .plus { border: 0; }
 .arch-more { display: inline-block; margin-top: 18px; font-weight: 600; font-size: 16px; }
 @media (min-width: 600px) { .issue-list a { grid-template-columns: 150px minmax(0, 1fr); } }
 .page-h { font-family: var(--font-head); font-weight: 800; font-size: clamp(32px, 6.4vw, 52px); line-height: 1.04; letter-spacing: -0.025em; margin: 34px 0 20px; }
+
+/* Undersiderne (metode, Forklaret, Leveret eller ej, emner): samme papir og streger, ingen kort. */
+.issue:not(.issue-cards), .lib { background: none; border-radius: 0; padding: 0; margin-top: 34px; }
+.lib { margin-top: 26px; }
+.issue:not(.issue-cards) h1 { font-family: var(--font-head); font-weight: 800; }
+.issue:not(.issue-cards) .issue-signup { background: none; border: 0; border-top: 3px solid var(--rule); border-radius: 0; padding: 16px 0 0; }
+.issue-body blockquote { background: none; border: 0; padding: 0; margin: 16px 0; }
+.disclosure { border: 0; border-radius: 0; padding: 0; }
+.lib-search { border-radius: 6px; }
+.terms li.letter, .seen-in h2 { color: var(--mist); }
+.status { border: 0; border-radius: 0; padding: 0; background: none; font-size: 14px; }
+.status-delivered, .status-partial, .status-late { color: var(--ink); }
+.stats { gap: 0 24px; }
+.stat { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 12px 0; }
+.stat b { font-weight: 800; }
+.stat-sun b, .corr-date { color: var(--ink); }
+.corr-list li { border-left: 0; border-top: 1px solid var(--line); padding: 14px 0 0; }
+.topic-index { gap: 0 24px; }
+.topic-index a { border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 14px 0; }
+.topic-index img { display: none; }
+@media (max-width: 599px) {
+  .terms a { grid-template-columns: 1fr; }
+  .terms .w { grid-row: auto; grid-column: 1; }
+}
