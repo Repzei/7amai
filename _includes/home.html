@@ -5,7 +5,7 @@ sekunder" og en knap, derefter arkivet. Samme stil som udgaverne (Jesper 12/11, 
 {%- assign t = site.data.i18n[include.lang] -%}
 {%- if include.lang == 'da' -%}{%- assign issues = site.da | sort: "date" | reverse -%}{%- else -%}{%- assign issues = site.posts -%}{%- endif -%}
 <section class="intro">
-  <h1>{{ t.tagline | replace: ". 7 ", ".<br>7&nbsp;" }}</h1>
+  <h1>{{ t.tagline | replace: ". 7 ", ".<br>7&nbsp;" | replace: "before 7am", "before&nbsp;7am" | replace: "kl. 7", "kl.&nbsp;7" }}</h1>
   <p>{{ t.intro }}</p>
   <p class="made-by">{{ t.made_by }} <a href="{{ t.how_url | relative_url }}#{% if include.lang == 'da' %}regler{% else %}rules{% endif %}">{{ t.rules_link }}</a></p>
   <div class="intro-signup">{% include signup.html lang=include.lang %}</div>

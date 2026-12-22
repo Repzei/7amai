@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: b8e3a230-7b07-4e90-9530-645548d14765
-  modified: 2026-12-22
+  modified: 2026-12-22T12:52:31.765Z
 ---
 
 # 7am AI: handoff (seneste: 22. dec. 2026)
@@ -25,7 +25,7 @@ Detaljer i [[project-7amai-todo]]; gammel historik i [[project-7amai-todo-arkiv]
 
 ## Faldgruber
 - routines-cron er UTC, og afsendelsen rammer to gange; kun timen 06 dansk tid gør noget. Hvis udkastet flyttes igen, skal dashboard, CLAUDE.md og INSTRUCTIONS følge med.
-- Ikke gjort: visuel kontrol på 375 px af den længere one-liner i forsidens overskrift.
+- One-lineren er tjekket på 375 px 22/12 (EN og DA, mørk tilstand).
 
 ## Hvor næste session starter
 1. 23/12: tjek at udkastet kom ca. 03:45 og mailen ca. 06:07 (RemoteTrigger list_runs, sent.log).
