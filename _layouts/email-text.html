@@ -60,7 +60,7 @@ historier som overskrifter med link.
     {%- assign list_txt = list_txt | append: list_line -%}
   {%- endif -%}
 {%- endfor -%}
-7am AI · {{ post.date | date: t.date_format }}
+7am AI · {% include date.html d=post.date %}
 {{ disclosure }}
 
 
