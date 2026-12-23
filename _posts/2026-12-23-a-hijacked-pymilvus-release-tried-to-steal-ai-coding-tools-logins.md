@@ -3,8 +3,7 @@ title: "A hijacked PyMilvus release tried to steal AI coding tools' logins"
 summary: "An attacker used PyMilvus's own release robot to publish a version that went after logins for Claude Code, Codex and Gemini CLI, but a bug stopped it. Also: OpenAI and Anthropic put brakes on AI doing AI research, Moonshot's cheap Kimi K3.2 Flash, Google DeepMind checks agent actions before they run, a Danish municipality reports its own AI use, LM Studio's agents on your iPhone, and why screen history makes agents click the wrong place."
 date: 2026-12-23 07:00:00 +0100
 reviewed: false
-checked: false
-control: pending
+checked: true
 minutes: 7
 explained: { main: "dependency", from: 1, more: ["recursive-self-improvement", "computer-use"] }
 today:
@@ -31,13 +30,13 @@ items:
 <p class="short"><span>The short version</span>An attacker used the PyMilvus project's own release robot to publish a version that hunted for cloud keys and AI coding tool logins. A bug in the code stopped it before it sent anything.</p>
 
 #### <span>1 of 2</span> A release from the project's own robot
-On Monday morning, version 3.0.6 of pymilvus appeared on PyPI, the main store for Python packages. Pymilvus is the official Python client for Milvus, a database many AI apps use to search their data. The new version ran as soon as a program loaded it and collected cloud keys, git tokens and shell history.
+On Monday morning, version 3.0.6 of pymilvus appeared on PyPI, the main store for Python packages. Pymilvus, a dependency (see Explained) in many AI apps, is the official Python client for the Milvus database. The new version ran as soon as a program loaded it, and it was written to collect cloud keys, git tokens and shell history.
 
 It also went after files that hold logins for AI coding tools: the folders for Claude Code, Codex, Gemini CLI and OpenCode. Those logins can run up bills or reach code in other projects.
 
 The release did not come from a stolen PyPI password. The attacker took over sre-ci-robot, the account that normally merges changes for the project. The project's own pipeline then built the package and uploaded it through PyPI's Trusted Publishing, as for any real release. The security firm SafeDep flagged it after about 8 minutes, and PyPI stopped listing it after about 32 minutes.
 
-In SafeDep's tests, the code always crashed before it could send anything, because of a bug. Nobody can see the attacker's server, so other versions cannot be ruled out.
+In the researchers' tests, the code always crashed before it could send anything, because of a bug. Nobody can see the attacker's server, so other versions cannot be ruled out.
 
 #### <span>2 of 2</span> Fake copies of an MCP server
 The same day, GitHub listed `chroe-devtools-mcp` as malware, a name one letter away from Google's chrome-devtools-mcp. MCP servers are often installed by name from a settings file, so a single typo is enough. GitHub's advice: treat any computer that ran it as fully compromised.
@@ -55,7 +54,7 @@ Sources: [github.com (pymilvus)](https://github.com/milvus-io/pymilvus/issues/40
 <p class="short"><span>The short version</span>OpenAI and Anthropic have each described rules that slow down how their newest AI helps build the next one. Both admit the rules cost them speed.</p>
 
 #### <span>1 of 2</span> OpenAI: no research job without a safety case
-OpenAI says every research job that runs a model now needs an approved safety case first: a written argument that the job is safe. A system called Control Room tracks the jobs and can stop a model's output across the company. From September to November, OpenAI paused output at least 41 times, mostly because monitoring or other controls failed. OpenAI writes that the rules came "at a significant cost" to its research speed.
+OpenAI says every research job that runs a model now needs an approved safety case first: a structured case that its safeguards can handle the risks. A system called Control Room tracks the jobs and can stop a model's output across the company. From September to November, OpenAI paused output at least 41 times, mostly because monitoring or other controls failed. OpenAI writes that the rules came "at a significant cost" to its research speed.
 
 #### <span>2 of 2</span> Anthropic: a two-week wait for a new model
 Anthropic kept its newest internal model, Model 8, out of work that makes AI more capable for its first two weeks. Safety work, products and science were still allowed. In that time, 0.3% of the model's use went to the paused work. Its predecessor spent about 12% on it in the same period. Anthropic set and judged the rules itself, and it writes that they were not built to stop someone set on getting around them.
@@ -127,7 +126,7 @@ Source: [lmstudio.ai](https://lmstudio.ai/blog/bionic-ios) · <span class="tag t
 
 Agents that use a computer (see Explained) are moving from single screenshots to short video of the screen. Three researchers tested what that does to their clicks. On 167 real recordings with moving content, adding history dropped an 8B open model from 85% correct clicks to 9%. The model knew which button it wanted, but it aimed at an old position. The fix uses the same model twice. It looks at the history to decide what to click, and at the current screen alone to decide where. That brought it back to 81%, and bigger models gained too.
 
-The paper is new and has not been reviewed, and it tests only open models.
+The paper is new and has not been reviewed by other researchers yet.
 
 <div class="why"><b>Why it matters</b><p>More context is not always better for an agent. Teams that build screen agents can use history to pick the target and the current frame alone to click.</p></div>
 

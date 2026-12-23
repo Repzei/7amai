@@ -3,8 +3,7 @@ title: "En kapret PyMilvus-version forsøgte at stjæle logins til AI-kodeværkt
 summary: "En angriber brugte PyMilvus' egen udgivelsesrobot til at udgive en version, der jagtede logins til Claude Code, Codex og Gemini CLI, men en fejl stoppede den. Desuden: OpenAI og Anthropic bremser deres AI i dele af AI-forskningen, Moonshots billige Kimi K3.2 Flash, Google DeepMind tjekker agenters handlinger, før de kører, Nyborg Kommune anmelder sin egen AI-brug, LM Studios agenter på din iPhone, og hvorfor skærmhistorik får agenter til at klikke forkert."
 date: 2026-12-23 07:00:00 +0100
 reviewed: false
-checked: false
-control: pending
+checked: true
 minutes: 7
 explained: { main: "dependency", from: 1, more: ["recursive-self-improvement", "computer-use"] }
 today:
@@ -31,13 +30,13 @@ items:
 <p class="short"><span>Kort fortalt</span>En angriber brugte PyMilvus-projektets egen udgivelsesrobot til at udgive en version, der ledte efter cloudnøgler og logins til AI-kodeværktøjer. En fejl i koden stoppede den, før den sendte noget.</p>
 
 #### <span>1 af 2</span> En udgivelse fra projektets egen robot
-Mandag morgen dukkede version 3.0.6 af pymilvus op på PyPI, den største butik for Python-pakker. Pymilvus er den officielle Python-klient til Milvus, en database, som mange AI-apps bruger til at søge i deres data. Den nye version kørte, så snart et program indlæste den, og samlede cloudnøgler, git-tokens og shell-historik.
+Mandag morgen dukkede version 3.0.6 af pymilvus op på PyPI, den største butik for Python-pakker. Pymilvus, en dependency (se Forklaret) i mange AI-apps, er den officielle Python-klient til databasen Milvus. Den nye version kørte, så snart et program indlæste den, og den var skrevet til at samle cloudnøgler, git-tokens og shell-historik.
 
 Den gik også efter de filer, der gemmer logins til AI-kodeværktøjer: mapperne til Claude Code, Codex, Gemini CLI og OpenCode. Med de logins kan man løbe regninger op eller nå kode i andre projekter.
 
 Udgivelsen kom ikke fra en stjålet PyPI-adgangskode. Angriberen overtog sre-ci-robot, kontoen, der normalt merger ændringer for projektet. Projektets egen proces byggede så pakken og lagde den op via PyPI's Trusted Publishing, som ved enhver rigtig udgivelse. Sikkerhedsfirmaet SafeDep slog alarm efter cirka 8 minutter, og PyPI fjernede den efter cirka 32 minutter.
 
-I SafeDeps test gik koden altid ned, før den kunne sende noget, på grund af en fejl. Ingen kan se angriberens server, så andre udgaver af koden kan ikke udelukkes.
+I forskernes test gik koden altid ned, før den kunne sende noget, på grund af en fejl. Ingen kan se angriberens server, så andre udgaver af koden kan ikke udelukkes.
 
 #### <span>2 af 2</span> Falske kopier af en MCP-server
 Samme dag markerede GitHub `chroe-devtools-mcp` som malware, et navn ét bogstav fra Googles chrome-devtools-mcp. MCP-servere installeres ofte ved navn fra en indstillingsfil, så én tastefejl er nok. GitHubs råd: Betragt enhver computer, der har kørt den, som helt kompromitteret.
@@ -55,7 +54,7 @@ Kilder: [github.com (pymilvus)](https://github.com/milvus-io/pymilvus/issues/403
 <p class="short"><span>Kort fortalt</span>OpenAI og Anthropic har hver beskrevet regler, der bremser, hvor meget deres nyeste AI hjælper med at bygge den næste. Begge indrømmer, at reglerne koster dem fart.</p>
 
 #### <span>1 af 2</span> OpenAI: intet forskningsjob uden en sikkerhedsbegrundelse
-OpenAI skriver, at hvert forskningsjob, der kører en model, nu først skal have en godkendt "safety case": en skriftlig begrundelse for, at jobbet er sikkert. Et system kaldet Control Room holder øje med jobbene og kan stoppe en models output i hele firmaet. Fra september til november stoppede OpenAI output mindst 41 gange, mest fordi overvågning eller andre kontroller svigtede. Ifølge OpenAI har reglerne kostet forskningen meget fart.
+OpenAI skriver, at hvert forskningsjob, der kører en model, nu først skal have en godkendt "safety case": en struktureret begrundelse for, at sikkerhedsforanstaltningerne kan klare risikoen. Et system kaldet Control Room holder øje med jobbene og kan stoppe en models output i hele firmaet. Fra september til november stoppede OpenAI output mindst 41 gange, mest fordi overvågning eller andre kontroller svigtede. Ifølge OpenAI har reglerne kostet forskningen meget fart.
 
 #### <span>2 af 2</span> Anthropic: to ugers ventetid for en ny model
 Anthropic holdt sin nyeste interne model, Model 8, væk fra arbejde, der gør AI mere kapabel, i dens første to uger. Sikkerhedsarbejde, produkter og videnskab var stadig tilladt. I den periode gik 0,3 % af modellens brug til det stoppede arbejde. Forgængeren brugte omkring 12 % på det i samme periode. Anthropic lavede og vurderede selv reglerne, og firmaet skriver, at de ikke var bygget til at stoppe nogen, der vil udenom.
@@ -127,7 +126,7 @@ Kilde: [lmstudio.ai](https://lmstudio.ai/blog/bionic-ios) · <span class="tag ta
 
 Agenter, der bruger en computer (se Forklaret), går fra enkelte skærmbilleder til korte videoer af skærmen. Tre forskere har testet, hvad det gør ved deres klik. På 167 rigtige optagelser med indhold i bevægelse faldt en åben 8B-model fra 85 % rigtige klik til 9 %, når den fik historikken med. Modellen vidste godt, hvilken knap den ville have, men sigtede efter en gammel placering. Løsningen bruger den samme model to gange. Den ser på historikken for at vælge, hvad der skal klikkes på, og kun på den aktuelle skærm for at vælge hvor. Så kom den tilbage på 81 %, og større modeller blev også bedre.
 
-Artiklen er ny og ikke fagfællebedømt, og den tester kun åbne modeller.
+Artiklen er ny og endnu ikke bedømt af andre forskere.
 
 <div class="why"><b>Derfor er det vigtigt</b><p>Mere kontekst er ikke altid bedre for en agent. Teams, der bygger skærmagenter, kan bruge historikken til at vælge målet og kun det aktuelle billede til at klikke.</p></div>
 
