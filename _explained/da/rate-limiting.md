@@ -15,12 +15,12 @@ short: |
 ---
 Rate limiting er en regel på en hjemmeside eller et API. Den siger, hvor mange forespørgsler én klient må sende inden for en vis tid, for eksempel 60 i minuttet. Over grænsen holder serveren op med at svare normalt. På nettet sender den fejlkoden 429, "Too Many Requests", og kan sige, hvor længe man skal vente, før man prøver igen.
 
-> **Tænk på det sådan her:** et bibliotek lader hver lånerkortholder låne ti bøger om ugen. Det er rigeligt for en læser. Den, der prøver at tømme hylderne, bliver stoppet efter ti bøger, uden at bibliotekaren behøver at vide, hvem det er.
+> **Tænk på det sådan her:** et bibliotek lader hver lånerkortholder låne ti bøger om ugen. Det er rigeligt for en læser. Den, der prøver at tømme hylderne, bliver stoppet efter ti bøger, uden at bibliotekaren behøver at vurdere, hvad de har gang i.
 
 Det svære er at afgøre, hvem der tæller som "én klient". Mange grænser tæller pr. IP-adresse, det nummer, der kendetegner en forbindelse på internettet. Det er nemt, men en angriber kan sprede sine forespørgsler over mange adresser. Når brugerne logger ind, kan en grænse i stedet tælle pr. konto, pr. adgangsnøgle eller pr. session. Så kan én stjålet nøgle ikke bruges til tusindvis af forespørgsler, uanset hvilken adresse de kommer fra.
 
-Sikkerhedsgruppen OWASP regner manglende grænser blandt de største risici for API'er. Uden dem kan en angriber overbelaste en tjeneste, køre regningen op eller prøve det ene login efter det andet. Gode grænser følger det, normal brug ser ud som, og de er strengere ved følsomme handlinger som at nulstille en adgangskode.
+Sikkerhedsgruppen OWASP regner manglende grænser blandt de største risici for API'er. Uden dem kan en angriber overbelaste en tjeneste, køre regningen op eller prøve det ene login efter det andet. Gode grænser er sat efter, hvordan normal brug ser ud, og de er strengere ved følsomme handlinger som at nulstille en adgangskode.
 
-AI-agenter gør det vigtigere. En agent kan sende forespørgsler hele dagen, læse hver fejl og prøve igen. En grænse stopper ikke en målrettet angriber, men den gør minutter til timer, og det giver forsvarerne tid til at opdage det.
+AI-agenter gør det vigtigere. En agent kan sende forespørgsler hele dagen, læse hver fejl og prøve igen. En grænse stopper ikke en målrettet angriber, men det, der tog minutter, tager nu timer, og det giver forsvarerne tid til at opdage det.
 
 **Hvad betyder det for dig:** når en app beder dig vente efter for mange forsøg, er det rate limiting, der beskytter din konto. For virksomheder er en grænse pr. nøgle eller login en af de billigste måder at bremse et automatisk angreb på.

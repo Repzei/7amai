@@ -15,7 +15,7 @@ short: |
 ---
 Rate limiting is a rule on a website or API. It says how many requests one client may send in a given time, such as 60 a minute. Above the limit, the server stops answering normally. On the web, it sends the error code 429, "Too Many Requests", and can say how long to wait before trying again.
 
-> **Think of it like this:** a library lets each card holder borrow ten books a week. That is plenty for a reader. Someone who tries to empty the shelves is stopped after ten books, without the librarian having to know who they are.
+> **Think of it like this:** a library lets each card holder borrow ten books a week. That is plenty for a reader. Someone who tries to empty the shelves is stopped after ten books, without the librarian having to judge what they are up to.
 
 The hard part is deciding who counts as "one client". Many limits count per IP address, the number that identifies a connection on the internet. That is easy, but an attacker can spread requests across many addresses. When users log in, a limit can instead count per account, per access key or per session. Then one stolen key cannot be used for thousands of requests, whichever address it comes from.
 
