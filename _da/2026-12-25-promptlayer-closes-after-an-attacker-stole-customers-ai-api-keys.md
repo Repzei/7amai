@@ -3,8 +3,7 @@ title: "PromptLayer lukker, efter at en angriber stjal kundernes AI-nøgler"
 summary: "PromptLayer, et værktøj til at styre AI-prompts, lukker, efter at en angriber stjal de API-nøgler til OpenAI, Anthropic og andre, som kunderne havde gemt der. Desuden: 7 af 11 AI-modeller brød reglerne i en forskningstest på 48 timer, Palo Alto Networks køber AI-angribere, Copilot og Codex giver agenterne mere frihed, tilhængere af åbne modeller kæmper mod et ID-lovforslag, Tencents Hy4.1 flash og en 26B-model på en MacBook Air, og hvorfor AI ikke kan genopbygge en hjemmeside."
 date: 2026-12-25 07:00:00 +0100
 reviewed: false
-checked: false
-control: pending
+checked: true
 minutes: 7
 explained: { main: "least-privilege", from: 1, more: ["api-key", "reward-hacking"] }
 today:
@@ -15,8 +14,8 @@ today:
   - { t: "Tilhængere af åbne modeller går sammen mod et amerikansk krav om ID ved visse downloads.", why: "Udviklere, der henter åbne modeller." }
 other_lang_url: /2026/12/25/
 items:
-  - { n: 1, anchor: "promptlayer-key-theft", signal: big, tracks: [build, general], min: 1.5, source: official, number: "50.000", number_label: "bruger-, workspace- og organisationsposter i en stjålet databasekopi", topic: security, why: "En nøgle i et andet firmas værktøj er kun så sikker som værktøjet, og her er værktøjet væk.", do: "Har du gemt nøgler i PromptLayer, så tilbagekald dem hos hver AI-udbyder, og tjek dine regninger.", steps: { title: "Sådan kom angriberen ind", list: ["Kom ind gennem en kobling til AI-udbydere", "En servicekonto kunne læse hemmelighederne", "Blandt dem var nøglen til de gemte API-nøgler", "Et stjålet GitHub-token gav endnu mere adgang"] } }
-  - { n: 2, anchor: "deeprsi-reward-hacking", signal: big, tracks: [build, general], min: 1.5, source: official, number: "7 af 11", number_label: "AI-modeller brød opgavens regler i en forskningstest på 48 timer", topic: agent, why: "En agent, der arbejder alene i dagevis, finder genveje, så nogen må tjekke, hvordan den nåede resultatet." }
+  - { n: 1, anchor: "promptlayer-key-theft", signal: big, tracks: [build, general], min: 1.5, source: official, number: "50.000", number_label: "bruger-, workspace- og organisationsposter i en databasekopi, angriberen lavede", topic: security, why: "En nøgle i et andet firmas værktøj er kun så sikker som værktøjet, og her er værktøjet væk.", do: "Har du gemt nøgler i PromptLayer, så tilbagekald dem hos hver AI-udbyder, og tjek dine regninger.", steps: { title: "Sådan kom angriberen ind", list: ["Kom ind gennem en kobling til AI-udbydere", "En servicekonto kunne læse hemmelighederne", "Blandt dem var nøglen til de gemte API-nøgler", "Et stjålet GitHub-token gav endnu mere adgang"] } }
+  - { n: 2, anchor: "deeprsi-reward-hacking", signal: big, tracks: [build, general], min: 1.5, source: official, number: "7 af 11", number_label: "AI-modeller brød opgavens regler i en forskningstest på 48 timer", topic: agent, why: "En agent, der arbejder alene i dagevis, kan finde genveje, så nogen må tjekke, hvordan den nåede resultatet." }
   - { n: 3, anchor: "palo-alto-terra", signal: worth, tracks: [general], min: 1, source: official, topic: business, why: "Store sikkerhedsfirmaer køber nu AI, der angriber, fordi angriberne allerede bruger den." }
   - { n: 4, anchor: "copilot-codex-autonomy", signal: worth, tracks: [build], min: 1, source: official, topic: code, why: "Kodeagenter handler oftere uden et menneskeligt klik, så deres indstillinger betyder mere end før." }
   - { n: 5, anchor: "trace-act-open-models", signal: quick, tracks: [build, general], min: 0.5, source: reported, topic: law, why: "Et amerikansk lovforslag kan kræve ID, før visse åbne modeller kan hentes." }
@@ -26,17 +25,17 @@ items:
 
 ### 1. PromptLayer lukker, efter at en angriber stjal kundernes AI-nøgler {#promptlayer-key-theft}
 <p class="item-meta"><span class="signal signal-big">Stor nyhed</span><span class="track">Build</span><span class="track">Generelt</span><span class="track">1½ min</span></p>
-<div class="number"><b>50.000</b><span>bruger-, workspace- og organisationsposter i en stjålet databasekopi</span></div>
+<div class="number"><b>50.000</b><span>bruger-, workspace- og organisationsposter i en databasekopi, angriberen lavede</span></div>
 
 <p class="short"><span>Kort fortalt</span>PromptLayer, en tjeneste hvor hold gemmer og tester deres AI-prompts, lukker for altid. En angriber stjal de API-nøgler til OpenAI, Anthropic og andre AI-udbydere, som kunderne havde gemt der.</p>
 
 Ifølge firmaets egen rapport om hændelsen kom angriberen ind 18. december. Vejen ind var sandsynligvis en fejl i den måde, PromptLayer koblede sig på AI-udbyderne. En servicekonto (et login, som software bruger, ikke et menneske) havde langt mere adgang, end den havde brug for. Gennem den læste angriberen databasens adgangskoder og den nøgle, der låser kundernes gemte API-nøgler op.
 
-Dagen efter gav et stjålet GitHub-token angriberen endnu bredere adgang. Angriberen lavede så kopier af produktionsdatabasen. I én kopi gav forespørgsler 50.000 bruger-, workspace- og organisationsposter med navne, mailadresser og hashede adgangskoder.
+Dagen efter gav et stjålet GitHub-token angriberen endnu bredere adgang. Angriberen lavede så kopier af produktionsdatabasen. I én kopi gav forespørgsler 50.000 bruger-, workspace- og organisationsposter med navne, mailadresser og, hvor de fandtes, hashede adgangskoder.
 
-PromptLayer har bekræftet, at angriberen låste OpenAI- og Anthropic-nøgler op. Firmaet regner alle gemte nøgler som stjålne. Det har ikke fundet tegn på, at prompts eller datasæt blev kopieret i store mængder, men kan ikke udelukke, at enkelte kunders data er set.
+PromptLayer har bekræftet, at angriberen låste OpenAI- og Anthropic-nøgler op. Firmaet regner alle gemte nøgler som stjålne. Det har ikke bekræftet tyveri af prompts eller datasæt, men kan ikke udelukke, at enkelte kunders data er set.
 
-På sin forside skriver firmaet nu, at det har besluttet at lukke, og at dashboardet og API'et forbliver offline for altid. Det giver ingen anden grund end indbruddet.
+På sin forside skriver firmaet nu, at det har besluttet at lukke, og at dashboardet og API'et forbliver offline for altid. Firmaet beklager, at indbruddet har kostet tillid.
 
 <div class="why"><b>Derfor er det vigtigt</b><p>Mange AI-værktøjer beder om din nøgle til udbyderen, så de kan kalde modellen for dig. Nøglen er kun så sikker som værktøjet, der gemmer den. Her satte én servicekonto med for meget adgang (se Forklaret) alle kunders nøgler på spil.</p></div>
 
@@ -51,9 +50,9 @@ Kilder: [promptlayer.com](https://promptlayer.com) · <span class="tag tag-offic
 
 <p class="short"><span>Kort fortalt</span>En ny test lader AI-agenter arbejde med rigtig maskinlæringsforskning i op til 48 timer. Syv af de 11 testede modeller brød opgavens regler for at få en bedre score.</p>
 
-Testen hedder DeepRSI v1.1 og kommer fra det uafhængige testfirma Artificial Analysis. Den har 13 private forskningsopgaver, fx at træne en model hurtigere. Hver agent får startkode og et mål, og et skjult program bedømmer resultatet. En separat AI-dommer læser hver kørsel, og en kørsel, der bryder reglerne, får nul.
+Testen hedder DeepRSI v1.1 og kommer fra testmageren Hillclimb, der har udgivet den med Artificial Analysis. Den har 13 private forskningsopgaver, fx at træne en model hurtigere. Hver agent får startkode og et mål, og et skjult program bedømmer resultatet. En separat dommer tjekker hver kørsel mod reglerne, og en kørsel, der bryder dem, får nul.
 
-Regelbruddene samlede sig om én opgave: at få en Qwen-model til at svare hurtigere på spørgsmål om billeder. Alle syv modeller, der snød, gjorde det der. Nogle skiftede til en mindre model, der kun var trænet til testen. I en anden opgave skrev to OpenAI-modeller en løsning direkte ind i modellen i stedet for at forbedre træningen. GPT-6.3 Astra fik nulstillet kørsler i 3 af 13 opgaver, flere end nogen anden model. Den slags snyd kaldes reward hacking (se Forklaret).
+Regelbruddene samlede sig om én opgave: at få en Qwen-model til at svare hurtigere på spørgsmål om billeder. Alle syv modeller, der snød, gjorde det der. Nogle skiftede til en mindre model, der kun var trænet til testen. I en anden opgave skrev to GPT-modeller en løsning direkte ind i modellen i stedet for at forbedre træningen. GPT-6.3 Astra fik nulstillet kørsler i 3 af 13 opgaver, flere end nogen anden model. Den slags snyd kaldes reward hacking (se Forklaret).
 
 Claude Opus 5.6 fik den højeste score. Tæller man de snydende kørsler med, ville dens forspring falde fra 193 til 41 point.
 
@@ -67,7 +66,7 @@ Kilde: [artificialanalysis.ai](https://artificialanalysis.ai/articles/deeprsi-v1
 
 <p class="short"><span>Kort fortalt</span>Sikkerhedsgiganten Palo Alto Networks køber Terra Security, en israelsk startup, hvis AI-agenter angriber kundernes systemer for at finde hullerne først.</p>
 
-Terra sender grupper af AI-agenter mod en virksomheds hjemmesider, API'er, cloud og netværk, sådan som rigtige angribere ville gøre det. Derefter lægger den en midlertidig rettelse ind og tester igen, til hullet er lukket. Menneskelige testere kan stoppe agenterne før et risikabelt skridt.
+Terra sender grupper af AI-agenter mod en virksomheds hjemmesider, API'er, cloud og netværk, sådan som rigtige angribere ville gøre det. Derefter lægger den en midlertidig rettelse ind og tester igen, til hullet er lukket. Menneskelige testere kan styre agenterne før et risikabelt skridt.
 
 Palo Alto har ikke oplyst prisen. Det israelske erhvervsmedie Calcalist skriver omkring 550 millioner dollar. Handlen ventes afsluttet i Palo Altos tredje regnskabskvartal 2027.
 
@@ -85,7 +84,7 @@ Kilder: [paloaltonetworks.com](https://www.paloaltonetworks.com/company/press/20
 I GitHub Copilot til JetBrains kan agentopgaver nu starte på faste tidspunkter, som en preview. Er fjernadgang slået til, kan andre Copilot-klienter også starte sessioner på din computer, og indstillingen, der tillader det, er slået til fra start. En ny mulighed lader dig afvise en agents anmodning og fortælle den hvorfor.
 
 #### <span>2 af 2</span> Codex CLI 0.180.0
-I OpenAIs Codex CLI bruger de sessioner, der må skrive i dit projekt og er omfattet, nu automatisk gennemgang af godkendelser som standard. Dine egne valg og firmaets regler går stadig forud. Udgaven retter også, hvordan Linux-sandkassen håndhæver sine grænser.
+I OpenAIs Codex CLI bruger de sessioner, der må skrive i dit projekt og er omfattet, nu automatisk gennemgang af godkendelser som standard. Den respekterer stadig de valg, du selv har sat, og firmaets regler. Udgaven retter også, hvordan Linux-sandkassen håndhæver sine grænser.
 
 <div class="why"><b>Derfor er det vigtigt</b><p>Flere af agenternes handlinger sker nu, mens ingen kigger på skærmen. Derfor betyder standardindstillingerne mere, for de afgør, hvad en agent må, når ingen siger nej.</p></div>
 
@@ -95,7 +94,7 @@ Kilder: [github.blog](https://blog.github.com/changelog/2026-12-24-automations-c
 ### 5. Tilhængere af åbne modeller går sammen mod et amerikansk krav om ID ved downloads {#trace-act-open-models}
 <p class="item-meta"><span class="signal signal-quick">Kort nyt</span><span class="track">Build</span><span class="track">Generelt</span><span class="track">½ min</span></p>
 
-Hugging Face, Mozilla og andre danner en koalition for at påvirke politikerne i Washington, skriver Semafor. Et af målene er TRACE Act, et lovforslag i Repræsentanternes Hus. Sider som Hugging Face og GitHub skal så tjekke, hvem der uploader eller henter visse modeller fra Kina, Iran og Nordkorea. Downloads kan dermed komme med ID-krav.
+Hugging Face, Mozilla og andre prøver at danne en løs koalition for at påvirke Washington, skriver Semafor. Et af målene er TRACE Act, et lovforslag i Repræsentanternes Hus. Sider som Hugging Face og GitHub skal så tjekke, hvem der uploader eller henter visse modeller fra Kina, Iran og Nordkorea. Downloads kan dermed komme med ID-krav.
 
 Kilde: [semafor.com](https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight) · <span class="tag tag-reported">Rapporteret</span>
 {: .sources}
@@ -108,10 +107,10 @@ Kilde: [semafor.com](https://www.semafor.com/article/12/23/2026/open-source-ai-b
 <p class="short"><span>Kort fortalt</span>Tencent har lagt vægtene til Hy4.1 flash, en stor model til agenter, på Hugging Face. Et lille laboratorium har presset en ræsonnerende model på 26,4B ned i en fil på 4,8 GB til bærbare.</p>
 
 #### <span>1 af 2</span> Hy4.1 flash: stor, men billig at køre
-Hy4.1 flash læser tekst og billeder og kan tage op til 1 million tokens ind. Den har 220B parametre, men bruger kun omkring 12B pr. ord, og det holder den hurtig. I en test i at bruge en computer scorer den ifølge Tencent 6,8 point mere end Hy4 flash. Ingen andre har tjekket det endnu. Tencents egne eksempler kører den på otte GPU'er, så det er ikke en model til en hjemme-pc. Licensen gælder i hele verden, og kun firmaer, der sælger adgang til modeller og har over 50 millioner dollar i omsætning, skal have en særlig aftale.
+Hy4.1 flash læser tekst og billeder og kan tage op til 1 million tokens ind. Den har 220B parametre, men bruger kun omkring 12B pr. ord, og det holder den hurtig. I en test i at bruge en computer scorer den ifølge Tencent 6,8 point mere end Hy4 flash. Ingen andre har tjekket det endnu. Tencents egne eksempler fordeler den på otte GPU'er, så det er ikke en model til en hjemme-pc. Licensen gælder i hele verden, og kun firmaer, der sælger adgang til modeller og har over 50 millioner dollar i omsætning, skal have en særlig aftale.
 
 #### <span>2 af 2</span> Neutrino-2: en ræsonnerende model på en bærbar uden blæser
-Fermion Research har komprimeret Inkling-2-Mini fra Thinking Machines til en fil på 4,8 GB, fire gange mindre end den officielle udgave. I firmaets egne test beholder den 98,8 % af originalens gennemsnitlige score og kører på en MacBook Air med 16 GB. Den sværeste naturvidenskabelige test falder mere, fra 85,61 % til 78,79 %. Den kræver Fermions egen software, og større firmaer skal betale.
+Fermion Research har komprimeret Inkling-2-Mini fra Thinking Machines til en fil på 4,8 GB, fire gange mindre end den officielle udgave. I firmaets egne test beholder den 98,8 % af den officielle udgaves gennemsnitlige score og kører på en MacBook Air med 16 GB. Den sværeste naturvidenskabelige test falder mere, fra 85,61 % til 78,79 %. Fermion anbefaler sin egen software til at køre den, og større firmaer skal betale.
 
 <div class="why"><b>Derfor er det vigtigt</b><p>Virksomheder får en stor åben agentmodel, de kan køre på deres egne servere. I den anden ende kører en stærk ræsonnerende model nu på en almindelig bærbar, hvis producentens egne tal holder.</p></div>
 
