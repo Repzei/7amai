@@ -1,0 +1,68 @@
+{%- comment -%} Tekstudgaven af ugemailen (mail/weekly-en.txt og mail/weekly-da.txt). Samme rækkefølge som _layouts/weekly-mail.html. {%- endcomment -%}
+{%- assign lang = page.lang -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- assign wk_all = site.weekly | where: "lang", lang | sort: "date" -%}
+{%- assign issue = wk_all | last -%}
+{%- if issue -%}
+{%- assign issue_url = issue.url | absolute_url -%}
+{%- include weekly-alt.html d=issue.date lang=lang -%}
+{%- assign other_url = wk_alt | default: site.data.i18n[wa_lang].weekly_url | absolute_url -%}
+{{ t.weekly_name }} · {% include date.html d=issue.from short=true %} {{ t.weekly_to }} {% include date.html d=issue.to %}
+{{ t.weekly_disclosure }}
+{{ t.method_label }}: {{ t.how_url | absolute_url }}?ref=mail
+
+{{ issue.title }}
+{%- for wk in issue.stories limit: 5 %}
+
+
+{% include weekly-story.html date=wk.date anchor=wk.anchor title=wk.title only=wk.only need_src=true %}
+{%- assign story_url = ws_path | absolute_url | append: '?ref=mail#' | append: ws_anchor -%}
+{{ forloop.index }}. {{ ws_title | strip_html | replace: '&amp;', '&' | replace: '&quot;', '"' | replace: '&#39;', "'" | replace: '&lt;', '<' | replace: '&gt;', '>' }}
+{%- if wk.days %}
+  {%- for day in wk.days %}
+{% include weekly-story.html date=day.date anchor=day.anchor %}{% include date.html d=day.date short=true %}: {{ day.text }}
+{{ ws_path | absolute_url }}?ref=mail#{{ ws_anchor }}
+  {%- endfor %}
+{%- else %}
+{{ wk.text }}
+{%- endif %}
+{{ t.weekly_as_of }}: {{ wk.status }}
+{{ t.weekly_original }}: {{ story_url }}
+{%- endfor %}
+{%- if issue.tools.size > 0 %}
+
+
+{{ t.weekly_tools }}
+  {%- for x in issue.tools %}
+{% include weekly-story.html date=x.date anchor=x.anchor %}- {{ x.name }}: {{ x.text }}
+  {{ ws_path | absolute_url }}?ref=mail#{{ ws_anchor }}
+  {%- endfor %}
+{%- endif %}
+{%- if issue.coming.size > 0 %}
+
+
+{{ t.weekly_coming }}
+  {%- for x in issue.coming %}
+{% include weekly-story.html date=x.date anchor=x.anchor %}- {{ x.when }}: {{ x.text }}
+  {{ ws_path | absolute_url }}?ref=mail#{{ ws_anchor }}
+  {%- endfor %}
+{%- endif %}
+{%- if issue.also.size > 0 %}
+
+
+{{ t.weekly_also }}
+  {%- for x in issue.also %}
+{% include weekly-story.html date=x.date anchor=x.anchor title=x.title %}- {{ ws_title | strip_html | replace: '&amp;', '&' | replace: '&quot;', '"' | replace: '&#39;', "'" | replace: '&lt;', '<' | replace: '&gt;', '>' }}{% if x.note %} ({{ x.note }}){% endif %}
+  {{ ws_path | absolute_url }}?ref=mail#{{ ws_anchor }}
+  {%- endfor %}
+{%- endif %}
+
+
+{{ t.weekly_button }}: {{ issue_url }}?ref=mail
+
+{{ t.mail_pass_on }} {{ t.mail_pass_on_note }}
+{{ t.mail_forward }} {{ t.mail_forward_cta }}: {{ t.home | absolute_url }}?ref=forward#signup
+
+{{ t.mail_other }}: {{ other_url }}?ref=mail
+7am AI · {{ t.tagline }} · {{ t.home | absolute_url }}?ref=mail
+{%- endif -%}

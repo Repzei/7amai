@@ -1,0 +1,122 @@
+{%- comment -%}
+Ugemailen (mail/weekly-en/, mail/weekly-da/): nyeste ugeudgave på sidens sprog, samme udseende og
+metadata som den daglige mail (_layouts/email.html) og samme rækkefølge som siden (weekly.html).
+Kun tabeller og inline styles. Uden nogen ugeudgave bygges en tom side uden 7amai-date.
+{%- endcomment -%}
+{%- assign lang = page.lang -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- assign wk_all = site.weekly | where: "lang", lang | sort: "date" -%}
+{%- assign issue = wk_all | last -%}
+{%- if issue -%}
+{%- assign issue_url = issue.url | absolute_url -%}
+{%- assign home_url = t.home | absolute_url -%}
+{%- include weekly-alt.html d=issue.date lang=lang -%}
+{%- assign other_url = wk_alt | default: site.data.i18n[wa_lang].weekly_url | absolute_url -%}
+{%- capture ff %}font-family:Arial,'Helvetica Neue',Helvetica,sans-serif;{% endcapture -%}
+{%- capture src_link %}<a style="color:#1F3FBF;font-weight:700;text-decoration:none;" href={% endcapture -%}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="x-apple-disable-message-reformatting" />
+<meta name="color-scheme" content="light only" />
+<meta name="supported-color-schemes" content="light" />
+<meta name="robots" content="noindex" />
+<meta name="7amai-date" content="{{ issue.date | date: '%Y-%m-%d' }}" />
+<meta name="7amai-revision" content="{{ site.github.build_revision }}" />
+<title>{{ t.weekly_name }}: {{ issue.title | escape }}</title>
+</head>
+<body style="margin:0;padding:0;background:#FFFFFF;">
+<div style="display:none;max-height:0;overflow:hidden;">{{ issue.summary | escape }}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFFFFF;">
+<tr><td align="center" style="padding:12px 16px 28px;">
+<!--[if mso]><table role="presentation" width="600" align="center" cellpadding="0" cellspacing="0"><tr><td><![endif]-->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;{{ ff }}color:#14171A;">
+<tr><td style="padding:0 0 10px;{{ ff }}">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+    <td valign="middle"><a href="{{ home_url }}?ref=mail" style="text-decoration:none;color:#14171A;"><span style="{{ ff }}font-size:24px;line-height:1.1;font-weight:700;">7am AI</span></a></td>
+    <td align="right" valign="middle" style="{{ ff }}font-size:14px;color:#51585F;">{% include date.html d=issue.from short=true %} {{ t.weekly_to }} {% include date.html d=issue.to short=true %}</td>
+  </tr></table>
+  <p style="margin:6px 0 0;{{ ff }}font-size:13px;line-height:1.4;color:#51585F;">{{ t.weekly_disclosure }} <a href="{{ t.how_url | absolute_url }}?ref=mail" style="color:#51585F;">{{ t.method_label }}</a></p>
+  <h1 style="margin:14px 0 0;{{ ff }}font-size:26px;line-height:1.16;font-weight:700;color:#14171A;">{{ issue.title | escape }}</h1>
+</td></tr>
+{%- for wk in issue.stories limit: 5 %}
+<tr><td style="padding:0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="border-top:{% if forloop.first %}3px solid #14171A{% else %}1px solid #D9DDE2{% endif %};padding:10px 0 14px;{{ ff }}color:#14171A;">
+  {% include weekly-story.html date=wk.date anchor=wk.anchor title=wk.title only=wk.only need_src=true %}
+  {%- assign story_url = ws_path | absolute_url | append: '?ref=mail#' | append: ws_anchor -%}
+  {%- assign src_line = ws_src | replace: '<a href=', src_link | replace: '</li><li>', '<br>' | remove: '<li>' | remove: '</li>' -%}
+  {%- for w in t.source_words -%}{%- assign w_up = w | capitalize -%}{%- assign src_line = src_line | replace: w_up, w -%}{%- endfor %}
+  <p style="margin:0;{{ ff }}font-size:14px;line-height:1.4;color:#51585F;">{{ forloop.index }}. {{ t.topics[ws_topic] | default: t.topics.news }}</p>
+  <h2 style="margin:4px 0 0;{{ ff }}font-size:{% if forloop.first %}24px{% else %}20px{% endif %};line-height:1.16;font-weight:700;color:#14171A;"><a href="{{ story_url }}" style="color:#14171A;text-decoration:none;">{{ ws_title }}</a></h2>
+  {%- if src_line != '' %}
+  <p style="margin:8px 0 0;{{ ff }}font-size:14px;line-height:1.45;color:#51585F;">{{ src_line }}</p>
+  {%- endif %}
+  {%- if wk.days %}
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 0;">
+    {%- for day in wk.days %}
+    <tr><td width="112" valign="top" style="width:112px;padding:4px 8px 4px 0;{{ ff }}font-size:16px;line-height:1.45;">{% include weekly-story.html date=day.date anchor=day.anchor %}<a href="{{ ws_path | absolute_url }}?ref=mail#{{ ws_anchor }}" style="color:#14171A;font-weight:700;">{% include date.html d=day.date short=true %}</a></td><td valign="top" style="padding:4px 0;{{ ff }}font-size:16px;line-height:1.45;color:#14171A;">{{ day.text | escape }}</td></tr>
+    {%- endfor %}
+  </table>
+  {%- else %}
+  <p style="margin:8px 0 0;{{ ff }}font-size:16px;line-height:1.45;color:#14171A;">{{ wk.text | escape }}</p>
+  {%- endif %}
+  <p style="margin:8px 0 0;{{ ff }}font-size:16px;line-height:1.45;color:#14171A;"><b>{{ t.weekly_as_of }}:</b> {{ wk.status | escape }}</p>
+  <p style="margin:8px 0 0;{{ ff }}font-size:16px;line-height:1.45;"><a href="{{ story_url }}" style="color:#14171A;font-weight:700;">{{ t.weekly_original }}</a></p>
+</td></tr></table>
+</td></tr>
+{%- endfor %}
+{%- if issue.tools.size > 0 %}
+<tr><td style="padding:8px 0 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="border-top:3px solid #14171A;padding:8px 0 0;{{ ff }}">
+  <p style="margin:0 0 6px;{{ ff }}font-size:16px;line-height:1.3;font-weight:700;color:#14171A;">{{ t.weekly_tools }}</p>
+  {%- for x in issue.tools %}
+  {% include weekly-story.html date=x.date anchor=x.anchor %}
+  <p style="margin:0;padding:8px 0;border-top:1px solid #D9DDE2;{{ ff }}font-size:16px;line-height:1.45;color:#14171A;"><a href="{{ ws_path | absolute_url }}?ref=mail#{{ ws_anchor }}" style="color:#14171A;font-weight:700;">{{ x.name | escape }}</a><br>{{ x.text | escape }}</p>
+  {%- endfor %}
+</td></tr></table>
+</td></tr>
+{%- endif %}
+{%- if issue.coming.size > 0 %}
+<tr><td style="padding:14px 0 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="border-top:3px solid #14171A;padding:8px 0 0;{{ ff }}">
+  <p style="margin:0 0 6px;{{ ff }}font-size:16px;line-height:1.3;font-weight:700;color:#14171A;">{{ t.weekly_coming }}</p>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+    {%- for x in issue.coming %}
+    <tr><td width="112" valign="top" style="width:112px;padding:8px 8px 8px 0;border-top:1px solid #D9DDE2;{{ ff }}font-size:16px;line-height:1.45;">{% include weekly-story.html date=x.date anchor=x.anchor %}<a href="{{ ws_path | absolute_url }}?ref=mail#{{ ws_anchor }}" style="color:#14171A;font-weight:700;">{{ x.when | escape }}</a></td><td valign="top" style="padding:8px 0;border-top:1px solid #D9DDE2;{{ ff }}font-size:16px;line-height:1.45;color:#14171A;">{{ x.text | escape }}</td></tr>
+    {%- endfor %}
+  </table>
+</td></tr></table>
+</td></tr>
+{%- endif %}
+{%- if issue.also.size > 0 %}
+<tr><td style="padding:14px 0 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="border-top:3px solid #14171A;padding:8px 0 0;{{ ff }}">
+  <p style="margin:0 0 6px;{{ ff }}font-size:16px;line-height:1.3;font-weight:700;color:#14171A;">{{ t.weekly_also }}</p>
+  {%- for x in issue.also %}
+  {% include weekly-story.html date=x.date anchor=x.anchor title=x.title %}
+  <p style="margin:0;padding:8px 0;border-top:1px solid #D9DDE2;{{ ff }}font-size:16px;line-height:1.45;color:#14171A;"><a href="{{ ws_path | absolute_url }}?ref=mail#{{ ws_anchor }}" style="color:#14171A;font-weight:700;text-decoration:none;">{{ ws_title }}</a>{% if x.note %}<br><span style="font-size:14px;color:#51585F;">{{ x.note | escape }}</span>{% endif %}</p>
+  {%- endfor %}
+</td></tr></table>
+</td></tr>
+{%- endif %}
+<tr><td style="padding:18px 0 0;{{ ff }}">
+  <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="background:#1F3FBF;border-radius:6px;mso-padding-alt:13px 20px;"><a href="{{ issue_url }}?ref=mail" style="display:inline-block;padding:13px 20px;{{ ff }}font-size:16px;line-height:1.2;font-weight:700;color:#FFFFFF;text-decoration:none;">{{ t.weekly_button }}</a></td></tr></table>
+</td></tr>
+<tr><td style="padding:26px 0 0;{{ ff }}">
+  <p style="margin:0;padding:16px 0 0;border-top:1px solid #D9DDE2;{{ ff }}font-size:15px;line-height:1.5;color:#14171A;"><b>{{ t.mail_pass_on }}</b> <span style="color:#51585F;">{{ t.mail_pass_on_note }}</span></p>
+  <p style="margin:8px 0 0;{{ ff }}font-size:15px;line-height:1.5;color:#51585F;">{{ t.mail_forward }} <a href="{{ home_url }}?ref=forward#signup" style="color:#14171A;font-weight:700;">{{ t.mail_forward_cta }}</a></p>
+  <p style="margin:12px 0 0;{{ ff }}font-size:14px;line-height:1.5;color:#51585F;"><a href="{{ other_url }}?ref=mail" style="color:#51585F;">{{ t.mail_other }}</a> · <a href="{{ home_url }}?ref=mail" style="color:#51585F;">{{ t.mail_archive }}</a></p>
+  <p style="margin:6px 0 0;{{ ff }}font-size:14px;line-height:1.5;color:#51585F;">7am AI · {{ t.tagline }}</p>
+</td></tr>
+</table>
+<!--[if mso]></td></tr></table><![endif]-->
+</td></tr>
+</table>
+</body>
+</html>
+{%- else -%}
+<!DOCTYPE html>
+<html lang="{{ lang }}"><head><meta charset="UTF-8" /><meta name="robots" content="noindex" /><title>{{ t.weekly_name }}</title></head><body></body></html>
+{%- endif -%}

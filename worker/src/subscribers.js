@@ -29,7 +29,8 @@ const createdDay = (c) => {
 
 export async function subscriberStats(env, days) {
   if (!Array.isArray(days) || !days.length || days.length > 400 || !days.every(d => /^\d{4}-\d{2}-\d{2}$/.test(d))) throw new Error("bad days");
-  const [en, da] = await Promise.all([contactsIn(env, env.SEGMENT_EN), contactsIn(env, env.SEGMENT_DA)]);
+  const optional = (segment) => (segment ? contactsIn(env, segment) : []);
+  const [en, da, weeklyEn, weeklyDa] = await Promise.all([contactsIn(env, env.SEGMENT_EN), contactsIn(env, env.SEGMENT_DA), optional(env.SEGMENT_WEEKLY_EN), optional(env.SEGMENT_WEEKLY_DA)]);
   const count = (list) => ({ active: list.filter(c => !c.unsubscribed).length, unsubscribed: list.filter(c => c.unsubscribed).length });
   const activeDays = [...en, ...da].filter(c => !c.unsubscribed).map(createdDay);
   const week = days[Math.max(0, days.length - 7)];
@@ -41,5 +42,6 @@ export async function subscriberStats(env, days) {
     new7: activeDays.filter(d => d >= week).length,
     new30: activeDays.filter(d => d >= days[0]).length,
     cumulative: days.map(day => ({ day, total: activeDays.filter(d => d && d <= day).length })),
+    ...((env.SEGMENT_WEEKLY_EN || env.SEGMENT_WEEKLY_DA) && { weekly: { en: count(weeklyEn), da: count(weeklyDa) } }),
   };
 }

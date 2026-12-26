@@ -21,14 +21,16 @@
   {%- if is_home -%}{%- assign page_title = t.home_title | append: ' · ' | append: site.title -%}{%- assign page_desc = t.home_desc -%}{%- endif -%}
   {%- assign page_desc = page_desc | escape -%}
   {%- assign canonical = page.url | replace: 'index.html', '' | absolute_url -%}
+  {%- assign alt_url = page.other_lang_url -%}
+  {%- if page.collection == 'weekly' -%}{%- include weekly-alt.html d=page.date lang=lang -%}{%- assign alt_url = wk_alt -%}{%- endif -%}
   <title>{% if is_home %}{{ page_title }}{% elsif page.title %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
   <meta name="description" content="{{ page_desc }}" />
   <link rel="canonical" href="{{ canonical }}" />
-  {%- if page.other_lang_url %}
+  {%- if alt_url %}
   {%- assign other_lang = 'da' -%}{%- if lang == 'da' -%}{%- assign other_lang = 'en' -%}{%- endif %}
   <link rel="alternate" hreflang="{{ lang }}" href="{{ canonical }}" />
-  <link rel="alternate" hreflang="{{ other_lang }}" href="{{ page.other_lang_url | absolute_url }}" />
-  <link rel="alternate" hreflang="x-default" href="{% if lang == 'en' %}{{ canonical }}{% else %}{{ page.other_lang_url | absolute_url }}{% endif %}" />
+  <link rel="alternate" hreflang="{{ other_lang }}" href="{{ alt_url | absolute_url }}" />
+  <link rel="alternate" hreflang="x-default" href="{% if lang == 'en' %}{{ canonical }}{% else %}{{ alt_url | absolute_url }}{% endif %}" />
   {%- endif %}
   <meta property="og:site_name" content="{{ site.title }}" />
   <meta property="og:type" content="{% if page.date %}article{% else %}website{% endif %}" />
@@ -73,8 +75,8 @@
         <a class="head-link" href="{{ t.how_url | relative_url }}">{{ t.method_label }}</a>
         <button class="theme-btn" id="theme-btn" type="button" aria-label="{{ t.theme_toggle }}" title="{{ t.theme_toggle }}"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg><span>{{ t.theme_toggle }}</span></button>
       </nav>
-      {%- if page.other_lang_url %}
-      <a class="head-link" href="{{ page.other_lang_url | relative_url }}" hreflang="{% if lang == 'en' %}da{% else %}en{% endif %}">{{ t.other_lang_label }}</a>
+      {%- if alt_url %}
+      <a class="head-link" href="{{ alt_url | relative_url }}" hreflang="{% if lang == 'en' %}da{% else %}en{% endif %}">{{ t.other_lang_label }}</a>
       {%- endif %}
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>

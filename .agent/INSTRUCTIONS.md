@@ -8,12 +8,13 @@ hentet fra det voksende bibliotek på /explained/. Explained tæller ikke med i 
 Hovedudgaven er på engelsk på https://7amai.com; en dansk udgave laves ud fra den.
 Strategi og identitet: `STRATEGI.md` (læs afsnit 1 og 4, hvis du er i tvivl om tonen).
 
-Der er to kørsler hver dag, også i weekenden. Prompten siger, hvilken du er:
+Der er to kørsler hver dag, også i weekenden, og ugeudgavens udkast om lørdagen. Prompten siger, hvilken du er:
 - **UDKAST** (ca. 04:30 dansk tid, 03:30 i vintertid): research, skriv udgaven, læg den som pull
   request. Ingen udkast-mail (Jesper 15/10: han får den endelige mail kl. 6 som tilmeldt, og
   godkender kun via PR'en de dage, han er oppe).
 - **AFSENDELSE** (06:00 dansk tid): udgiv udgaven (godkendt eller ej) og send den endelige mail
-  til alle tilmeldte (engelsk og dansk segment).
+  til alle tilmeldte (engelsk og dansk segment). Om søndagen derefter også ugeudgaven.
+- **UGEUDKAST** (lørdag kl. 10 dansk tid): følg kun `.agent/WEEKLY.md`, ikke U0-U8.
 
 **Test:** står der `DATO-OVERRIDE: ÅÅÅÅ-MM-DD` i prompten, så brug den dato, spring weekend- og
 klokkeslæt-tjek over, og sæt `[TEST] ` foran alle mailemner.
@@ -444,6 +445,9 @@ bruge fallback'en: fejler broadcast, så stop og skriv fejlen.
 Lykkes den engelske afsendelse (broadcast eller fallback): tilføj `<dato>` som ny linje i
 `.agent/sent.log`, commit `Sendt <dato>`, push. Fejler den: commit ikke `sent.log`, og skriv
 fejlen i din afsluttende besked.
+
+### A4. Ugeudgaven (kun søndag)
+Følg "UGEAFSENDELSE" i `.agent/WEEKLY.md`, når A0-A3 er helt færdige. Den daglige udgave går altid forud.
 
 Afslut med én linje: udgavens URL, godkendt eller AI-mærket, og hvordan der blev sendt
 (broadcast en + da, eller fallback til redaktøren og hvorfor).

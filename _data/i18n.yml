@@ -92,6 +92,22 @@ en:
   foot_label: "More about 7am AI"
   publisher: "Published by Jesper. Contact and corrections:"
   weekdays: [Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday]
+  weekly_name: "7am AI: Weekly"
+  weekly_lead: "The week's most important AI stories from our seven issues, and where each one stands."
+  weekly_url: /weekly/
+  weekly_disclosure: "Written by AI from this week's seven issues. No new research since Saturday, and no person read it before it was sent."
+  weekly_to: "to"
+  weekly_as_of: "Status"
+  weekly_tools: "If you use"
+  weekly_coming: "Coming up"
+  weekly_also: "Also this week"
+  weekly_button: "Read the week on 7amai.com"
+  weekly_original: "Read the story"
+  weekly_all: "Weekly editions"
+  freq_label: "How often?"
+  freq_daily: "Every day"
+  freq_weekly: "Sundays only"
+  signup_note_freq: "Free. Unsubscribe with one click."
 da:
   home: /da/
   feed: /feed/da.xml
@@ -187,3 +203,19 @@ da:
   foot_label: "Mere om 7am AI"
   publisher: "Udgivet af Jesper. Kontakt og rettelser:"
   weekdays: [Søndag, Mandag, Tirsdag, Onsdag, Torsdag, Fredag, Lørdag]
+  weekly_name: "7am AI: Ugen"
+  weekly_lead: "Ugens vigtigste AI-historier fra vores syv udgaver, og hvor hver sag står."
+  weekly_url: /da/ugen/
+  weekly_disclosure: "Skrevet af AI ud fra ugens syv udgaver. Der er ikke søgt efter nyt siden lørdag, og intet menneske har læst den, før den blev sendt."
+  weekly_to: "til"
+  weekly_as_of: "Status"
+  weekly_tools: "Hvis du bruger"
+  weekly_coming: "Kommer"
+  weekly_also: "Også i ugen"
+  weekly_button: "Læs ugen på 7amai.com"
+  weekly_original: "Læs historien"
+  weekly_all: "Ugeudgaver"
+  freq_label: "Hvor ofte?"
+  freq_daily: "Hver dag"
+  freq_weekly: "Kun søndag"
+  signup_note_freq: "Gratis. Afmeld med ét klik."

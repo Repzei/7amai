@@ -4,6 +4,8 @@ lang: en
 url: https://7amai.com
 baseurl: ""
 signup_endpoint: "https://7amai-signup.jesperkhl.workers.dev"
+# Valget "hver dag / kun søndag" i tilmeldingen. Må først være true på main, når ugesegmenterne findes i worker/wrangler.toml.
+weekly_signup: true
 # Adressen til fejl og rettelser på "How we work"-siden (Cloudflare Email Routing -> Jesper).
 contact_email: "rettelser@7amai.com"
 timezone: Europe/Copenhagen
@@ -30,6 +32,10 @@ collections:
   explained:
     output: true
     permalink: /explained/:name/
+  # Ugeudgaven (søndag): _weekly/<dato>.md og _weekly/da/<dato>.md. Skal stå efter da, så udgaverne er bygget først.
+  weekly:
+    output: true
+    permalink: /weekly/:name/
 feed:
   path: feed.xml
   collections:
@@ -44,6 +50,10 @@ defaults:
     values: { layout: explained, lang: en }
   - scope: { path: "_explained/da", type: explained }
     values: { layout: explained, lang: da, permalink: "/da/explained/:name/" }
+  - scope: { path: "_weekly", type: weekly }
+    values: { layout: weekly, lang: en }
+  - scope: { path: "_weekly/da", type: weekly }
+    values: { layout: weekly, lang: da, permalink: "/da/ugen/:name/" }
 exclude:
   - README.md
   - CLAUDE.md

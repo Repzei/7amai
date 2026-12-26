@@ -1,6 +1,6 @@
 // 7am AI tilmelding: dobbelt opt-in uden database (D1 bruges kun til anonym besøgsstatistik).
 // POST /subscribe  -> sender en bekræftelsesmail med et signeret link
-// GET  /confirm    -> tjekker signaturen og tilføjer kontakten til EN- eller DA-segmentet i Resend
+// GET  /confirm    -> tjekker signaturen og lægger kontakten i præcis ét af Resends fire segmenter (dagligt/ugentligt, EN/DA)
 // Afmelding klares af Resend via {{{RESEND_UNSUBSCRIBE_URL}}} i hver udsendelse.
 // POST /hit        -> anonym besøgsstatistik i D1 "7amai-stats" (se schema.sql), læses af worker/stats
 // Cron 06:30       -> mailer redaktøren (secret ALERT_TO), hvis dagens dato mangler i .agent/sent.log
@@ -17,6 +17,10 @@ export class Stats extends WorkerEntrypoint {
 
 const MAX_AGE_SECONDS = 72 * 3600;
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[a-z]{2,}$/i;
+
+// Nøglerne er også dem, /broadcast tager imod som lang.
+const segmentsOf = (env) => ({ en: env.SEGMENT_EN, da: env.SEGMENT_DA, "weekly-en": env.SEGMENT_WEEKLY_EN, "weekly-da": env.SEGMENT_WEEKLY_DA });
+const segmentKey = (lang, weekly) => `${weekly ? "weekly-" : ""}${lang === "da" ? "da" : "en"}`;
 
 export default {
   async fetch(request, env) {
@@ -109,7 +113,8 @@ async function broadcast(request, env) {
 
   let b;
   try { b = await request.json(); } catch { return json(400, { ok: false, error: "bad_request" }); }
-  const segment = b.lang === "da" ? env.SEGMENT_DA : b.lang === "en" ? env.SEGMENT_EN : "";
+  const segments = segmentsOf(env);
+  const segment = typeof b.lang === "string" && Object.hasOwn(segments, b.lang) ? segments[b.lang] : "";
   if (!segment || !b.subject || !b.html) return json(400, { ok: false, error: "missing_fields" });
 
   // Samme udgave må aldrig gå ud to gange (fx sen afsendelse efter en kørsel, der nåede at sende, men ikke at logge).
@@ -129,7 +134,7 @@ async function broadcast(request, env) {
     try { await env.DB.prepare("DELETE FROM sends WHERE day = ? AND lang = ?").bind(day, b.lang).run(); } catch (e) { console.log("sends-spærren blev ikke fjernet", e.message); }
   };
 
-  const unsub = b.lang === "da" ? "Afmeld" : "Unsubscribe";
+  const unsub = b.lang.endsWith("da") ? "Afmeld" : "Unsubscribe";
   const footer = `<p style="font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#51585F;text-align:center;margin:16px 0;"><a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#51585F;">${unsub}</a></p>`;
   const html = b.html.includes("{{{RESEND_UNSUBSCRIBE_URL}}}") ? b.html : b.html.replace(/<\/body>/i, `${footer}</body>`);
   const text = `${b.text || ""}\n\n${unsub}: {{{RESEND_UNSUBSCRIBE_URL}}}`;
@@ -175,10 +180,12 @@ async function subscribe(request, env, url, cors) {
   const email = String(data.email || "").trim().toLowerCase();
   const lang = data.lang === "da" ? "da" : "en";
   if (email.length > 254 || !EMAIL_RE.test(email)) return json(400, { ok: false, error: "invalid_email" });
+  const weekly = data.freq === "weekly";
+  if (weekly && !segmentsOf(env)[segmentKey(lang, weekly)]) return json(503, { ok: false, error: "weekly_not_configured" });
 
-  const token = await sign({ e: email, l: lang, t: Math.floor(Date.now() / 1000) }, env.SIGNING_SECRET);
+  const token = await sign({ e: email, l: lang, t: Math.floor(Date.now() / 1000), ...(weekly && { f: "w" }) }, env.SIGNING_SECRET);
   const link = `${url.origin}/confirm?token=${encodeURIComponent(token)}`;
-  const mail = confirmationMail(lang, link, env.SITE);
+  const mail = confirmationMail(lang, link, env.SITE, weekly);
 
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -199,23 +206,32 @@ async function confirm(url, env) {
   if (!payload) return go("en", "invalid");
   if (Math.floor(Date.now() / 1000) - payload.t > MAX_AGE_SECONDS) return go(payload.l, "expired");
 
-  const segment = payload.l === "da" ? env.SEGMENT_DA : env.SEGMENT_EN;
+  const segments = segmentsOf(env);
+  const key = segmentKey(payload.l, payload.f === "w");
+  const segment = segments[key];
+  if (!segment) return go(payload.l, "error");
+
   const auth = { Authorization: `Bearer ${String(env.RESEND_API_KEY).trim()}`, "Content-Type": "application/json" };
-  const res = await fetch("https://api.resend.com/contacts", {
-    method: "POST",
-    headers: auth,
-    body: JSON.stringify({ email: payload.e, unsubscribed: false, segments: [{ id: segment }] }),
-  });
-  if (!res.ok) {
-    // Findes kontakten allerede (fx en, der har afmeldt sig og tilmelder sig igen), så slå den til igen.
-    const upd = await fetch(`https://api.resend.com/contacts/${encodeURIComponent(payload.e)}`, {
-      method: "PATCH",
-      headers: auth,
-      body: JSON.stringify({ unsubscribed: false }),
-    });
-    if (!upd.ok) return go(payload.l, "error");
+  const call = (method, path, body) => fetch(`https://api.resend.com/contacts${path}`, { method, headers: auth, body: body && JSON.stringify(body) })
+    .catch(() => ({ ok: false, status: 0 }));
+  const contact = `/${encodeURIComponent(payload.e)}`;
+
+  const res = await call("POST", "", { email: payload.e, unsubscribed: false, segments: [{ id: segment }] });
+  // Findes kontakten allerede (fx en, der har afmeldt sig og tilmelder sig igen), så slå den til igen.
+  if (!res.ok && !(await call("PATCH", contact, { unsubscribed: false })).ok) return go(payload.l, "error");
+  // En eksisterende kontakt får ikke nødvendigvis segmentet via POST. Tilføj før fjern, så en fejl aldrig efterlader læseren uden mail.
+  // Resends svar, når kontakten allerede er i segmentet, er ikke dokumenteret: slå op, før det kaldes en fejl.
+  if (!(await call("POST", `${contact}/segments/${segment}`)).ok) {
+    const list = await call("GET", `${contact}/segments`);
+    const found = list.ok ? (await list.json().catch(() => ({}))).data : [];
+    if (!Array.isArray(found) || !found.some((s) => s.id === segment)) return go(payload.l, "error");
   }
-  return go(payload.l, "");
+  for (const [other, id] of Object.entries(segments)) {
+    if (!id || id === segment) continue;
+    const del = await call("DELETE", `${contact}/segments/${id}`);
+    if (!del.ok && del.status !== 404) console.log("kontakten blev ikke fjernet fra segmentet", other, del.status);
+  }
+  return go(payload.l, payload.f === "w" ? "weekly" : "");
 }
 
 // --- signerede tokens (HMAC-SHA256), så bekræftelseslinket ikke kan forfalskes ---
@@ -244,10 +260,13 @@ async function verify(token, secret) {
 }
 
 // --- bekræftelsesmailen (Kildesporet, se DESIGN.md; mail-sikre skrifttyper) ---
-function confirmationMail(lang, link, site) {
+function confirmationMail(lang, link, site, weekly) {
   const t = lang === "da"
     ? { subject: "Bekræft din tilmelding til 7am AI", h: "Bekræft din tilmelding", p: "Tryk på knappen, så får du hver morgen før kl. 7 dagens AI-nyheder på 7 minutter, med kilden ved hver historie.", b: "Bekræft tilmelding", n: "Har du ikke bedt om det, kan du bare ignorere mailen. Linket virker i 3 døgn." }
     : { subject: "Confirm your 7am AI subscription", h: "Confirm your subscription", p: "Tap the button and you will get daily AI news before 7am every morning, in 7 minutes, every story sourced.", b: "Confirm subscription", n: "If you did not ask for this, just ignore this email. The link works for 3 days." };
+  if (weekly) t.p = lang === "da"
+    ? "Tryk på knappen, så får du hver søndag morgen før kl. 7 ugens vigtigste AI-historier fra vores syv udgaver, og hvor hver sag står."
+    : "Tap the button and every Sunday morning before 7am you will get the week's most important AI stories from our seven issues, and where each one stands.";
   const html = `<!DOCTYPE html><html><body style="margin:0;padding:0;background:#FFFFFF;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:16px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;font-family:Arial,Helvetica,sans-serif;color:#14171A;"><tr><td style="padding:0 0 10px;border-bottom:3px solid #14171A;font-size:24px;line-height:1.1;font-weight:700;">7am AI</td></tr><tr><td style="padding:20px 0;"><h1 style="font-size:24px;line-height:1.16;margin:0 0 10px;">${t.h}</h1><p style="font-size:16px;line-height:1.5;margin:0 0 20px;">${t.p}</p><a href="${link}" style="display:inline-block;background:#1F3FBF;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:16px;line-height:1.2;padding:12px 20px;border-radius:4px;">${t.b}</a><p style="font-size:14px;line-height:1.5;color:#51585F;margin:20px 0 0;">${t.n}</p></td></tr></table></td></tr></table></body></html>`;
   const text = `${t.h}\n\n${t.p}\n\n${t.b}: ${link}\n\n${t.n}`;
   return { subject: t.subject, html, text };

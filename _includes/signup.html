@@ -6,6 +6,13 @@ som #signup-links peger på). `compact=true` skjuler overskriften visuelt (bokse
 {%- assign sid = include.sid | default: 'signup' -%}
 <form class="signup{% if include.compact %} signup-compact{% endif %}" id="{{ sid }}" action="{{ site.signup_endpoint }}/subscribe" method="post" novalidate>
   <label for="{{ sid }}-email" class="signup-label">{{ t.signup_label }}</label>
+  {%- if site.weekly_signup %}
+  <fieldset class="signup-freq">
+    <legend>{{ t.freq_label }}</legend>
+    <label for="{{ sid }}-daily"><input type="radio" id="{{ sid }}-daily" name="freq" value="daily" checked /> {{ t.freq_daily }}</label>
+    <label for="{{ sid }}-weekly"><input type="radio" id="{{ sid }}-weekly" name="freq" value="weekly" /> {{ t.freq_weekly }}</label>
+  </fieldset>
+  {%- endif %}
   <div class="signup-row">
     <input id="{{ sid }}-email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="{{ t.signup_placeholder }}" />
     <button type="submit">{{ t.signup_button }}</button>
@@ -13,7 +20,7 @@ som #signup-links peger på). `compact=true` skjuler overskriften visuelt (bokse
   <!-- Honeypot: skjult for mennesker, bots udfylder det. -->
   <div class="signup-hp" aria-hidden="true"><label for="{{ sid }}-website">Website</label><input id="{{ sid }}-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
   <input type="hidden" name="lang" value="{{ include.lang }}" />
-  <p class="signup-note">{{ t.signup_note }} <a href="{{ t.privacy_url | relative_url }}">{{ t.privacy_label }}</a></p>
+  <p class="signup-note">{% if site.weekly_signup %}{{ t.signup_note_freq }}{% else %}{{ t.signup_note }}{% endif %} <a href="{{ t.privacy_url | relative_url }}">{{ t.privacy_label }}</a></p>
   <p class="signup-msg" id="{{ sid }}-msg" role="status" aria-live="polite" hidden></p>
 </form>
 <script>
@@ -26,7 +33,7 @@ som #signup-links peger på). `compact=true` skjuler overskriften visuelt (bokse
     var email = f.email.value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { show('email'); f.email.focus(); return; }
     btn.disabled = true;
-    fetch(f.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, lang: f.lang.value, website: f.website.value }) })
+    fetch(f.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, lang: f.lang.value, {% if site.weekly_signup %}freq: f.freq.value, {% endif %}website: f.website.value }) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.ok, j: j }; }); })
       .then(function (res) { if (res.ok) { show('ok'); f.reset(); } else { show(res.j && res.j.error === 'invalid_email' ? 'email' : 'err'); } })
       .catch(function () { show('err'); })

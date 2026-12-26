@@ -1,0 +1,47 @@
+{%- comment -%}
+Slår en historie fra en daglig udgave op til ugeudgaven. Kilderne skrives aldrig i _weekly; de
+kommer herfra. Parametre: date, anchor, title (erstatter overskriften), only (kun kilder, hvis link
+indeholder teksten), need_src (historien skal have kilder). Sproget er sidens (page.lang).
+Sætter: ws_title (HTML), ws_path (udgavens url), ws_anchor, ws_topic, ws_src (kilder som <li>).
+Findes historien (eller en krævet kilde) ikke, skrives mærket WEEKLY-MISSING, som fetch-mail.sh
+stopper på.
+{%- endcomment -%}
+{%- assign ws_day = include.date | date: '%Y-%m-%d' -%}
+{%- if page.lang == 'da' -%}{%- assign ws_pool = site.da -%}{%- else -%}{%- assign ws_pool = site.posts -%}{%- endif -%}
+{%- assign ws_post = nil -%}
+{%- for p in ws_pool -%}
+  {%- assign p_day = p.date | date: '%Y-%m-%d' -%}
+  {%- if p_day == ws_day -%}{%- assign ws_post = p -%}{%- endif -%}
+{%- endfor -%}
+{%- assign ws_chunk = '' -%}
+{%- if ws_post -%}
+  {%- assign ws_needle = 'id="' | append: include.anchor | append: '"' -%}
+  {%- assign ws_chunks = ws_post.content | split: '<h3' -%}
+  {%- for c in ws_chunks offset:1 -%}
+    {%- assign c_head = c | split: '</h3>' | first -%}
+    {%- if c_head contains ws_needle -%}{%- assign ws_chunk = c -%}{%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- assign ws_title = '' -%}{%- assign ws_path = '' -%}{%- assign ws_anchor = '' -%}{%- assign ws_topic = '' -%}{%- assign ws_src = '' -%}
+{%- if ws_chunk != '' -%}
+  {%- include story-parts.html chunk=ws_chunk post=ws_post -%}
+  {%- assign ws_title = title -%}
+  {%- assign ws_path = ws_post.url -%}
+  {%- assign ws_anchor = include.anchor -%}
+  {%- assign ws_topic = item.topic -%}
+  {%- assign ws_src = src_items -%}
+  {%- if include.title -%}{%- assign ws_title = include.title | escape_once -%}{%- endif -%}
+  {%- if include.only -%}
+    {%- assign ws_lis = ws_src | split: '</li>' -%}
+    {%- assign ws_src = '' -%}
+    {%- for li in ws_lis -%}
+      {%- assign ws_href = li | split: 'href="' | last | split: '"' | first -%}
+      {%- if ws_href contains include.only -%}{%- assign ws_src = ws_src | append: li | append: '</li>' -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if ws_chunk == '' -%}
+<!-- WEEKLY-MISSING {{ ws_day }} {{ include.anchor }} -->
+{%- elsif include.need_src and ws_src == '' -%}
+<!-- WEEKLY-MISSING {{ ws_day }} {{ include.anchor }} (kilder) -->
+{%- endif -%}

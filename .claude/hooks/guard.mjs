@@ -58,7 +58,7 @@ const MERGE_BLOCKED = `agenten maa ikke merge foer kl. ${SEND_TIME} dansk tid. E
 const blockIfPending = () => {
   let files
   try { files = git('diff', '--name-only', 'origin/main', 'HEAD').split('\n') } catch { return }
-  for (const f of files.map(s => s.trim()).filter(f => /^(_posts|_da)\/\d{4}-.+\.md$/.test(f))) {
+  for (const f of files.map(s => s.trim()).filter(f => /^(_posts|_da|_weekly(\/da)?)\/\d{4}-.+\.md$/.test(f))) {
     let text = ''
     try { text += fs.readFileSync(path.join(root, f), 'utf8') + '\n' } catch {}
     try { text += git('show', `HEAD:${f}`) } catch {}
@@ -96,7 +96,7 @@ if (/api\.resend\.com|workers\.dev\/broadcast/i.test(cmd) && !MAIL_SCRIPT.test(c
 // eller stier med variabler, kan ikke laeses endnu og springes over (fail-open).
 const ARG = `("[^"]*"|'[^']*'|[^\\s;&|]+)`
 const unquote = (s) => s.replace(/^["']|["']$/g, '')
-for (const m of cmd.matchAll(new RegExp(`(?:send-mail|broadcast)\\.mjs\\s+(?:(?:en|da)\\s+)?${ARG}\\s+${ARG}\\s+${ARG}`, 'g'))) {
+for (const m of cmd.matchAll(new RegExp(`(?:send-mail|broadcast)\\.mjs\\s+(?:(?:(?:weekly-)?(?:en|da))\\s+)?${ARG}\\s+${ARG}\\s+${ARG}`, 'g'))) {
   if (DASHES.test(unquote(m[1]))) block('mailemnet indeholder em dash eller en dash.')
   for (const f of [m[2], m[3]].map(unquote)) {
     let body

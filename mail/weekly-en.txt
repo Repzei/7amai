@@ -1,0 +1,5 @@
+---
+layout: weekly-mail-text
+lang: en
+sitemap: false
+---

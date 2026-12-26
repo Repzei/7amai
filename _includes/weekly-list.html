@@ -1,0 +1,10 @@
+{%- comment -%} Alle ugeudgaver, nyeste først (/weekly/ og /da/ugen/). Parameter: lang. {%- endcomment -%}
+{%- assign t = site.data.i18n[include.lang] -%}
+{%- assign weeks = site.weekly | where: "lang", include.lang | sort: "date" | reverse -%}
+<div class="page">
+<h1 class="page-h">{{ t.weekly_all }}</h1>
+<p class="issue-lead">{{ t.weekly_lead }}</p>
+<ol class="issue-list">
+{%- include issue-rows.html issues=weeks offset=0 limit=5000 %}
+</ol>
+</div>

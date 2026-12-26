@@ -8,10 +8,12 @@ sitemap: false
 ---
 <section class="intro" id="welcome">
   <h1 data-s="ok">Du er tilmeldt 7am AI.</h1>
+  <h1 data-s="weekly" hidden>Du er tilmeldt ugeudgaven.</h1>
   <h1 data-s="expired" hidden>Linket er udløbet.</h1>
   <h1 data-s="invalid" hidden>Linket virker ikke.</h1>
   <h1 data-s="error" hidden>Noget gik galt hos os.</h1>
   <p data-s="ok">Din første udgave kommer i morgen før kl. 7: dagens AI-nyheder på 7 minutter, med kilden bag hver påstand. Tilføj brief@7amai.com til dine kontakter, så den lander i indbakken.</p>
+  <p data-s="weekly" hidden>Din første ugeudgave kommer på søndag før kl. 7: ugens vigtigste AI-historier, og hvor hver sag står. Tilføj brief@7amai.com til dine kontakter, så den lander i indbakken.</p>
   <p data-s="expired" hidden>Bekræftelseslinks virker i 3 døgn. Tilmeld dig igen på forsiden, så sender vi et nyt.</p>
   <p data-s="invalid" hidden>Linket kan være blevet klippet over. Tilmeld dig igen på forsiden, så sender vi et nyt.</p>
   <p data-s="error" hidden>Prøv linket igen om et par minutter. Virker det stadig ikke, så tilmeld dig igen på forsiden.</p>
@@ -20,7 +22,7 @@ sitemap: false
 <script>
 (function () {
   var s = new URLSearchParams(location.search).get('s') || 'ok';
-  if (['ok', 'expired', 'invalid', 'error'].indexOf(s) === -1) s = 'ok';
+  if (['ok', 'weekly', 'expired', 'invalid', 'error'].indexOf(s) === -1) s = 'ok';
   document.querySelectorAll('#welcome [data-s]').forEach(function (el) { el.hidden = el.getAttribute('data-s') !== s; });
 })();
 </script>

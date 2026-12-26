@@ -3,6 +3,10 @@
 {%- if include.lang == 'da' -%}{%- assign issues = site.da | sort: "date" | reverse -%}{%- else -%}{%- assign issues = site.posts -%}{%- endif -%}
 <div class="page">
 <h1 class="page-h">{{ t.all_issues }}</h1>
+{%- assign weeks = site.weekly | where: "lang", include.lang -%}
+{%- if weeks.size > 0 %}
+<p class="seen-more"><a href="{{ t.weekly_url | relative_url }}">{{ t.weekly_all }}</a></p>
+{%- endif %}
 <ol class="issue-list">
 {%- include issue-rows.html issues=issues offset=0 limit=5000 %}
 </ol>

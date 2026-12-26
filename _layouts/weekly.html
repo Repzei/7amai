@@ -1,0 +1,74 @@
+---
+layout: default
+---
+{%- comment -%}
+Ugeudgaven (_weekly/), samme udseende som udgavesiden (Kildesporet, DESIGN.md). Overskrifter, links
+og kilder slås op i de daglige udgaver af _includes/weekly-story.html.
+{%- endcomment -%}
+{%- assign t = site.data.i18n[page.lang] -%}
+<article class="issue issue-cards">
+  <header class="ic-top">
+    <p class="issue-date wk-top"><span>{{ t.weekly_name }}</span><span>{% include date.html d=page.from short=true %} {{ t.weekly_to }} {% include date.html d=page.to %}</span></p>
+    <p class="disclosure">{{ t.weekly_disclosure }} <a href="{{ t.how_url | relative_url }}">{{ t.method_label }}</a></p>
+    <h1 class="page-h">{{ page.title | escape }}</h1>
+  </header>
+  <div class="issue-body">
+    {%- for wk in page.stories limit: 5 %}
+    <article class="ic-card ic-story{% if forloop.first %} ic-lead{% endif %}">
+      {% include weekly-story.html date=wk.date anchor=wk.anchor title=wk.title only=wk.only need_src=true %}
+      <p class="ic-head"><span>{{ forloop.index }}. {{ t.topics[ws_topic] | default: t.topics.news }}</span></p>
+      <h2 class="st-h"><a href="{{ ws_path | relative_url }}#{{ ws_anchor }}">{{ ws_title }}</a></h2>
+      {%- if ws_src != '' %}
+      <div class="src"><p class="vh">{{ t.sources_label }}</p><ul>{{ ws_src }}</ul></div>
+      {%- endif %}
+      <div class="ic-text">
+        {%- assign wk_claude = false -%}{%- if ws_title contains 'Anthropic' or ws_title contains 'Claude' -%}{%- assign wk_claude = true -%}{%- endif %}
+        {%- if wk.days %}
+        <ul class="wk-list wk-cols">
+          {%- for day in wk.days %}
+          <li>{% include weekly-story.html date=day.date anchor=day.anchor %}<a href="{{ ws_path | relative_url }}#{{ ws_anchor }}">{% include date.html d=day.date short=true %}</a><span>{{ day.text | escape }}</span></li>
+          {%- endfor %}
+        </ul>
+        {%- else %}
+        <p>{{ wk.text | escape }}</p>
+        {%- endif %}
+        <p><b>{{ t.weekly_as_of }}:</b> {{ wk.status | escape }}</p>
+        {%- if wk_claude %}
+        <p class="claude-note">{{ t.claude_note }}</p>
+        {%- endif %}
+      </div>
+    </article>
+    {%- endfor %}
+    {%- if page.tools.size > 0 %}
+    <section class="ic-ex wk-sec">
+      <h2>{{ t.weekly_tools }}</h2>
+      <ul class="wk-list">
+        {%- for x in page.tools %}
+        <li>{% include weekly-story.html date=x.date anchor=x.anchor %}<b><a href="{{ ws_path | relative_url }}#{{ ws_anchor }}">{{ x.name | escape }}</a></b><br>{{ x.text | escape }}</li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endif %}
+    {%- if page.coming.size > 0 %}
+    <section class="ic-ex wk-sec">
+      <h2>{{ t.weekly_coming }}</h2>
+      <ul class="wk-list wk-cols">
+        {%- for x in page.coming %}
+        <li>{% include weekly-story.html date=x.date anchor=x.anchor %}<a href="{{ ws_path | relative_url }}#{{ ws_anchor }}">{{ x.when | escape }}</a><span>{{ x.text | escape }}</span></li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endif %}
+    {%- if page.also.size > 0 %}
+    <section class="ic-ex wk-sec">
+      <h2>{{ t.weekly_also }}</h2>
+      <ul class="wk-list">
+        {%- for x in page.also %}
+        <li>{% include weekly-story.html date=x.date anchor=x.anchor title=x.title %}<a href="{{ ws_path | relative_url }}#{{ ws_anchor }}">{{ ws_title }}</a>{% if x.note %}<br>{{ x.note | escape }}{% endif %}</li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endif %}
+  </div>
+  <section class="issue-signup">{% include signup.html lang=page.lang %}</section>
+</article>

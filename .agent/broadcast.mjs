@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Sender dagens udgave til alle tilmeldte i et segment via workerens /broadcast (som selv
-// tilføjer Resends afmeldingslink). Brug: node .agent/broadcast.mjs <en|da> "<emne>" <mail.html> <mail.txt>
+// tilføjer Resends afmeldingslink). Brug: node .agent/broadcast.mjs <en|da|weekly-en|weekly-da> "<emne>" <mail.html> <mail.txt>
 // Agenten har ikke Resend-nøglen med fuld adgang: BROADCAST_TOKEN er en network secret for
 // workerens host, så proxyen sætter Authorization-headeren på. BROADCAST_TOKEN i miljøet bruges kun lokalt.
 // curl i stedet for fetch af samme grund som i send-mail.mjs (fetch går uden om proxyen).
@@ -14,8 +14,8 @@ import { execFileSync } from 'child_process'
 const ENDPOINT = 'https://7amai-signup.jesperkhl.workers.dev/broadcast'
 const [lang, subject, htmlPath, textPath] = process.argv.slice(2)
 
-if (!['en', 'da'].includes(lang) || !subject || !htmlPath || !textPath) {
-  console.error('Brug: node .agent/broadcast.mjs <en|da> "<emne>" <mail.html> <mail.txt>')
+if (!['en', 'da', 'weekly-en', 'weekly-da'].includes(lang) || !subject || !htmlPath || !textPath) {
+  console.error('Brug: node .agent/broadcast.mjs <en|da|weekly-en|weekly-da> "<emne>" <mail.html> <mail.txt>')
   process.exit(1)
 }
 

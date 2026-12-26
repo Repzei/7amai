@@ -242,3 +242,17 @@ hr.bonus { display: none; }
 .corr-date { font-weight: 600; }
 .corr-empty { color: var(--mist); }
 .issue-cards > .page-h, .issue-cards header .page-h { margin-top: 20px; }
+
+/* Valget dagligt eller kun søndag ved tilmelding */
+.signup-freq { display: flex; flex-wrap: wrap; column-gap: 28px; border: 0; margin: 0; padding: 0; min-width: 0; }
+.signup-freq legend { padding: 0; font-size: 17px; font-weight: 600; }
+.signup-freq label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 17px; cursor: pointer; }
+.signup-freq input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+
+/* Ugeudgaven: lister med tynde streger; .wk-cols er dato til venstre og tekst til højre */
+.wk-top > span:first-child { white-space: nowrap; }
+.wk-sec h2 { font-size: 21px; }
+.issue-body .wk-list { list-style: none; padding: 0; }
+.wk-list li { border-top: 1px solid var(--line); padding: 8px 0; }
+.wk-cols li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 12px; }
+.wk-cols a { font-weight: 600; }

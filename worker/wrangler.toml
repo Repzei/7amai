@@ -8,6 +8,9 @@ FROM = "7am AI <brief@7amai.com>"
 # Segment-ID'er fra Resend (Audience > Segments). Ikke hemmelige; sættes, når segmenterne er oprettet.
 SEGMENT_EN = "9df4ffd3-4a15-4e18-a2ec-15b3ad3ff93e"
 SEGMENT_DA = "dc0facb5-533c-4b69-babc-9e0017206d5d"
+# Ugeudgaven (kun søndag): oprettes af Jesper i Resend. Tom = ugevalget svarer weekly_not_configured.
+SEGMENT_WEEKLY_EN = ""
+SEGMENT_WEEKLY_DA = ""
 SENT_LOG = "https://raw.githubusercontent.com/Repzei/7amai/main/.agent/sent.log"
 
 # Alarm, når dagens udgave mangler (watchIssue). 06:30 dansk tid i både sommer- og vintertid.

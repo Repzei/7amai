@@ -1,0 +1,5 @@
+{%- comment -%} Sætter wk_alt: url til ugeudgaven fra samme dato på det andet sprog (tom, hvis den ikke findes). Parametre: d, lang. {%- endcomment -%}
+{%- assign wa_lang = 'da' -%}{%- if include.lang == 'da' -%}{%- assign wa_lang = 'en' -%}{%- endif -%}
+{%- capture wa_url %}{{ site.data.i18n[wa_lang].weekly_url }}{{ include.d | date: '%Y-%m-%d' }}/{% endcapture -%}
+{%- assign wa_doc = site.weekly | where: "url", wa_url | first -%}
+{%- assign wk_alt = wa_doc.url -%}
