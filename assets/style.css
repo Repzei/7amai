@@ -250,7 +250,6 @@ hr.bonus { display: none; }
 .signup-freq input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
 
 /* Ugeudgaven: lister med tynde streger; .wk-cols er dato til venstre og tekst til højre */
-.wk-top > span:first-child { white-space: nowrap; }
 .wk-sec h2 { font-size: 21px; }
 .issue-body .wk-list { list-style: none; padding: 0; }
 .wk-list li { border-top: 1px solid var(--line); padding: 8px 0; }

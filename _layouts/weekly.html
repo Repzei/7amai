@@ -8,9 +8,9 @@ og kilder slås op i de daglige udgaver af _includes/weekly-story.html.
 {%- assign t = site.data.i18n[page.lang] -%}
 <article class="issue issue-cards">
   <header class="ic-top">
-    <p class="issue-date wk-top"><span>{{ t.weekly_name }}</span><span>{% include date.html d=page.from short=true %} {{ t.weekly_to }} {% include date.html d=page.to %}</span></p>
+    <h1 class="page-h">{{ t.weekly_name }}</h1>
+    <p class="issue-date">{% include date.html d=page.from short=true %} {{ t.weekly_to }} {% include date.html d=page.to %}</p>
     <p class="disclosure">{{ t.weekly_disclosure }} <a href="{{ t.how_url | relative_url }}">{{ t.method_label }}</a></p>
-    <h1 class="page-h">{{ page.title | escape }}</h1>
   </header>
   <div class="issue-body">
     {%- for wk in page.stories limit: 5 %}

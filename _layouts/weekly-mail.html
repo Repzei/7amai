@@ -35,11 +35,10 @@ Kun tabeller og inline styles. Uden nogen ugeudgave bygges en tom side uden 7ama
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;{{ ff }}color:#14171A;">
 <tr><td style="padding:0 0 10px;{{ ff }}">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-    <td valign="middle"><a href="{{ home_url }}?ref=mail" style="text-decoration:none;color:#14171A;"><span style="{{ ff }}font-size:24px;line-height:1.1;font-weight:700;">7am AI</span></a></td>
+    <td valign="middle"><a href="{{ home_url }}?ref=mail" style="text-decoration:none;color:#14171A;"><span style="{{ ff }}font-size:24px;line-height:1.1;font-weight:700;">{{ t.weekly_name }}</span></a></td>
     <td align="right" valign="middle" style="{{ ff }}font-size:14px;color:#51585F;">{% include date.html d=issue.from short=true %} {{ t.weekly_to }} {% include date.html d=issue.to short=true %}</td>
   </tr></table>
   <p style="margin:6px 0 0;{{ ff }}font-size:13px;line-height:1.4;color:#51585F;">{{ t.weekly_disclosure }} <a href="{{ t.how_url | absolute_url }}?ref=mail" style="color:#51585F;">{{ t.method_label }}</a></p>
-  <h1 style="margin:14px 0 0;{{ ff }}font-size:26px;line-height:1.16;font-weight:700;color:#14171A;">{{ issue.title | escape }}</h1>
 </td></tr>
 {%- for wk in issue.stories limit: 5 %}
 <tr><td style="padding:0;">
