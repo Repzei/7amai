@@ -311,7 +311,7 @@ footer { margin-top:24px; }
       <div class="fd-split">
         <div class="fd-col">
           <p class="fd-title">Tilmelding (dobbelt opt-in)</p>
-          <div class="fd-node web"><span class="who">7amai.com</span><b>Formularen</b><small>Mail + sprog</small></div>
+          <div class="fd-node web"><span class="who">7amai.com</span><b>Formularen</b><small>Mail, sprog og hver dag eller kun søndag</small></div>
           <div class="fd-arrow"></div>
           <div class="fd-node cf"><span class="who">Cloudflare</span><b>/subscribe</b><small>Signeret link, 72 timer</small></div>
           <div class="fd-arrow"></div>
@@ -319,7 +319,7 @@ footer { margin-top:24px; }
           <div class="fd-arrow"><span>læseren klikker</span></div>
           <div class="fd-node cf"><span class="who">Cloudflare</span><b>/confirm</b><small>Tjekker signaturen</small></div>
           <div class="fd-arrow"></div>
-          <div class="fd-node rs"><span class="who">Resend</span><b>Segment EN eller DA</b><small>Får næste udgave kl. 6</small></div>
+          <div class="fd-node rs"><span class="who">Resend</span><b>Ét af fire segmenter</b><small>EN eller DA, dagligt eller ugentligt</small></div>
         </div>
         <div class="fd-col">
           <p class="fd-title">Anonyme tal (ingen cookies)</p>
@@ -340,7 +340,7 @@ footer { margin-top:24px; }
 
     <h2>En morgen i 7am AI</h2>
     <ol class="flow">
-      <li class="key"><div class="t">04:30</div><div class="b"><strong>Udkastet starter i skyen</strong><span>En planlagt Claude-agent (Opus 5.5) i Anthropics sky starter med repoet tjekket ud. Den læser sin vejledning (.agent/INSTRUCTIONS.md) og stilguiden. Kl. 04:30 i vintertid.</span><div class="chips"><span class="chip">Claude routine</span><span class="chip">miljø 7am-ai</span></div></div></li>
+      <li class="key"><div class="t">04:30</div><div class="b"><strong>Udkastet starter i skyen</strong><span>En planlagt Claude-agent (Opus 5.5) i Anthropics sky starter med repoet tjekket ud. Den læser sin vejledning (.agent/INSTRUCTIONS.md) og stilguiden. Kl. 03:30 i vintertid.</span><div class="chips"><span class="chip">Claude routine</span><span class="chip">miljø 7am-ai</span></div></div></li>
       <li><div class="t">05:31</div><div class="b"><strong>Fire research-specialister</strong><span>Agenten sender fire hjælpere ud samtidig: modeller og laboratorier, udviklerværktøjer, open source og lokal AI, forskning og regulering. Mindst 15 kandidater med kilder kommer tilbage og får point.</span><div class="chips"><span class="chip">WebSearch</span><span class="chip">WebFetch</span><span class="chip">SOURCES.md</span></div></div></li>
       <li><div class="t">05:40</div><div class="b"><strong>Skriver udgaven på to sprog</strong><span>Kerne på 5-7 min på engelsk og dansk: højst 5 hovedhistorier (nyheder fra samme firma samles i én), Open source og lokal AI og Paper of the day. Hver historie fortælles med "Kort fortalt", en tråd og "Derfor er det vigtigt". Øverst "Dagen på 60 sekunder", nederst dagens tre Explained-begreber.</span><div class="chips"><span class="chip">_posts</span><span class="chip">_da</span><span class="chip">_explained</span></div></div></li>
       <li><div class="t">05:45</div><div class="b"><strong>Redaktørkontrol</strong><span>Alle kilder åbnes igen, 10 kriterier tjekkes, og readability.py måler sætningslængde og skriver de ærlige læsetider (200 ord/min, rundet op). og-image.py tegner dagens delingsbillede (link-kortet på Bluesky m.fl.) med overskriften og lead-historiens nøgletal. "Shipped or not?" (_data/promises.yml) får nye daterede løfter, og åbne løfter tjekkes igen, kun mod firmaernes egne kilder. Rapporten kommer øverst i PR'en.</span><div class="chips"><span class="chip">EDITORIAL.md</span><span class="chip">readability.py</span><span class="chip">promises.yml</span></div></div></li>
@@ -350,11 +350,20 @@ footer { margin-top:24px; }
       <li><div class="t">hele dagen</div><div class="b"><strong>Læserne</strong><span>Folk læser mailen og siden. Siden sender anonyme tal (side, kilde, læsetid, scroll) til /hit, som gemmer dem i databasen D1 i EU. Det er dem, fanen "Tal" viser. Nye læsere tilmelder sig via formularen.</span><div class="chips"><span class="chip">beacon</span><span class="chip">D1</span><span class="chip">dette dashboard</span></div></div></li>
     </ol>
 
+    <h2>Ugeudgaven (7am AI: Ugen)</h2>
+    <p class="intro">Til dem, der har valgt "Kun søndag". De får ikke den daglige mail. Alt i ugeudgaven står allerede i en af ugens syv udgaver: ingen ny research og ingen nye kilder.</p>
+    <ol class="flow">
+      <li class="key"><div class="t">lør 10:00</div><div class="b"><strong>Ugeudkastet</strong><span>En Claude-agent læser ugens udgaver og vælger op til fem historier efter reglerne i WEEKLY.md. weekly-check.py stopper tal og kommende datoer, der ikke står i den oprindelige historie, og en anden agent sammenligner hver linje med originalen. Resultatet er en PR.</span><div class="chips"><span class="chip">WEEKLY.md</span><span class="chip">weekly-check.py</span><span class="chip">GitHub</span></div></div></li>
+      <li><div class="t">lørdag</div><div class="b"><strong>Valgfrit: Jesper læser</strong><span>Lukkes PR'en uden merge, springes ugeudgaven over.</span></div></li>
+      <li class="key"><div class="t">søn 06:00</div><div class="b"><strong>Afsendelsen</strong><span>Samme agent som den daglige udgave, og først når den daglige er sendt. Jekyll bygger siden (/weekly/ og /da/ugen/) og mailen. Datoen skrives i sent-weekly.log.</span><div class="chips"><span class="chip">fetch-mail.sh</span><span class="chip">broadcast.mjs</span><span class="chip">Resend</span></div></div></li>
+    </ol>
+
     <h2>Tjenesterne, og hvad de gør</h2>
     <div class="svc">
       <div class="card"><div class="role">Hjernen</div><h3>Anthropic / Claude</h3><ul>
         <li>Routine <b>udkast</b>: kl. 04:30 (03:30 i vintertid), Opus 5.5 + 4 research-hjælpere</li>
-        <li>Routine <b>afsendelse</b>: kl. 06:00, Sonnet 5.5</li>
+        <li>Routine <b>afsendelse</b>: kl. 06:00, Sonnet 5.5 (om søndagen også ugeudgaven)</li>
+        <li>Routine <b>ugeudkast</b>: lørdag kl. 10, Opus 5.5</li>
         <li>Miljø <b>7am-ai</b>: fuldt netværk, network secrets til Resend og broadcast</li>
         <li><a href="https://claude.ai/code/routines" rel="noreferrer">Routines og kørselslogs</a></li></ul></div>
       <div class="card"><div class="role">Kode, historik og hjemmeside</div><h3>GitHub</h3><ul>
@@ -370,7 +379,7 @@ footer { margin-top:24px; }
         <li>D1-database <b>7amai-stats</b> i EU: anonyme besøg</li></ul></div>
       <div class="card"><div class="role">Mailudsendelse</div><h3>Resend</h3><ul>
         <li>Domæne 7amai.com (records på send. og rsend.)</li>
-        <li>Segmenter: 7am AI EN og 7am AI DA</li>
+        <li>Fire segmenter: EN og DA, dagligt og ugentligt</li>
         <li>Broadcasts med indbygget afmelding</li>
         <li>Bekræftelsesmails ved tilmelding</li></ul></div>
       <div class="card"><div class="role">Synlighed</div><h3>Google</h3><ul>
@@ -385,10 +394,10 @@ footer { margin-top:24px; }
 
     <h2>Når nogen tilmelder sig (dobbelt opt-in)</h2>
     <ol class="steps">
-      <li>Læseren skriver sin mail i formularen på 7amai.com (engelsk eller dansk side).</li>
+      <li>Læseren skriver sin mail i formularen på 7amai.com (engelsk eller dansk side) og vælger "Hver dag" eller "Kun søndag".</li>
       <li>Tilmeldings-workeren laver et signeret link (gyldigt i 72 timer) og sender en bekræftelsesmail via Resend.</li>
-      <li>Læseren klikker på linket. Workeren tjekker signaturen og lægger kontakten i segmentet EN eller DA i Resend.</li>
-      <li>Læseren lander på velkomstsiden og får den næste udgave kl. 6. Afmelding sker med ét klik i hver mail.</li>
+      <li>Læseren klikker på linket. Workeren tjekker signaturen og lægger kontakten i det valgte segment i Resend og fjerner den fra de andre, så ingen får to mails.</li>
+      <li>Læseren lander på velkomstsiden og får den næste udgave kl. 6 (søndag, hvis de valgte ugeudgaven). Afmelding sker med ét klik i hver mail.</li>
     </ol>
 
     <h2>Hvor hemmelighederne ligger</h2>
@@ -419,7 +428,8 @@ footer { margin-top:24px; }
         <li>readability.py: korte sætninger og ærlige læsetider</li>
         <li>Kun fakta fra kilder, agenten selv har åbnet</li></ul></div>
       <div class="card"><h3>Når noget fejler</h3><ul>
-        <li>Udgaven mangler i sent.log kl. 06:30: workeren mailer Jesper (kører uden om Claude, også når ugegrænsen er brugt op)</li>
+        <li>Udgaven mangler i sent.log kl. 06:30: workeren mailer Jesper (kører uden om Claude, også når ugegrænsen er brugt op). Om søndagen tjekkes ugeudgaven også (sent-weekly.log)</li>
+        <li>Ugeudgaven fejler: den springes over, og den daglige udgave bliver ikke ramt</li>
         <li>Udkastet afbrydes i redaktørkontrollen: teksten ligger på issue-branchen uden PR, så intet sendes. Køres udkastet igen samme dag, fortsætter det fra kontrollen</li>
         <li>Mailen er ikke bygget efter 10 min: intet sendes, fejlen står i kørselsloggen</li>
         <li>Udgaven mangler, og der er plads igen samme dag: Jesper starter routinen "SEN AFSENDELSE (manuel)"</li>
@@ -534,7 +544,7 @@ footer { margin-top:24px; }
     var trend = v.prev7 ? Math.round((v.total7 - v.prev7) / v.prev7 * 100) : null;
     app.innerHTML =
       '<div class="kpis">' +
-        kpi("Tilmeldte", s.total, "EN " + s.en.active + " · DA " + s.da.active + (s.en.unsubscribed + s.da.unsubscribed ? " · afmeldt " + (s.en.unsubscribed + s.da.unsubscribed) : "")) +
+        kpi("Tilmeldte", s.total, "EN " + s.en.active + " · DA " + s.da.active + (s.en.unsubscribed + s.da.unsubscribed ? " · afmeldt " + (s.en.unsubscribed + s.da.unsubscribed) : "") + (s.weekly ? " · kun søndag: " + (s.weekly.en.active + s.weekly.da.active) : "")) +
         kpi("Nye tilmeldte", "+" + s.new7, "seneste 7 dage · +" + s.new30 + " på 30 dage") +
         kpi("Besøg", v.total7, "mindst 10 sek., seneste 7 dage" + (trend == null ? "" : " · " + (trend >= 0 ? "+" : "") + trend + " % mod ugen før")) +
         kpi("Læsetid", clock(v.medianSec), "median pr. udgavebesøg · gns. " + dur(v.avgSec)) +

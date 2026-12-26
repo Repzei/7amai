@@ -209,7 +209,9 @@ emnesider + danske søgeord, (4) "Shipped or not?", (5) mål og justér ca. 25. 
 4. "Shipped or not?" og emnesider (rykket frem fra fase 2 den 29. okt. 2026, se 7.1)
 5. Ugeudgave søndag morgen (Jesper 22/12): de vigtigste historier fra ugens 7 udgaver, ingen ny
    research. Læseren vælger dagligt eller ugentligt ved tilmelding, så ingen får dårlig
-   samvittighed over ulæste mails.
+   samvittighed over ulæste mails. Bygget 26/12 som "Historier med status": op til fem historier
+   med en linje om, hvor sagen står. Kun til dem, der vælger ugentligt. Navn: "7am AI: Weekly" /
+   "7am AI: Ugen" (Jesper 26/12).
 
 **Afsendelse kl. 6 (Jesper 22/12):** dem, der møder kl. 7, skal have den, før de tager afsted.
 Udkastet er færdigt ca. kl. 4:45 dansk tid (målt 13-22/12), så kun afsendelsen flyttes.

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-26",
   "note": "Køreplanen på dashboardet (fanen 'Sådan virker det') læses live herfra. Status: done, doing, next, later, jesper (Jespers eget trin). Opdateres sammen med 7am AI's to-do.",
   "phases": [
     {
@@ -168,7 +168,13 @@
         },
         {
           "t": "Overvågning: besked til Jesper, hvis udgaven ikke er sendt kl. 6:30",
-          "s": "next"
+          "s": "done",
+          "note": "23. nov."
+        },
+        {
+          "t": "Ugeudgave søndag: op til fem historier med status, læseren vælger hver dag eller kun søndag",
+          "s": "doing",
+          "note": "første udgave tidligst 3. jan."
         },
         {
           "t": "Beslutning: dansk udgave som indgang til de første læsere?",
