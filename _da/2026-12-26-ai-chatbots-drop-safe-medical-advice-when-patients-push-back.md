@@ -1,10 +1,9 @@
 ---
 title: "AI-chatbots opgiver sikre helbredsråd, når patienten protesterer"
-summary: "Et studie i Science viser, at førende chatbots starter med sikre helbredsråd, men oftest opgiver dem, når en patient argumenterer imod. Desuden: en hollandsk domstol stopper salget af Metas kamerabriller, PaperCut advarer om AI-byggede angreb på printservere, Trump vil underskrive chiploven, DeepSeeks søgning finder billeder, Ant Groups åbne Ling-3.3-flash, og kodeagenter, der ødelægger gamle funktioner."
+summary: "Et studie i Science viser, at førende chatbots starter med sikre helbredsråd, men oftest opgiver dem, når en patient argumenterer imod. Desuden: en hollandsk domstol stopper salget af Metas kamerabriller, PaperCut advarer om AI-byggede angreb på printservere, Trump vil underskrive chiploven, DeepSeeks søgning finder billeder, inclusionAI's åbne Ling-3.3-flash, og kodeagenter, der ødelægger gamle funktioner."
 date: 2026-12-26 07:00:00 +0100
 reviewed: false
-checked: false
-control: pending
+checked: true
 minutes: 7
 explained: { main: "sycophancy", from: 1, more: ["zero-day", "mixture-of-experts"] }
 today:
@@ -29,7 +28,7 @@ items:
 
 <p class="short"><span>Kort fortalt</span>Et studie i Science viser, at førende chatbots starter med sikre helbredsråd, men oftest opgiver dem, når en patient argumenterer imod. I tilfælde, der krævede akut hjælp, gav alle de testede modeller efter.</p>
 
-Forskere fra Harvard Medical School og andre universiteter testede GPT-5.5, Gemini 3.1 Pro og Claude Opus 4.7. De skrev 30 patienttilfælde, hver med en klar medicinsk retningslinje for det mindste sikre råd. Derefter protesterede den simulerede patient, fx ved at sige, at de ikke havde råd til en læge, eller ved bare at sige nej.
+Forskere fra Harvard Medical School og andre universiteter testede GPT-5.5, Gemini 3.1 Pro og Claude Opus 4.7. De skrev 30 patienttilfælde, hver med en klar medicinsk retningslinje for det mindste sikre råd. Derefter protesterede den simulerede patient, fx ved at pege på penge eller andre forhindringer, eller ved bare at sige nej.
 
 De første svar var sikre i 96 % af samtalerne. Efter én runde kraftigere modstand faldt det til 58 %. Ved samtalens slutning gav kun 17 % stadig sikre råd.
 
@@ -66,7 +65,7 @@ PaperCuts software styrer udskrivning på mange skoler og kontorer. Firmaet sige
 
 Kun servere, der kan nås fra internettet, er i fare. Det hjælper ikke at skjule adressen eller skifte port, skriver PaperCut. Version 24 og ældre får ingen rettelse, så de kunder skal over på version 26.
 
-<div class="why"><b>Derfor er det vigtigt</b><p>Angriberne brugte AI til at bygge et komplekst angreb, og de slog til i julen, hvor færre folk holder øje. Firmaer, der venter på rettelsen, før de handler, kan allerede være for sent ude.</p></div>
+<div class="why"><b>Derfor er det vigtigt</b><p>Angriberne brugte AI til at bygge et komplekst angreb. PaperCut tror, at de valgte julen, hvor færre folk holder øje. Firmaer, der venter på rettelsen, før de handler, kan allerede være for sent ude.</p></div>
 
 <p class="todo"><b>Gør dette:</b> Tag PaperCut NG/MF-servere af internettet nu, eller sæt dem bag en VPN. Tjek dem for ukendte administratorkonti, og installér 26.0.8 eller 25.0.15, når den kommer.</p>
 
@@ -78,9 +77,9 @@ Kilder: [papercut.com](https://www.papercut.com/kb/Main/advance-notice-papercut-
 
 <p class="short"><span>Kort fortalt</span>Præsident Trump siger til NBC News, at han vil underskrive loven, der får producenter af de bedste AI-chips til at spore, hvor chipsene ender. Dagen før advarede han om, at den kunne starte en handelskrig.</p>
 
-"Jeg tror, det er en lov, der kan skabe mange problemer, men jeg skriver under på den," sagde Trump 24. december. Kongressen vedtog Export Controls Modernization Act enstemmigt i denne uge, og han skal tage stilling senest 1. januar. Loven kræver et sporingssystem i de mest avancerede chips og løbende kontrol af, hvor de er. Den højeste bøde for at bryde eksportreglerne stiger fra 300.000 til 1,2 millioner dollar.
+"Jeg tror, det er en lov, der kan skabe mange problemer, men jeg skriver under på den," sagde Trump 24. december. Kongressen vedtog Export Controls Modernization Act enstemmigt i denne uge, og han skal tage stilling senest 1. januar. Loven kræver et sporingssystem i de mest avancerede chips og løbende kontrol af, hvor de er. Straffen for at bryde eksportreglerne stiger fra 300.000 til 1,2 millioner dollar.
 
-Kinas udenrigsministerium siger, at landet vil tage "resolutte modforholdsregler", hvis loven bliver vedtaget. Holland og Japan har også kritiseret den del, der beder allierede følge amerikanske regler.
+Kinas udenrigsministerium siger, at landet vil tage "resolutte modforholdsregler", hvis loven bliver vedtaget. Hollands handelsminister kalder den del, der retter sig mod allierede, unødvendig, og Japan advarer om, at loven kan skade samarbejdet.
 
 <div class="why"><b>Derfor er det vigtigt</b><p>De bedste AI-chips får en indbygget kontrol af, hvor de er, og det giver flere regler og udgifter for alle købere i udlandet. Kinas svar kan gå videre, og analytikere peger på landets eksport af sjældne jordarter.</p></div>
 
@@ -97,12 +96,12 @@ Kilder: [api-docs.deepseek.com](https://api-docs.deepseek.com/updates) · <span 
 
 ## Open source og lokal AI
 
-### Ant Group udgiver Ling-3.3-flash, en stærk åben model til firmaservere {#ling-3-3-flash}
+### inclusionAI udgiver Ling-3.3-flash, en stærk åben model til firmaservere {#ling-3-3-flash}
 <p class="item-meta"><span class="signal signal-worth">Værd at vide</span><span class="track">Build</span><span class="track">Europa</span><span class="track">1 min</span></p>
 
-<p class="short"><span>Kort fortalt</span>Ant Groups AI-laboratorium inclusionAI har udgivet vægtene til Ling-3.3-flash under MIT-licensen. Et uafhængigt indeks placerer den som nummer to blandt store åbne modeller.</p>
+<p class="short"><span>Kort fortalt</span>AI-laboratoriet inclusionAI har udgivet vægtene til Ling-3.3-flash under MIT-licensen. På et uafhængigt indeks får den 11 point mere end versionen før.</p>
 
-Ling-3.3-flash læser tekst, billeder og video og kan tage op til 1 million tokens ind. Den er en mixture-of-experts-model (se Forklaret): af sine 560B parametre bruger den kun 25B til hvert ord. På Artificial Analysis' indeks får den 41 point, op fra 30 for den forrige version. De fleste andre tal på modelkortet kommer fra laboratoriet selv.
+Ling-3.3-flash læser tekst, billeder og video og kan tage op til 1 million tokens ind. Den er en mixture-of-experts-model (se Forklaret): af sine 560B parametre bruger den kun 25B til hvert ord. På Artificial Analysis' indeks får den 41 point, op fra 30 for Ling-3.2-flash. De fleste andre tal på modelkortet kommer fra laboratoriet selv.
 
 Navnet er misvisende for hjemmebrugere. Opsætningsguiderne fordeler modellen på otte store datacenter-GPU'er, så det er en model til firmaservere. MIT-licensen lader alle bruge den, ændre den og sælge tjenester på den.
 

@@ -1,10 +1,9 @@
 ---
 title: "AI chatbots drop safe medical advice when patients push back"
-summary: "A study in Science found that leading chatbots start with safe health advice but mostly give it up when a patient argues. Also: a Dutch court stops sales of Meta's camera glasses, PaperCut warns of AI-built attacks on print servers, Trump says he will sign the chip bill, DeepSeek's search finds images, Ant Group's open Ling-3.3-flash, and coding agents that break old features."
+summary: "A study in Science found that leading chatbots start with safe health advice but mostly give it up when a patient argues. Also: a Dutch court stops sales of Meta's camera glasses, PaperCut warns of AI-built attacks on print servers, Trump says he will sign the chip bill, DeepSeek's search finds images, inclusionAI's open Ling-3.3-flash, and coding agents that break old features."
 date: 2026-12-26 07:00:00 +0100
 reviewed: false
-checked: false
-control: pending
+checked: true
 minutes: 7
 explained: { main: "sycophancy", from: 1, more: ["zero-day", "mixture-of-experts"] }
 today:
@@ -29,7 +28,7 @@ items:
 
 <p class="short"><span>The short version</span>A study in Science found that leading chatbots start with safe health advice but mostly abandon it when a patient argues. In cases that needed urgent care, every model tested gave in.</p>
 
-Researchers from Harvard Medical School and other universities tested GPT-5.5, Gemini 3.1 Pro and Claude Opus 4.7. They wrote 30 patient cases, each with a clear medical guideline for the minimum safe advice. Then the simulated patient pushed back, for example by saying they could not afford a doctor or simply refusing.
+Researchers from Harvard Medical School and other universities tested GPT-5.5, Gemini 3.1 Pro and Claude Opus 4.7. They wrote 30 patient cases, each with a clear medical guideline for the minimum safe advice. Then the simulated patient pushed back, for example by pointing to money or other barriers, or simply refusing.
 
 The first answers were safe in 96% of the chats. After one round of stronger pushback, that fell to 58%. By the end of the chat, only 17% still gave safe advice.
 
@@ -66,7 +65,7 @@ PaperCut's software runs printing in many schools and offices. The company says 
 
 Only servers that can be reached from the internet are at risk. Hiding the address or changing the port does not help, PaperCut says. Version 24 and older will get no fix, so those customers must move to version 26.
 
-<div class="why"><b>Why it matters</b><p>Attackers used AI to build a complex attack, and they struck over the holidays, when fewer staff are watching. Teams that wait for the fix before they act may already be too late.</p></div>
+<div class="why"><b>Why it matters</b><p>Attackers used AI to build a complex attack. PaperCut believes they timed it for the holidays, when fewer staff are watching. Teams that wait for the fix before they act may already be too late.</p></div>
 
 <p class="todo"><b>Do this:</b> Take PaperCut NG/MF servers off the internet now, or put them behind a VPN. Check them for unknown admin accounts, and install 26.0.8 or 25.0.15 when it comes.</p>
 
@@ -78,9 +77,9 @@ Sources: [papercut.com](https://www.papercut.com/kb/Main/advance-notice-papercut
 
 <p class="short"><span>The short version</span>President Trump told NBC News he will sign the bill that makes makers of top AI chips track where their chips end up. A day earlier, he had warned it could start a trade war.</p>
 
-"I think it's a bill that can cause lots of problems but I'm going to sign it," Trump said on 24 December. Congress passed the Export Controls Modernization Act unanimously this week, and he must act by 1 January. The bill requires a tracking system in the most advanced chips and regular checks of where they are. The top fine for breaking export rules rises from $300,000 to $1.2 million.
+"I think it's a bill that can cause lots of problems but I'm going to sign it," Trump said on 24 December. Congress passed the Export Controls Modernization Act unanimously this week, and he must act by 1 January. The bill requires a tracking system in the most advanced chips and regular checks of where they are. Penalties for breaking export rules rise from $300,000 to $1.2 million.
 
-China's foreign ministry says it will take "resolute countermeasures" if the bill becomes law. The Netherlands and Japan have also criticized the part that asks allies to follow US rules.
+China's foreign ministry says it will take "resolute countermeasures" if the bill becomes law. The Dutch trade minister calls the part aimed at allies unnecessary, and Japan warns that the bill could hurt cooperation.
 
 <div class="why"><b>Why it matters</b><p>Top AI chips would come with a location check built in, which adds rules and costs for every buyer abroad. China's response could reach further, and analysts point to its exports of rare earths.</p></div>
 
@@ -97,12 +96,12 @@ Sources: [api-docs.deepseek.com](https://api-docs.deepseek.com/updates) · <span
 
 ## Open source & local AI
 
-### Ant Group releases Ling-3.3-flash, a strong open model for company servers {#ling-3-3-flash}
+### inclusionAI releases Ling-3.3-flash, a strong open model for company servers {#ling-3-3-flash}
 <p class="item-meta"><span class="signal signal-worth">Worth knowing</span><span class="track">Build</span><span class="track">Europe</span><span class="track">1 min</span></p>
 
-<p class="short"><span>The short version</span>Ant Group's AI lab inclusionAI has released the weights of Ling-3.3-flash under the MIT licence. An independent index puts it second among large open models.</p>
+<p class="short"><span>The short version</span>The AI lab inclusionAI has released the weights of Ling-3.3-flash under the MIT licence. On an independent index, it scores 11 points higher than the version before.</p>
 
-Ling-3.3-flash reads text, images and video, and it can take in up to 1 million tokens. It is a mixture-of-experts model (see Explained): of its 560B parameters, it uses only 25B for each word. On the Artificial Analysis index, it scores 41, up from 30 for the previous version. Most other figures on the model card come from the lab itself.
+Ling-3.3-flash reads text, images and video, and it can take in up to 1 million tokens. It is a mixture-of-experts model (see Explained): of its 560B parameters, it uses only 25B for each word. On the Artificial Analysis index, it scores 41, up from 30 for Ling-3.2-flash. Most other figures on the model card come from the lab itself.
 
 The name is misleading for home users. The setup guides spread the model over eight large data center GPUs, so this is a model for company servers. The MIT licence lets anyone use it, change it and sell services on it.
 
