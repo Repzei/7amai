@@ -95,7 +95,7 @@ en:
   weekly_name: "7am AI: Weekly"
   weekly_lead: "The week's most important AI stories from our seven issues, and where each one stands."
   weekly_url: /weekly/
-  weekly_disclosure: "Written by AI from this week's seven issues. No new research since Saturday, and no person read it before it was sent."
+  weekly_disclosure: "Written by AI from this week's seven issues. No new research since Saturday."
   weekly_to: "to"
   weekly_as_of: "Status"
   weekly_tools: "If you use"
@@ -206,7 +206,7 @@ da:
   weekly_name: "7am AI: Ugen"
   weekly_lead: "Ugens vigtigste AI-historier fra vores syv udgaver, og hvor hver sag står."
   weekly_url: /da/ugen/
-  weekly_disclosure: "Skrevet af AI ud fra ugens syv udgaver. Der er ikke søgt efter nyt siden lørdag, og intet menneske har læst den, før den blev sendt."
+  weekly_disclosure: "Skrevet af AI ud fra ugens syv udgaver. Der er ikke søgt efter nyt siden lørdag."
   weekly_to: "til"
   weekly_as_of: "Status"
   weekly_tools: "Hvis du bruger"

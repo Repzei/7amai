@@ -7,7 +7,7 @@
 {%- assign issue_url = issue.url | absolute_url -%}
 {%- include weekly-alt.html d=issue.date lang=lang -%}
 {%- assign other_url = wk_alt | default: site.data.i18n[wa_lang].weekly_url | absolute_url -%}
-{{ t.weekly_name }} · {% include date.html d=issue.from short=true %} {{ t.weekly_to }} {% include date.html d=issue.to %}
+{{ t.weekly_name }} · {% include weekly-range.html from=issue.from to=issue.to %}
 {{ t.weekly_disclosure }}
 {{ t.method_label }}: {{ t.how_url | absolute_url }}?ref=mail
 

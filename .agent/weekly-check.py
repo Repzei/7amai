@@ -18,6 +18,10 @@ RELATIVE = {
     'en': r'\b(yesterday|today|tomorrow|this week|last week|next week|on (Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day)\b',
     'da': r'\b(i går|i dag|i morgen|i denne uge|i sidste uge|i næste uge|i (man|tirs|ons|tors|fre|lør|søn)dags)\b',
 }
+MONTHS = {
+    'en': 'january february march april may june july august september october november december'.split(),
+    'da': 'januar februar marts april maj juni juli august september oktober november december'.split(),
+}
 NUM = re.compile(r'\d[\d.,]*\d|\d')
 errors = []
 
@@ -38,6 +42,34 @@ def story(lang, day, anchor):
             if p.startswith('### ') and f'{{#{anchor}}}' in p.split('\n', 1)[0]:
                 return p
     return None
+
+
+def check_when(lang, where, when, original):
+    """Datoen skal stå i historien (eller være dagen efter en UTC-tid, omregnet til dansk) og ligge efter udsendelsen."""
+    have = set(NUM.findall(original))
+    names = MONTHS[lang]
+    m = re.search(r'(\d{1,2})\.? (' + '|'.join(names) + r')\b', when, re.I)
+    if not m:
+        return err(lang, f'{where}: "{when}" har ingen dato som "18 January" / "18. januar"')
+    day, month = int(m[1]), names.index(m[2].lower()) + 1
+    sunday = dt.date.fromisoformat(DAY)
+    try:
+        date = dt.date(sunday.year, month, day)
+        if date <= sunday:
+            date = dt.date(sunday.year + 1, month, day)
+    except ValueError:
+        return err(lang, f'{where}: "{when}" er ikke en rigtig dato')
+    if (date - sunday).days > 300:
+        err(lang, f'{where}: "{when}" er ikke efter {DAY}')
+
+    def stands(x):
+        return re.search(rf'\b{x.day}\.? {names[x.month - 1]}\b', original, re.I)
+
+    if not stands(date) and not ('UTC' in original and stands(date - dt.timedelta(1))):
+        err(lang, f'{where}: datoen "{when}" står ikke i den oprindelige historie')
+    for n in NUM.findall(when.replace(m[0], '')):
+        if n not in have:
+            err(lang, f'{where}: tallet {n} i "{when}" står ikke i den oprindelige historie')
 
 
 def check_text(lang, where, text, original):
@@ -70,9 +102,9 @@ for lang, path in FILES.items():
     sunday = dt.date.fromisoformat(DAY)
     if sunday.isoweekday() != 7 or end != str(sunday - dt.timedelta(1)) or start != str(sunday - dt.timedelta(7)):
         err(lang, f'perioden {start} til {end} er ikke de syv dage før søndag {DAY}')
-    for key in ('title', 'summary'):
-        if not d.get(key):
-            err(lang, f'{key} mangler')
+    if iso(d['date']) != DAY:
+        err(lang, f'date er {iso(d["date"])}, ikke {DAY}')
+    seen = [f'{int(start[8:])} {int(end[8:])}']
 
     def look(where, ref):
         day = iso(ref.get('date', ''))
@@ -81,6 +113,7 @@ for lang, path in FILES.items():
         src = story(lang, day, ref.get('anchor'))
         if src is None:
             err(lang, f'{where}: {day}#{ref.get("anchor")} findes ikke')
+        seen.append(src or '')
         return src or ''
 
     stories = d.get('stories') or []
@@ -117,6 +150,12 @@ for lang, path in FILES.items():
             src = look(w, r)
             for field in ('name', 'text', 'title', 'note'):
                 check_text(lang, f'{w}, {field}', r.get(field), src)
+            if key == 'coming':
+                check_when(lang, w, str(r.get('when') or ''), src)
+    for key in ('title', 'summary'):
+        if not d.get(key):
+            err(lang, f'{key} mangler')
+        check_text(lang, key, d.get(key), '\n'.join(seen))
     shape[lang] = [[(iso(x['date']), x['anchor'], len(x.get('days') or [])) for x in d.get(k) or []]
                    for k in ('stories', 'tools', 'coming', 'also')]
 

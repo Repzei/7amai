@@ -35,7 +35,8 @@ Siden og mailen bygges af Jekyll. Overskrifter og kilder hentes fra den oprindel
    danske (28/12 kl. 23 UTC er natten til 29/12).
 7. `also` ("Også i ugen"): højst fem. `note`, når overskriften uden forbehold ville love for meget.
 8. Ingen relative tider ("i går", "i denne uge", "i mandags"): de er forkerte om søndagen.
-9. Kør `python3 .agent/weekly-check.py <søndag>`, og ret, til den melder OK.
+9. Kør `/tmp/wk-venv/bin/python .agent/weekly-check.py <søndag>`, og ret, til den melder OK. Tjekket bruger PyYAML:
+   `python3 -m venv /tmp/wk-venv && /tmp/wk-venv/bin/pip install --quiet pyyaml` (kør det først).
 10. **Kontrol:** lad en separat agent (Agent-værktøjet) sammenligne hver linje med den historie, den peger
     på, og melde alt, der ikke står dér, eller hvor et forbehold er tabt. Ret. Kildelinks genåbnes ikke:
     det skete i de daglige udgaver.
@@ -47,9 +48,11 @@ Siden og mailen bygges af Jekyll. Overskrifter og kilder hentes fra den oprindel
 Kør først A0-A3 for den daglige udgave helt færdig. Fejler ugeudgaven, må det aldrig ramme den daglige.
 
 1. Kun om søndagen (`TZ=Europe/Copenhagen date +%u` er 7). Står `<dato>` i `.agent/sent-weekly.log`: stop.
-2. Find PR'en for `weekly/<dato>` (samme kald som A1). Åben: merge den (squash). Merget: fortsæt. Lukket uden
+2. Find PR'en for `weekly/<dato>` (samme kald som A1). Lukket uden
    merge eller ingen PR: spring ugeudgaven over, og skriv det i den afsluttende besked.
-3. `git checkout main && git pull`, kør `python3 .agent/weekly-check.py <dato>`. Fejler den: send intet.
+3. Kør tjekket FØR merge: åben PR på dens gren (`git fetch -q origin && git checkout -q -B weekly/<dato> origin/weekly/<dato>`),
+   merget PR på `main`. Samme venv og kommando som i punkt 9 ovenfor. Fejler det: merge og send intet.
+   Er PR'en åben, så merge den (squash). Derefter `git checkout main && git pull`.
 4. `bash .agent/fetch-mail.sh <dato> 600 weekly`. Exit 1: send intet.
 5. `node .agent/broadcast.mjs weekly-en "$(cat /tmp/weekly-subject.txt)" /tmp/weekly.html /tmp/weekly.txt`
    `node .agent/broadcast.mjs weekly-da "$(cat /tmp/weekly-subject-da.txt)" /tmp/weekly-da.html /tmp/weekly-da.txt`

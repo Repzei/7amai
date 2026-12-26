@@ -1,0 +1,9 @@
+{%- comment -%} Ugens periode: "20. til 26. december" / "Dec 20 to 26", med begge måneder, når ugen går over et månedsskifte. Parametre: from, to, short (uden år). Bruger `t`. {%- endcomment -%}
+{%- assign wr_a = include.from | date: '%Y-%m' -%}{%- assign wr_b = include.to | date: '%Y-%m' -%}
+{%- if wr_a != wr_b -%}
+  {%- include date.html d=include.from short=true %} {{ t.weekly_to }} {% include date.html d=include.to short=include.short -%}
+{%- elsif t.months -%}
+  {{- include.from | date: '%-d' }}. {{ t.weekly_to }} {% include date.html d=include.to short=include.short -%}
+{%- else -%}
+  {{- include.from | date: '%b %-d' }} {{ t.weekly_to }} {{ include.to | date: '%-d' }}{% unless include.short %}, {{ include.to | date: '%Y' }}{% endunless -%}
+{%- endif -%}

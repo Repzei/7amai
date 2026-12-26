@@ -9,7 +9,7 @@ og kilder slås op i de daglige udgaver af _includes/weekly-story.html.
 <article class="issue issue-cards">
   <header class="ic-top">
     <h1 class="page-h">{{ t.weekly_name }}</h1>
-    <p class="issue-date">{% include date.html d=page.from short=true %} {{ t.weekly_to }} {% include date.html d=page.to %}</p>
+    <p class="issue-date">{% include weekly-range.html from=page.from to=page.to %}</p>
     <p class="disclosure">{{ t.weekly_disclosure }} <a href="{{ t.how_url | relative_url }}">{{ t.method_label }}</a></p>
   </header>
   <div class="issue-body">

@@ -57,14 +57,20 @@ async function watchIssue(now, env) {
   if (!env.ALERT_TO || !env.RESEND_API_KEY) throw new Error("alarm: ALERT_TO eller RESEND_API_KEY mangler");
 
   const day = `${p.year}-${p.month}-${p.day}`;
-  let problem = "";
-  try {
-    const res = await fetch(`${env.SENT_LOG}?t=${now.getTime()}`);
-    if (!res.ok) problem = `Kunne ikke læse sent.log (HTTP ${res.status}), så det er ukendt, om udgaven ${day} er sendt.`;
-    else if (!(await res.text()).split("\n").some((line) => line.trim() === day)) problem = `Udgaven ${day} er ikke sendt: datoen manglede i sent.log kl. 06:30.`;
-  } catch (e) {
-    problem = `Kunne ikke læse sent.log (${e.message}), så det er ukendt, om udgaven ${day} er sendt.`;
-  }
+  const missing = async (log, what) => {
+    try {
+      const res = await fetch(`${log}?t=${now.getTime()}`);
+      if (!res.ok) return `Kunne ikke læse loggen (HTTP ${res.status}), så det er ukendt, om ${what} ${day} er sendt.`;
+      return (await res.text()).split("\n").some((line) => line.trim() === day) ? "" : `Ikke sendt: ${what} ${day}. Datoen manglede i loggen kl. 06:30.`;
+    } catch (e) {
+      return `Kunne ikke læse loggen (${e.message}), så det er ukendt, om ${what} ${day} er sendt.`;
+    }
+  };
+  const sunday = new Date(`${day}T12:00:00Z`).getUTCDay() === 0;
+  const problem = [
+    await missing(env.SENT_LOG, "udgaven"),
+    sunday && env.SEGMENT_WEEKLY_EN ? await missing(env.SENT_WEEKLY_LOG, "ugeudgaven") : "",
+  ].filter(Boolean).join("\n");
   if (!problem) return;
 
   const text = `${problem}\n\nKørslerne: https://claude.ai/code/routines\nUdkast og PR'er: https://github.com/Repzei/7amai/pulls\n\nTjek først, om Claude-planens ugegrænse er brugt op. Når der er plads igen samme dag: kør routinen "7am AI · udkast" (hvis der ingen PR er), og derefter "7am AI · SEN AFSENDELSE (manuel)".`;
@@ -212,8 +218,15 @@ async function confirm(url, env) {
   if (!segment) return go(payload.l, "error");
 
   const auth = { Authorization: `Bearer ${String(env.RESEND_API_KEY).trim()}`, "Content-Type": "application/json" };
-  const call = (method, path, body) => fetch(`https://api.resend.com/contacts${path}`, { method, headers: auth, body: body && JSON.stringify(body) })
-    .catch(() => ({ ok: false, status: 0 }));
+  // Resend tillader få kald i sekundet: prøv igen ved 429, 5xx og netværksfejl. Alle kaldene kan gentages uden skade.
+  const call = async (method, path, body) => {
+    for (let attempt = 1; ; attempt++) {
+      const r = await fetch(`https://api.resend.com/contacts${path}`, { method, headers: auth, body: body && JSON.stringify(body) })
+        .catch(() => ({ ok: false, status: 0 }));
+      if (attempt === 3 || (r.status !== 0 && r.status !== 429 && r.status < 500)) return r;
+      await new Promise((done) => setTimeout(done, 700 * attempt));
+    }
+  };
   const contact = `/${encodeURIComponent(payload.e)}`;
 
   const res = await call("POST", "", { email: payload.e, unsubscribed: false, segments: [{ id: segment }] });
@@ -226,11 +239,14 @@ async function confirm(url, env) {
     const found = list.ok ? (await list.json().catch(() => ({}))).data : [];
     if (!Array.isArray(found) || !found.some((s) => s.id === segment)) return go(payload.l, "error");
   }
+  let moved = true;
   for (const [other, id] of Object.entries(segments)) {
     if (!id || id === segment) continue;
     const del = await call("DELETE", `${contact}/segments/${id}`);
-    if (!del.ok && del.status !== 404) console.log("kontakten blev ikke fjernet fra segmentet", other, del.status);
+    if (!del.ok && del.status !== 404) { moved = false; console.log("kontakten blev ikke fjernet fra segmentet", other, del.status); }
   }
+  // Ellers ville læseren få begge mails. Linket kan bruges igen.
+  if (!moved) return go(payload.l, "error");
   return go(payload.l, payload.f === "w" ? "weekly" : "");
 }
 

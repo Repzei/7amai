@@ -12,6 +12,7 @@ SEGMENT_DA = "dc0facb5-533c-4b69-babc-9e0017206d5d"
 SEGMENT_WEEKLY_EN = ""
 SEGMENT_WEEKLY_DA = ""
 SENT_LOG = "https://raw.githubusercontent.com/Repzei/7amai/main/.agent/sent.log"
+SENT_WEEKLY_LOG = "https://raw.githubusercontent.com/Repzei/7amai/main/.agent/sent-weekly.log"
 
 # Alarm, når dagens udgave mangler (watchIssue). 06:30 dansk tid i både sommer- og vintertid.
 [triggers]

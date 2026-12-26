@@ -388,11 +388,11 @@ Afslut med én linje: PR-URL, titel, antal historier, kernens læsetid, dagens t
 ### A0. Skal der sendes nu?
 1. `TZ=Europe/Copenhagen date +%H` skal være `06`. Ellers stop straks uden at gøre noget
    (routinen kører både 04 og 05 UTC for at ramme kl. 6 i både sommer- og vintertid).
-2. Står `<dato>` allerede i `.agent/sent.log` på `main`: stop.
+2. Står `<dato>` allerede i `.agent/sent.log` på `main`: stop. Om søndagen: gå i stedet direkte til A4.
 
 **Sen afsendelse:** kun når prompten indeholder linjen `SEN AFSENDELSE` (Jesper starter den selv, når
 udgaven mangler). Så gælder i stedet for punkt 1: timen skal være 06 eller senere, og `<dato>` er altid
-i dag. Send aldrig en ældre udgave. Er der ingen PR for i dag, så stop. Følg derefter A1-A3 med én
+i dag. Send aldrig en ældre udgave. Er der ingen PR for i dag, så stop. Følg derefter A1-A4 med én
 forskel i A1: `reviewed: true` sættes kun, hvis `merged_at` er før kl. 06:00 dansk tid i dag. Er PR'en
 merget senere, forbliver den `false`, og du sender bare videre fra `main`. Siger `broadcast.mjs`, at
 segmentet allerede har fået udgaven, så fortsæt og log den i A3.
