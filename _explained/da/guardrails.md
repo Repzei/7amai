@@ -8,7 +8,7 @@ other_lang_url: /explained/guardrails/
 read_more:
   - { label: "NVIDIA NeMo Guardrails: oversigt (engelsk)", url: "https://docs.nvidia.com/nemo/guardrails/latest/index.html" }
 short: |
-  Guardrails er de grænser omkring en AI-model, der skal forhindre den i at gøre skade. Nogle er trænet ind i modellen, og andre er tjek, der kører før eller efter, den svarer.
+  Guardrails er de grænser omkring en AI-model, der skal forhindre den i at gøre skade. Nogle er trænet ind i modellen, og andre er tjek, der kører før eller efter den svarer.
 
   De beskytter brugerne og folk omkring dem. Men en model kan også bruge dem for hårdt, og så nægter den eller ændrer ting, den burde have ladet være.
 ---
