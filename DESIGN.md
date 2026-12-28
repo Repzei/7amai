@@ -69,7 +69,7 @@ Ingen kort og ingen piller. Kun knapper og felter har runde hjørner (4 px).
 - **Kilde:** domæne i blåt og mærket som ord ("officiel", "rapporteret", "ubekræftet"). Aldrig symboler:
   "officiel" betyder afsenderen selv, ikke at påstanden er bekræftet.
 - **Søjler:** samme længde skinne og tal i samme kolonne, ellers kan de ikke sammenlignes.
-- **Mail:** hovedhistorien først, resten som nummererede links med kilder. Kun tabeller og inline styles.
+- **Mail:** hovedhistorien først, resten som nummererede links med kilder. Overskrifterne i listen er understreget, så man kan se, at de er links (28/12). Kun tabeller og inline styles.
 
 ## Do's and Don'ts
 - Gør: brug de eksisterende streger og vægte, før du laver noget nyt.

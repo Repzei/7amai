@@ -84,7 +84,7 @@ Metadata til routinen: 7amai-date (udgavens dato) og 7amai-revision (den commit,
     {%- endcapture -%}
   {%- else -%}
     {%- capture list_line %}
-  <tr><td width="24" valign="top" style="width:24px;padding:8px 0;border-top:1px solid #D9DDE2;{{ ff }}font-size:16px;line-height:1.3;font-weight:700;color:#14171A;">{{ forloop.index }}.</td><td valign="top" style="padding:8px 0;border-top:1px solid #D9DDE2;{{ ff }}font-size:16px;line-height:1.3;"><a href="{{ story_url }}" style="color:#14171A;text-decoration:none;font-weight:700;">{{ title }}</a>{% if src_line != '' %}<br><span style="font-size:14px;line-height:1.45;color:#51585F;">{{ src_line | replace: '<br>', ', ' }}</span>{% endif %}</td></tr>
+  <tr><td width="24" valign="top" style="width:24px;padding:8px 0;border-top:1px solid #D9DDE2;{{ ff }}font-size:16px;line-height:1.3;font-weight:700;color:#14171A;">{{ forloop.index }}.</td><td valign="top" style="padding:8px 0;border-top:1px solid #D9DDE2;{{ ff }}font-size:16px;line-height:1.3;"><a href="{{ story_url }}" style="color:#14171A;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;font-weight:700;">{{ title }}</a>{% if src_line != '' %}<br><span style="font-size:14px;line-height:1.45;color:#51585F;">{{ src_line | replace: '<br>', ', ' }}</span>{% endif %}</td></tr>
     {%- endcapture -%}
     {%- assign list_html = list_html | append: list_line -%}
   {%- endif -%}
