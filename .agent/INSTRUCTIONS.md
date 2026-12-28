@@ -269,6 +269,7 @@ i front matter (slugs = filnavne i `_explained/` uden `.md`). Brug samme slugs i
   Siden viser ikke labelen "Why it matters", så afsnittet skal kunne stå alene.
 - `{#anker}` er unikt, små bogstaver, tal og bindestreger, og starter med et bogstav (`onepassword-...`, ikke `1password-...`).
 - Efter Paper of the day, kun hvis nødvendigt: `## Corrections` med hvad der var forkert, og hvor.
+  Link til historien med fuld sti (`/2026/12/28/#anker`), fordi teksten også vises på /how-we-work/.
 - Open source- og Paper-historierne har samme opbygning som hovedhistorierne (meta, short, tråd,
   why, kilde) og står i `items`. De står ikke i `today:` (kun hovedhistorierne).
 - Tone (STRATEGI 1.4): korte sætninger der hænger sammen, tal frem for adjektiver, overskriften
