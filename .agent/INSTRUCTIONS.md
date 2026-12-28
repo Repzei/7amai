@@ -58,6 +58,13 @@ Læs de 5 seneste filer i `_posts/` (og `_da/`, hvis der er færre end 5 engelsk
 hukommelse: gentag ikke en historie uden ny udvikling, og find ting, der var annonceret eller
 ventede, og tjek om de er sket. Har en tidligere udgave en faktuel fejl, skal den rettes i
 "Corrections".
+**Gentag rettelser, der kom efter mailen (løfte på /how-we-work/):** har den SENESTE udgave et afsnit
+`## Corrections`, der siger "after the email went out", har
+mail-læserne ikke set rettelsen. Så skal dagens udgave have den nederst (efter Paper of the day):
+`## Corrections {#corrections-repeat}` og på dansk `## Rettelser {#rettelser-gentaget}`. De særlige
+ankre gør, at rettelsen ikke tælles to gange på /how-we-work/. Skriv 2-3 korte sætninger: hvilken
+udgave og historie, hvad der var forkert, og hvad der er rigtigt. Gentag kun én gang (en
+`corrections-repeat` gentages ikke). Redaktørkontrollen (U6) tjekker, at den er med på begge sprog.
 
 ### U2. Research (grundig, ikke valgfri)
 Målet er at være den bedste AI-researcher, læseren kender: intet vigtigt overses, og alt er
@@ -269,7 +276,8 @@ i front matter (slugs = filnavne i `_explained/` uden `.md`). Brug samme slugs i
   Siden viser ikke labelen "Why it matters", så afsnittet skal kunne stå alene.
 - `{#anker}` er unikt, små bogstaver, tal og bindestreger, og starter med et bogstav (`onepassword-...`, ikke `1password-...`).
 - Efter Paper of the day, kun hvis nødvendigt: `## Corrections` med hvad der var forkert, og hvor.
-  Link til historien med fuld sti (`/2026/12/28/#anker`), fordi teksten også vises på /how-we-work/.
+  Link til historien med hele adressen (`https://7amai.com/2026/12/28/#anker`), fordi teksten også vises
+  i mailen og på /how-we-work/.
 - Open source- og Paper-historierne har samme opbygning som hovedhistorierne (meta, short, tråd,
   why, kilde) og står i `items`. De står ikke i `today:` (kun hovedhistorierne).
 - Tone (STRATEGI 1.4): korte sætninger der hænger sammen, tal frem for adjektiver, overskriften

@@ -121,4 +121,4 @@ Kilde: [arxiv.org](https://arxiv.org/abs/2612.40453) · <span class="tag tag-off
 
 ## Rettelser
 
-Rettet 28. december, efter at mailen var sendt. I historien om [Kinas udkast til en AI-lov](/da/2026/12/28/#china-ai-law-first-reading) stod der, at kinesiske modeller ikke får en ny lov før udgangen af 2027. Det var forkert. Kilden venter, at loven er vedtaget inden da, så den kan også komme tidligere.
+Rettet 28. december, efter at mailen var sendt. I historien om [Kinas udkast til en AI-lov](https://7amai.com/da/2026/12/28/#china-ai-law-first-reading) stod der, at kinesiske modeller ikke får en ny lov før udgangen af 2027. Det var forkert. Kilden venter, at loven er vedtaget inden da, så den kan også komme tidligere.

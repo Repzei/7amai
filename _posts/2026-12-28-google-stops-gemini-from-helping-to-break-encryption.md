@@ -121,4 +121,4 @@ Source: [arxiv.org](https://arxiv.org/abs/2612.40453) · <span class="tag tag-of
 
 ## Corrections
 
-Corrected 28 December, after the email went out. The story about [China's draft AI law](/2026/12/28/#china-ai-law-first-reading) said Chinese models face no new law before the end of 2027. That was wrong. The source expects the law to pass by then, so it can also come earlier.
+Corrected 28 December, after the email went out. The story about [China's draft AI law](https://7amai.com/2026/12/28/#china-ai-law-first-reading) said Chinese models face no new law before the end of 2027. That was wrong. The source expects the law to pass by then, so it can also come earlier.
