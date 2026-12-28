@@ -40,7 +40,7 @@ to gange. Labelen "Kort fortalt" skjules med CSS.
     <ol>
       {%- for d in page.today %}
       {%- assign ti = page.items | where: "n", forloop.index | first %}
-      <li><span class="ic-n" aria-hidden="true">{{ forloop.index }}</span><span>{% if ti.anchor %}<a href="#{{ ti.anchor }}">{{ d.t }}</a>{% else %}{{ d.t }}{% endif %}{% if d.why %} <small>{{ d.why }}</small>{% endif %}</span></li>
+      <li><span class="ic-n" aria-hidden="true">{{ forloop.index }}</span><span>{% if ti.anchor %}<a href="#{{ ti.anchor }}">{{ d.t }}</a>{% else %}{{ d.t }}{% endif %}{% if d.why %} <small>{{ t.today_for }} {{ d.why }}</small>{% endif %}</span></li>
       {%- endfor %}
     </ol>
   </section>

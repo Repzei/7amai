@@ -84,7 +84,7 @@ def label(m):
 
 def stories(core):
     """[(anker, tekst)] for hver ###-historie i kernen."""
-    parts = re.split(r'(?m)^(?=### )', core)
+    parts = re.split(r'(?m)^(?=###? )', core)
     out = []
     for part in parts:
         if not part.startswith('### '):

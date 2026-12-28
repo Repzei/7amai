@@ -50,6 +50,7 @@ en:
   legend_reported: "Reported: from a named outlet"
   legend_unconfirmed: "Unconfirmed: rumor or leak"
   today_title: "Today in 60 seconds"
+  today_for: "Matters to:"
   explained_name: "Explained"
   explained_url: /explained/
   explained_title: "Explained"
@@ -144,6 +145,7 @@ da:
   legend_reported: "Rapporteret: fra et navngivet medie"
   legend_unconfirmed: "Ubekræftet: rygte eller læk"
   today_title: "Dagen på 60 sekunder"
+  today_for: "Vigtigt for:"
   explained_name: "Forklaret"
   explained_url: /da/explained/
   explained_title: "Forklaret"

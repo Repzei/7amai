@@ -69,6 +69,8 @@ forklarer noget, eller som en opslagstavle?
    dem. Resten står i kilden, som er linket.
 7. **"Derfor er det vigtigt" siger konsekvensen.** Hvem berøres, og hvad ændrer sig for dem. 1-2
    sætninger, direkte og uden sammenligning. Gentag ikke det, historien allerede har sagt.
+   Slutningen skal følge af kilden: "vedtages inden udgangen af 2027" betyder ikke "ingen ny lov før da"
+   (fejl i udgaven 28/12). Gælder også den sidste sætning i Kort nyt.
 8. **"Prøv det" / "Gør dette" kun når der er noget at gøre** (en frist, en konkret handling, et
    værktøj der kan prøves i dag). Ellers udelades linjen helt.
 9. **Overskriften er en hel, kort sætning** med udsagnsord, højst ca. 12 ord, og den lover kun
@@ -109,7 +111,8 @@ ny. Fælles "Kort fortalt" øverst, hver del 1-2 korte afsnit, ét fælles "Derf
 
 ## Dagen på 60 sekunder (`today:` i front matter)
 Én linje pr. hovedhistorie (også samlede historier), i samme rækkefølge: `t` er nyheden i én
-sætning (højst ca. 15 ord), `why` er en kort halv sætning om, hvem det betyder noget for. Boksen
+sætning (højst ca. 15 ord), `why` er kun målgruppen ("Udviklere, der bruger Cursor."), fordi siden selv
+sætter "Vigtigt for:" / "Matters to:" foran. Skriv ikke de ord i feltet, og skriv ikke en hel sætning. Boksen
 vises kun på siden, ikke i mailen. Læseren skal kunne få hele dagen ud af boksen
 alene. Ingen nye fakta, kun det, der står i historierne.
 
@@ -173,6 +176,9 @@ Eksempel: udgaven 26. oktober 2026 (`_posts/2026-10-26-*.md` og `_da/2026-10-26-
 - Aldrig "OpenAI's AI" eller "dets AI": skriv "en OpenAI-model" eller modellens navn.
 - Oversæt meningen, ikke ordene: "orders" til en AI er "instruktioner", ikke "ordrer";
   "stopped in every attempt they saw" er "slog fejl hver gang", ikke "stoppede i hvert forsøg, de så".
+- Undgå vendinger, der lyder oversat (28/12): "en ubuden gæst" (intruder) er "uvedkommende" eller
+  "hackere"; data eller adgangskoder er "lækket", ikke "afsløret" (exposed); "kan sandsynligvis"
+  (could likely) er enten "kan" eller "vil sandsynligvis", alt efter hvad kilden siger.
 - Genitiv: apostrof kun efter forkortelse, tal eller stort bogstav (EU's, Ai2's, OpenAI's), ellers
   bare s (Googles, Coheres, Hugging Faces, Claudes). `readability.py` tjekker det.
 - Ingen "Det er som ..." (engelsk "It's like ...") i historierne ("Rytme").

@@ -74,7 +74,7 @@ Source: [cnbc.com](https://www.cnbc.com/2026/12/27/trump-chip-export-control-bil
 ### 4. China's draft AI law, with 81 articles, gets its first reading {#china-ai-law-first-reading}
 <p class="item-meta"><span class="signal signal-quick">Quick hit</span><span class="track">General</span><span class="track">½ min</span></p>
 
-China's top legislature began reviewing a draft AI law on Monday, CCTV reports. Its 81 articles cover tiered oversight, safety rules for a model's whole life and liability for firms that skip safety duties. The text is not public. NPC Observer expects it to pass by the end of 2027, so Chinese models face no new law before then.
+China's top legislature began reviewing a draft AI law on Monday, CCTV reports. Its 81 articles cover tiered oversight, safety rules for a model's whole life and liability for firms that skip safety duties. The text is not public. NPC Observer expects it to pass after three reviews, likely by the end of 2027. Nothing changes until it passes.
 
 Sources: [chinanews.com.cn](https://www.chinanews.com.cn/gn/2026/12-28/10755805.shtml) · <span class="tag tag-reported">Reported</span> · [npcobserver.com](https://npcobserver.com/2026/12/23/china-npc-ai-criminal-procedure-finance-pricing-teaher-highway-law/) · <span class="tag tag-reported">Reported</span>
 {: .sources}
@@ -118,3 +118,7 @@ With a 4-point margin, Titrate stayed within it for 91 to 97% of agents across t
 
 Source: [arxiv.org](https://arxiv.org/abs/2612.40453) · <span class="tag tag-official">Official</span>
 {: .sources}
+
+## Corrections
+
+Corrected 28 December, after the email went out. The story about [China's draft AI law](#china-ai-law-first-reading) said Chinese models face no new law before the end of 2027. That was wrong. The source expects the law to pass by then, so it can also come earlier.

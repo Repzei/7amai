@@ -74,7 +74,7 @@ Kilde: [cnbc.com](https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill
 ### 4. Kinas udkast til en AI-lov med 81 paragraffer får første behandling {#china-ai-law-first-reading}
 <p class="item-meta"><span class="signal signal-quick">Kort nyt</span><span class="track">Generelt</span><span class="track">½ min</span></p>
 
-Kinas parlament begyndte mandag at behandle et udkast til en AI-lov, skriver CCTV. De 81 paragraffer handler om tilsyn i flere niveauer, sikkerhedsregler for en models hele levetid og ansvar for firmaer, der springer sikkerhedspligter over. Teksten er ikke offentlig. NPC Observer venter, at loven vedtages inden udgangen af 2027, så kinesiske modeller får ingen ny lov før da.
+Kinas parlament begyndte mandag at behandle et udkast til en AI-lov, skriver CCTV. De 81 paragraffer handler om tilsyn i flere niveauer, sikkerhedsregler for en models hele levetid og ansvar for firmaer, der springer sikkerhedspligter over. Teksten er ikke offentlig. NPC Observer venter, at loven vedtages efter tre behandlinger, sandsynligvis inden udgangen af 2027. Intet ændrer sig, før den er vedtaget.
 
 Kilder: [chinanews.com.cn](https://www.chinanews.com.cn/gn/2026/12-28/10755805.shtml) · <span class="tag tag-reported">Rapporteret</span> · [npcobserver.com](https://npcobserver.com/2026/12/23/china-npc-ai-criminal-procedure-finance-pricing-teaher-highway-law/) · <span class="tag tag-reported">Rapporteret</span>
 {: .sources}
@@ -118,3 +118,7 @@ Med en margen på 4 point holdt Titrate sig inden for den for 91 til 97 % af age
 
 Kilde: [arxiv.org](https://arxiv.org/abs/2612.40453) · <span class="tag tag-official">Officiel</span>
 {: .sources}
+
+## Rettelser
+
+Rettet 28. december, efter at mailen var sendt. I historien om [Kinas udkast til en AI-lov](#china-ai-law-first-reading) stod der, at kinesiske modeller ikke får en ny lov før udgangen af 2027. Det var forkert. Kilden venter, at loven er vedtaget inden da, så den kan også komme tidligere.
