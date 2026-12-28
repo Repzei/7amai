@@ -93,7 +93,7 @@ Kun tabeller og inline styles. Uden nogen ugeudgave bygges en tom side uden 7ama
   <p style="margin:0 0 6px;{{ ff }}font-size:16px;line-height:1.3;font-weight:700;color:#14171A;">{{ t.weekly_also }}</p>
   {%- for x in issue.also %}
   {% include weekly-story.html date=x.date anchor=x.anchor title=x.title %}
-  <p style="margin:0;padding:8px 0;border-top:1px solid #D9DDE2;{{ ff }}font-size:16px;line-height:1.45;color:#14171A;"><a href="{{ ws_path | absolute_url }}?ref=mail#{{ ws_anchor }}" style="color:#14171A;font-weight:700;text-decoration:none;">{{ ws_title }}</a>{% if x.note %}<br><span style="font-size:14px;color:#51585F;">{{ x.note | escape }}</span>{% endif %}</p>
+  <p style="margin:0;padding:8px 0;border-top:1px solid #D9DDE2;{{ ff }}font-size:16px;line-height:1.45;color:#14171A;"><a href="{{ ws_path | absolute_url }}?ref=mail#{{ ws_anchor }}" style="color:#14171A;font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;">{{ ws_title }}</a>{% if x.note %}<br><span style="font-size:14px;color:#51585F;">{{ x.note | escape }}</span>{% endif %}</p>
   {%- endfor %}
 </td></tr></table>
 </td></tr>
