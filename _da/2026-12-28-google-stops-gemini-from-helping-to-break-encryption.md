@@ -3,8 +3,7 @@ title: "Google spærrer for Geminis hjælp til at bryde kryptering"
 summary: "Googles nyeste Gemini-modeller afviser nu forespørgsler, der kan hjælpe med at bryde udbredt kryptering, mens arbejde med at forsvare systemer stadig er tilladt. Desuden: en ubuden gæst i Mistrals Vibe-sandkasser, Trump lader chiploven træde i kraft uden sin underskrift, Kinas udkast til en AI-lov får første behandling, GitHub stopper lækkede Anthropic-nøgler, inclusionAI fletter ti modeller sammen til én, og en billigere måde at teste AI-agenter på."
 date: 2026-12-28 07:00:00 +0100
 reviewed: false
-checked: false
-control: pending
+checked: true
 minutes: 7
 explained: { main: "cryptanalysis", from: 1, more: ["post-quantum-cryptography", "least-privilege"] }
 today:
@@ -47,11 +46,11 @@ Kilder: [deepmind.google](https://deepmind.google/blog/dedicated-cryptanalysis-s
 
 <p class="short"><span>Kort fortalt</span>En ukendt part kom ind i nogle af de maskiner i skyen, hvor Mistrals agent Vibe kører kode. Kode fra GitHub, uploadede filer og adgangskoder, der lå dér, kan være blevet afsløret.</p>
 
-Mistral skrev til de berørte brugere 24. december og bekræftede indbruddet over for AFP søndag, skriver Startup Fortune. En sandkasse er den midlertidige maskine i skyen, hvor agenten arbejder for brugeren. Kun sandkasser, der blev oprettet 3. og 4. november, blev ramt. Mistral siger, at firmaet har lukket adgangen, slukket de berørte maskiner og undersøger sagen sammen med myndighederne.
+Mistral skrev til de berørte brugere 24. december og bekræftede indbruddet over for AFP søndag, skriver Startup Fortune. En sandkasse er den midlertidige maskine i skyen, hvor agenten arbejder for brugeren. Kun sandkasser, der blev oprettet 3. og 4. november, blev ramt. Mistral siger, at firmaet har lukket den stjålne adgang, slukket de berørte maskiner og undersøgt sagen sammen med myndighederne.
 
-Meget er stadig ukendt. Mistral har ikke sagt, hvor mange brugere der blev ramt, hvordan den ubudne gæst kom ind, eller hvad der blev kopieret. Firmaet kan ikke bekræfte præcis, hvilke data der lå i hver sandkasse, står der i mailen ifølge ActuIA. Mistral advarer også om, at ændringer, der er skubbet til GitHub fra en sandkasse, bliver liggende, når firmaets adgang er fjernet. Søndag stod sagen endnu ikke på Mistrals side med sikkerhedsadvarsler.
+Meget er stadig ukendt. Mistral har ikke sagt, hvor mange brugere der blev ramt, hvordan den ubudne gæst kom ind, eller hvad der blev kopieret. Firmaet kan ikke bekræfte præcis, hvilke data der lå i hver sandkasse, står der i mailen ifølge ActuIA. Ændringer, der allerede er skubbet til GitHub fra en sandkasse, bliver liggende, når adgangen er fjernet, påpeger ActuIA. Startup Fortune råder til testnøgler med få rettigheder fremover, en regel, der kaldes mindste privilegium (se Forklaret). Søndag stod sagen endnu ikke på Mistrals side med sikkerhedsadvarsler.
 
-<div class="why"><b>Derfor er det vigtigt</b><p>Der gik omkring syv uger fra indbruddet til advarslen. En kodeagent i skyen har de samme nøgler som sin udvikler. Et indbrud dér kan nå udviklerens kode og konti.</p></div>
+<div class="why"><b>Derfor er det vigtigt</b><p>Mistral har ikke sagt, hvornår firmaet opdagede indbruddet, men advarslen kom omkring syv uger efter. En kodeagent i skyen har de samme nøgler som sin udvikler, så et indbrud dér kan nå den kode og de konti.</p></div>
 
 <p class="todo"><b>Gør dette:</b> Brugte du Vibe 3. eller 4. november, så skift de nøgler og adgangskoder, du brugte dér, og tjek dine ændringer på GitHub siden 3. november.</p>
 
@@ -61,9 +60,9 @@ Kilder: [startupfortune.com](https://startupfortune.com/mistral-ai-says-an-intru
 ### 3. Trump lader chiploven træde i kraft uden sin underskrift {#chip-bill-no-signature}
 <p class="item-meta"><span class="signal signal-worth">Værd at vide</span><span class="track">Generelt</span><span class="track">1 min</span></p>
 
-<p class="short"><span>Kort fortalt</span>Trump kalder nu loven, der begrænser salget af AI-chips til Kina, dårlig og farlig, men han vil ikke stoppe den. 24. december sagde han, at han ville skrive under.</p>
+<p class="short"><span>Kort fortalt</span>Trump kalder nu loven, der begrænser salget af AI-chips til Kina, dårlig og farlig, men han vil ikke stoppe den. Han lader den blive til lov uden sin underskrift.</p>
 
-Han skrev på Truth Social, at han ikke skriver under, fordi loven gør alvorlig skade på forholdet til Kina, skriver CNBC. Et lovforslag bliver til lov, hvis præsidenten hverken skriver under eller nedlægger veto inden for 10 dage, efter at han har fået det. Denne lov forbyder salg af Nvidias avancerede Blackwell-chips til Kina. Den kræver også, at eksporterede chips kan tjekke, hvor de er, og regeringen skal give Kongressen besked, når den godkender visse chipsalg til Kina.
+Han skrev på Truth Social, at han nægter at skrive under, fordi loven gør alvorlig skade på forholdet til Kina, skriver CNBC. Et lovforslag bliver til lov, hvis præsidenten hverken skriver under eller nedlægger veto inden for 10 dage, efter at han har fået det. Denne lov forbyder salg af Nvidias avancerede Blackwell-chips til Kina. Den kræver også, at eksporterede chips kan tjekke, hvor de er, og regeringen skal give Kongressen besked, når den godkender visse chipsalg til Kina.
 
 Kinas handelsministerium har truet med modtræk. Trump sagde til Wall Street Journal, at loven sandsynligvis kan føre til en handelskrig i stor skala.
 
@@ -95,9 +94,9 @@ Kilde: [github.blog](https://blog.github.com/changelog/2026-12-26-secret-scannin
 
 <p class="short"><span>Kort fortalt</span>inclusionAI har samlet ti finjusterede udgaver af Qwen4-35B-A3B i én model uden at træne den igen. Den er gratis at bruge under Apache 2.0-licensen.</p>
 
-De ti er finjusteret af forskellige hold til hver sin slags arbejde, fx agenter eller ræsonnering. Metoden, CalibFlow, fletter dem uden ekstra omkostninger, når modellen kører, siger forfatterne. I deres egne tests steg gennemsnittet på 19 benchmarks fra 75,13 til 77,64 efter sammenfletningen. Den største fremgang var på en sikkerhedstest, SecEval, der gik fra 60,6 til 78,0. Ingen andre har tjekket tallene endnu.
+De ti er finjusteret af forskellige hold til hver sin slags arbejde, fx agenter eller ræsonnering. Metoden, CalibFlow, fletter dem uden ekstra omkostninger, når modellen kører, siger forfatterne. I deres egne tests steg gennemsnittet på 19 benchmarks fra 75,13 for grundmodellen til 77,64. Den største fremgang var på en sikkerhedstest, SecEval, der gik fra 60,6 til 78,0. Ingen andre har tjekket tallene endnu.
 
-Hele modellen fylder omkring 106 GB. En komprimeret 4-bit-udgave kan køre på ét grafikkort med 24 GB eller på en Mac, står der på modelsiden. En del af den ligger så i den almindelige hukommelse.
+Hele modellen fylder 105,9 GiB. En komprimeret 4-bit-udgave kan køre på ét grafikkort med 24 GB eller på en Mac, står der på modelsiden. En opslagstabel ligger så i den almindelige hukommelse.
 
 <div class="why"><b>Derfor er det vigtigt</b><p>Teams med modeller på egne maskiner skifter ofte mellem flere finjusterede udgaver. En samlet model kan klare flere af de opgaver med én download og én server.</p></div>
 
@@ -109,11 +108,11 @@ Kilde: [huggingface.co](https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A
 ### En ny metode måler kodeagenter med omkring en femtedel af testen {#titrate-agent-evals}
 <p class="item-meta"><span class="signal signal-worth">Værd at vide</span><span class="track">Build</span><span class="track">Generelt</span><span class="track">1 min</span></p>
 
-<p class="short"><span>Kort fortalt</span>Metoden Titrate giver en kodeagent en score på SWE-bench Verified med omkring en femtedel af opgaverne. Som regel lander scoren inden for 4 point af en fuld kørsel.</p>
+<p class="short"><span>Kort fortalt</span>Metoden Titrate giver en kodeagent en score på SWE-bench Verified med omkring en femtedel af opgaverne i gennemsnit. Som regel lander scoren inden for 4 point af en fuld kørsel.</p>
 
 Det er langsomt og dyrt at teste en agent. Én fuld kørsel af SWE-bench Verified kan tage mere end et døgns maskintid, skriver artiklen. Med Titrate vælger den, der tester, hvor tæt scoren skal være. Metoden kører så én opgave ad gangen og stopper, når skønnet er tæt nok på. Den lærer, hvornår den skal stoppe, af tidligere agenter, hvis fulde resultater er kendt.
 
-Med en margen på 4 point holdt Titrate sig inden for den for 91 til 97 % af agenterne på tværs af testene. Den stærkeste konkurrerende metode faldt helt ned til 73 %. Forfatterne arbejder på Singapore Management University, Shanghai Jiao Tong University og University of Alberta. Artiklen er ny og endnu ikke vurderet af andre forskere.
+Med en margen på 4 point holdt Titrate sig inden for den for 91 til 97 % af agenterne på tværs af testene. Den stærkeste konkurrerende metode faldt helt ned til 73 %. Forfatterne arbejder på Singapore Management University, Shanghai Jiao Tong University og University of Alberta. Artiklen kom på arXiv 24. december.
 
 <div class="why"><b>Derfor er det vigtigt</b><p>Billigere tests lader små teams og uafhængige testere selv tjekke, hvad agentfirmaerne lover. En score inden for 4 point er stadig ikke præcis, så tætte placeringer kræver stadig en fuld kørsel.</p></div>
 

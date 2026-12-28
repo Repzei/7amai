@@ -3,8 +3,7 @@ title: "Google stops Gemini from helping to break encryption"
 summary: "Google's newest Gemini models now refuse requests that would help break widely used encryption, while defensive work stays allowed. Also: an intruder in Mistral's Vibe coding sandboxes, Trump lets the chip bill become law unsigned, China's draft AI law gets its first reading, GitHub blocks leaked Anthropic tokens, inclusionAI merges ten models into one, and a cheaper way to test AI agents."
 date: 2026-12-28 07:00:00 +0100
 reviewed: false
-checked: false
-control: pending
+checked: true
 minutes: 7
 explained: { main: "cryptanalysis", from: 1, more: ["post-quantum-cryptography", "least-privilege"] }
 today:
@@ -47,11 +46,11 @@ Sources: [deepmind.google](https://deepmind.google/blog/dedicated-cryptanalysis-
 
 <p class="short"><span>The short version</span>An unknown party got into some of the cloud machines where Mistral's Vibe agent runs code. GitHub code, uploaded files and passwords left there may have been exposed.</p>
 
-Mistral emailed affected users on 24 December and confirmed the intrusion to AFP on Sunday, Startup Fortune reports. A sandbox is the temporary cloud machine where the agent works for the user. Only sandboxes created on 3 and 4 November were reached. Mistral says it revoked the access, shut down the affected machines and is investigating with the authorities.
+Mistral emailed affected users on 24 December and confirmed the intrusion to AFP on Sunday, Startup Fortune reports. A sandbox is the temporary cloud machine where the agent works for the user. Only sandboxes created on 3 and 4 November were reached. Mistral says it revoked the stolen access, shut down the affected machines and ran an investigation with the authorities.
 
-Much is still unknown. Mistral has not said how many users were hit, how the intruder got in or what was copied. "We cannot confirm precisely what data was present in each sandbox," its email says, according to ActuIA. Mistral also warns that changes pushed to GitHub from a sandbox stay there after its access is removed. As of Sunday, the incident was not on Mistral's page of security advisories.
+Much is still unknown. Mistral has not said how many users were hit, how the intruder got in or what was copied. "We cannot confirm precisely what data was present in each sandbox," its email says, according to ActuIA. Changes already pushed to GitHub from a sandbox stay there after its access is removed, ActuIA notes. Startup Fortune advises test keys with few rights in future sessions, a rule called least privilege (see Explained). As of Sunday, the incident was not on Mistral's page of security advisories.
 
-<div class="why"><b>Why it matters</b><p>About seven weeks passed between the break-in and the warning. A coding agent in the cloud holds the same keys as its developer. A break-in there can reach that developer's code and accounts.</p></div>
+<div class="why"><b>Why it matters</b><p>Mistral has not said when it found the break-in, but the warning came about seven weeks after it. A coding agent in the cloud holds the same keys as its developer, so a break-in there can reach that code and those accounts.</p></div>
 
 <p class="todo"><b>Do this:</b> If you used Vibe on 3 or 4 November, change the keys and passwords you used there, and check your GitHub changes since 3 November.</p>
 
@@ -61,9 +60,9 @@ Sources: [startupfortune.com](https://startupfortune.com/mistral-ai-says-an-intr
 ### 3. Trump will let the chip export bill become law without his signature {#chip-bill-no-signature}
 <p class="item-meta"><span class="signal signal-worth">Worth knowing</span><span class="track">General</span><span class="track">1 min</span></p>
 
-<p class="short"><span>The short version</span>Trump now calls the bill that limits AI chip sales to China "bad and dangerous", but he will not block it. On 24 December he had said he would sign it.</p>
+<p class="short"><span>The short version</span>Trump now calls the bill that limits AI chip sales to China "bad and dangerous", but he will not block it. He will let it become law without his signature.</p>
 
-He wrote on Truth Social that he will not sign it, because it "does serious damage to our relationship with China", CNBC reports. A bill becomes law if the president neither signs nor vetoes it within 10 days of receiving it. This one bans sales of Nvidia's advanced Blackwell chips to China. It also requires exported chips to carry location checks, and the government must tell Congress when it approves some chip sales to China.
+He wrote on Truth Social that he refuses to sign it, because it "does serious damage to our relationship with China", CNBC reports. A bill becomes law if the president neither signs nor vetoes it within 10 days of receiving it. This one bans sales of Nvidia's advanced Blackwell chips to China. It also requires exported chips to carry location checks, and the government must tell Congress when it approves some chip sales to China.
 
 China's Commerce Ministry has threatened to retaliate. Trump told the Wall Street Journal that the bill could "likely cause a large-scale trade war".
 
@@ -95,9 +94,9 @@ Source: [github.blog](https://blog.github.com/changelog/2026-12-26-secret-scanni
 
 <p class="short"><span>The short version</span>inclusionAI has combined ten fine-tuned versions of Qwen4-35B-A3B into one model, without retraining. It is free to use under the Apache 2.0 licence.</p>
 
-Each of the ten was tuned by different teams for its own kind of work, such as agents or reasoning. The merge method, CalibFlow, joins them at no extra cost when the model runs, the authors say. In their own tests, the average across 19 benchmarks rose from 75.13 to 77.64 after the merge. The largest gain was on a security test, SecEval, which went from 60.6 to 78.0. Nobody else has checked the numbers yet.
+Each of the ten was tuned by different teams for its own kind of work, such as agents or reasoning. The merge method, CalibFlow, joins them at no extra cost when the model runs, the authors say. In their own tests, the average across 19 benchmarks rose from 75.13 for the base model to 77.64. The largest gain was on a security test, SecEval, which went from 60.6 to 78.0. Nobody else has checked the numbers yet.
 
-The full model is about 106 GB. A compressed 4-bit version can run on one 24 GB graphics card or a Mac, the model card says. Part of it then sits in ordinary memory.
+The full model takes up 105.9 GiB. A compressed 4-bit version can run on one 24 GB graphics card or a Mac, the model card says. One lookup table then sits in ordinary memory.
 
 <div class="why"><b>Why it matters</b><p>Teams that run models on their own machines often switch between several fine-tuned versions. One merged model can cover more of those jobs with one download and one server.</p></div>
 
@@ -109,11 +108,11 @@ Source: [huggingface.co](https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-
 ### A new method scores coding agents with about a fifth of the test {#titrate-agent-evals}
 <p class="item-meta"><span class="signal signal-worth">Worth knowing</span><span class="track">Build</span><span class="track">General</span><span class="track">1 min</span></p>
 
-<p class="short"><span>The short version</span>A method called Titrate scores a coding agent on SWE-bench Verified with about a fifth of its tasks. Most of the time, the score lands within 4 points of a full run.</p>
+<p class="short"><span>The short version</span>A method called Titrate scores a coding agent on SWE-bench Verified with about a fifth of its tasks on average. Most of the time, the score lands within 4 points of a full run.</p>
 
 Testing an agent is slow and costly. One full pass over SWE-bench Verified can take more than a day of machine time, the paper notes. Titrate lets the tester choose how close the score must be. It then runs tasks one at a time and stops when the estimate is close enough. It learns when to stop from earlier agents whose full results are known.
 
-With a 4-point margin, Titrate stayed within it for 91 to 97% of agents across the benchmarks. The strongest rival method fell as low as 73%. The authors work at Singapore Management University, Shanghai Jiao Tong University and the University of Alberta. The paper is new and not yet reviewed by other researchers.
+With a 4-point margin, Titrate stayed within it for 91 to 97% of agents across the benchmarks. The strongest rival method fell as low as 73%. The authors work at Singapore Management University, Shanghai Jiao Tong University and the University of Alberta. The paper went up on arXiv on 24 December.
 
 <div class="why"><b>Why it matters</b><p>Cheaper tests let small teams and independent testers check an agent maker's claims themselves. A score within 4 points is still not exact, so close rankings still need a full run.</p></div>
 
