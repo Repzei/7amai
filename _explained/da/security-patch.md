@@ -18,7 +18,7 @@ Rettelser kommer som regel på en af to måder. Nogle kommer med en ny version a
 
 > **Tænk på det sådan her:** en rettelse er en ny lås til en dør, hvor den gamle lås er blevet dirket op. Den nye lås hjælper først, når nogen sætter den i, og indtil da ved alle, der kender til den gamle lås, hvor de skal prøve.
 
-Tiden mellem rettelsen og installationen er det farlige stykke. Når en rettelse er offentlig, kan angribere sammenligne den gamle og den nye kode og se præcis, hvad der var galt. Systemer, der ikke er opdateret, er så lettere at bryde ind i end før rettelsen kom.
+Tiden mellem rettelsen og installationen er det farlige stykke. Når en rettelse er offentlig, kan angribere sammenligne den gamle og den nye kode og se præcis, hvad der var galt. Systemer, der ikke er opdateret, kan så være lettere at bryde ind i end før rettelsen kom.
 
 Derfor tænker softwarefirmaer grundigt over, hvor ofte de udgiver. Samler man mange rettelser i én stor udgivelse, er det lettere at planlægge, men hver rettelse venter længere. Udgiver man ofte, kommer rettelserne hurtigere ud, men folk skal installere opdateringer oftere.
 

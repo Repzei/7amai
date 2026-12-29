@@ -18,7 +18,7 @@ Patches usually arrive in one of two ways. Some come inside a new version of the
 
 > **Think of it like this:** a patch is a new lock for a door whose old lock has been picked. The new lock only helps once someone fits it, and until then, everyone who heard about the picked lock knows which door to try.
 
-The time between a fix and its installation is the risky part. Once a patch is public, attackers can compare the old and new code to see exactly what was wrong. Systems that are not updated are then easier to break into than before the fix came out.
+The time between a fix and its installation is the risky part. Once a patch is public, attackers can compare the old and new code to see exactly what was wrong. Systems that are not updated can then be easier to break into than before the fix came out.
 
 That is why software makers think hard about how often to release. Collecting many fixes in one big release is easier to plan for, but each fix waits longer. Releasing often gets fixes out sooner, but people must install updates more often.
 
