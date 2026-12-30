@@ -14,12 +14,12 @@ short: |
 ---
 Distillation is a way to train an AI model by letting it learn from another model's answers, instead of only from raw data. The big model is called the teacher, and the smaller one is the student.
 
-The idea was described in 2015 by Geoffrey Hinton, Oriol Vinyals and Jeff Dean. A big model, or a group of models, is often too slow and costly to run for every user. So the knowledge is moved into a single smaller model, which is cheaper to run.
+Geoffrey Hinton, Oriol Vinyals and Jeff Dean made the idea widely known in 2015, building on earlier work. A big model, or a group of models, is often too slow and costly to run for every user. So the knowledge is moved into a single smaller model, which is cheaper to run.
 
 > **Think of it like this:** an experienced chef cooks a dish many times while an apprentice watches and tastes. The apprentice never reads the chef's notes, but learns to make something very close. It will rarely be quite as good as the original.
 
-It works because the teacher's answers carry more than right or wrong. A teacher shows which answers it finds likely and which it finds close. The student learns from those patterns, so it needs less data and less computing power.
+It works because the teacher's answers carry more than right or wrong. A teacher shows which answers it finds likely and which it finds close. The student learns from those patterns, so it needs less data and less computing power. When a lab trains its own student, it can see these likelihoods. Outsiders often see only the text, which still teaches a lot.
 
-Labs use distillation on their own models to make small, fast versions. The same method can be used against them. Anyone with access can ask a model a very large number of questions, save the answers and train a copy. That is why AI companies watch for unusual use of their services, and why some, like Google, say they take steps against distillation.
+Labs use distillation on their own models to make small, fast versions. The same method can be used against them. Anyone with access can ask a model a very large number of questions, save the answers and train a similar model. That is why AI companies watch for unusual use of their services, and why some, like Google, say they take steps against distillation.
 
-**Why it matters to you:** distillation is one reason small, cheap models keep getting better. It also explains why labs guard their models closely: a copy can be built from the answers alone.
+**Why it matters to you:** distillation is one reason small, cheap models keep getting better. It also explains why labs guard their models closely: a similar model can be built from the answers alone.
