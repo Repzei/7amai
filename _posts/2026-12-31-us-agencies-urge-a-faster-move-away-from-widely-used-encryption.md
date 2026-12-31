@@ -3,8 +3,7 @@ title: "US agencies urge a faster move away from widely used encryption"
 summary: "US security agencies named the encryption methods to replace first after AI labs found new attacks, and NIST set an end-2027 cutoff for P-256 and Ed25519. Also: new AI rules start on 1 January in Denmark, New York, Colorado and California, SpaceX reportedly trained Grok on Claude's answers, GitHub moves Copilot review billing, Alibaba's Qwen-Image-3.5, a local creative studio from Unsloth, and why one test run misjudges agent changes."
 date: 2026-12-31 07:00:00 +0100
 reviewed: false
-checked: false
-control: pending
+checked: true
 minutes: 7
 explained: { main: "elliptic-curve-cryptography", from: 1, more: ["deepfake", "distillation"] }
 today:
@@ -15,7 +14,7 @@ today:
   - { t: "Alibaba says Qwen-Image-3.5 keeps details intact over more than 100 edits.", why: "People who edit images with AI." }
 other_lang_url: /da/2026/12/31/
 items:
-  - { n: 1, anchor: "encryption-cutoff-2027", signal: big, tracks: [build, general], min: 2, source: official, number: "31 December 2027", number_label: "after this, NIST no longer allows P-256 and Ed25519 for new use", topic: security, why: "Companies that use these methods now have a fixed date, and switching encryption takes years.", do: "List where your systems use P-256, Ed25519, DSA or RSA, and plan the move to NIST's post-quantum methods." }
+  - { n: 1, anchor: "encryption-cutoff-2027", signal: big, tracks: [build, general], min: 2, source: official, number: "31 December 2027", number_label: "the last day NIST allows P-256 and Ed25519 for new use", topic: security, why: "Companies that use these methods now have a fixed date, and switching encryption is slow.", do: "List where your systems use P-256, Ed25519, DSA or RSA, and plan the move to NIST's post-quantum methods." }
   - { n: 2, anchor: "ai-rules-january-1", signal: big, tracks: [general, europe, build], min: 1.5, source: official, topic: law, why: "People get new rights against AI copies of themselves and chatbots that pass as human." }
   - { n: 3, anchor: "spacex-grok-claude", signal: worth, tracks: [general, build], min: 1.5, source: reported, topic: business, why: "Labs now police how rivals use their models, and a ban on training is hard to enforce." }
   - { n: 4, anchor: "copilot-review-billing", signal: quick, tracks: [build], min: 0.5, source: official, topic: price, why: "An organization's Copilot bill can grow without anyone changing a setting." }
@@ -26,19 +25,19 @@ items:
 
 ### 1. US agencies urge a faster move away from widely used encryption {#encryption-cutoff-2027}
 <p class="item-meta"><span class="signal signal-big">Big deal</span><span class="track">Build</span><span class="track">General</span><span class="track">2 min</span></p>
-<div class="number"><b>31 December 2027</b><span>after this, NIST no longer allows P-256 and Ed25519 for new use</span></div>
+<div class="number"><b>31 December 2027</b><span>the last day NIST allows P-256 and Ed25519 for new use</span></div>
 
 <p class="short"><span>The short version</span>US security agencies have named the encryption methods that companies should replace first, after AI labs found new attacks. NIST will stop allowing P-256 and Ed25519 for new use after 31 December 2027.</p>
 
-The NSA and other US agencies published a follow-up statement on 30 December. On 2 December they had warned that frontier AI labs had found new mathematical attacks on encryption. They did not say which methods were hit. Now they name them: DSA, old forms of Diffie-Hellman, pairing-based cryptography, and elliptic curves smaller than P-384, such as P-256 and Ed25519 (see Explained). Some must be dealt with immediately, and the rest should be replaced faster than planned.
+The NSA and other US agencies published a follow-up statement on 30 December. On 2 December they had warned that frontier AI labs had found new mathematical attacks on encryption. They did not link the findings to specific methods. Now they name the methods at risk. The list has DSA, old forms of Diffie-Hellman and pairing-based cryptography. It also has elliptic curves smaller than P-384, such as P-256 and Ed25519 (see Explained). Some must be dealt with immediately, and the rest should be replaced faster than planned.
 
 P-256 is in wide use across the web, TNW writes. The same family of methods helps protect messaging apps, browsing, some online banking and crypto payments.
 
-NIST, the US standards body, put dates on the switch the same day. After 31 December 2027, P-256 and Ed25519 may only be used to check old signatures, not to protect anything new. RSA and the larger curves follow after 2028, and every method a quantum computer could break after 2032. NIST points to attacks recently disclosed by US frontier labs.
+NIST, the US standards body, put dates on the switch the same day. After 31 December 2027, P-256 and Ed25519 may only be used to check old signatures, not to protect anything new. RSA and the larger curves are discouraged after 2028. After 2032, NIST plans to rule out methods a quantum computer could break, as a general rule. NIST points to attacks recently disclosed by US frontier labs.
 
-Neither the agencies nor the labs have described the attacks. OpenAI and Anthropic have said that their unreleased models found the weaknesses, according to TNW. Officials told CyberScoop that they had seen nothing since early December that made the situation "more dire".
+Neither the agencies nor the labs have described the attacks. OpenAI and Anthropic have said that their unreleased models found the weaknesses, according to TNW. Officials told CyberScoop that they had seen nothing since the earlier statement that made the situation "more dire".
 
-<div class="why"><b>Why it matters</b><p>Companies that rely on these methods now have a fixed date, one year away. Switching encryption is slow, so the pressure lands first on firms with old equipment and long upgrade cycles.</p></div>
+<div class="why"><b>Why it matters</b><p>Companies that rely on these methods now have a fixed date, one year away. Switching encryption is slow, so firms with old equipment have the most to do and the least time to waste.</p></div>
 
 <p class="todo"><b>Do this:</b> List where your systems use P-256, Ed25519, DSA or RSA, and plan the move to the post-quantum methods NIST approved in 2024.</p>
 
@@ -51,15 +50,15 @@ Sources: [csrc.nist.gov](https://csrc.nist.gov/projects/crypto-transitions) · <
 <p class="short"><span>The short version</span>From tomorrow, Danes can demand that deepfakes of them come down. In the US, new state rules start for the biggest model makers and for chatbots.</p>
 
 #### <span>1 of 3</span> Denmark: AI copies of a person need consent
-Denmark's new law takes effect on 1 January 2027. Sharing realistic digital imitations of a real person's face or voice without consent becomes illegal, and the same goes for artists' performances. Social media must remove unlawful imitations when someone reports them. The law is civil, not criminal, so a person can demand removal and compensation, Atak.dk writes. Satire and parody are exempt, and whoever shares a copy must prove consent.
+Denmark's new law takes effect on 1 January 2027. Sharing digital imitations of a real person's face or voice without consent becomes illegal, and the same goes for artists' performances. Social media must remove unlawful imitations when someone reports them. The law is civil, not criminal, so a person can demand removal and compensation, Atak.dk writes. Satire and parody are exempt, and whoever shares a copy must prove consent.
 
 #### <span>2 of 3</span> New York: big model makers must report incidents
-New York's RAISE Act covers developers of frontier models, those trained with the most computing power. They must report critical safety incidents within 72 hours, and within 24 hours if someone could soon be killed or badly hurt. Developers with more than $500 million in yearly revenue must also register with the state's financial regulator and publish a safety framework.
+New York's RAISE Act covers developers of frontier models, which are trained with more computing power than a fixed legal threshold. They must report critical safety incidents within 72 hours, and within 24 hours if someone could soon be killed or badly hurt. Developers with more than $500 million in yearly revenue must also register with the state's financial regulator and publish a safety framework.
 
 #### <span>3 of 3</span> Colorado and California: chatbots must say they are AI
-Colorado's chatbot law makes operators tell users they are talking to AI. They must also estimate users' age, protect minors, and follow a plan when someone mentions self-harm. California makes large companies' customer service bots say they are not human and offer a person on request. A violation in Colorado can cost up to $20,000, the law firm Alston & Bird writes.
+Colorado's chatbot law makes operators tell users they are talking to AI. They must also estimate users' age, protect minors, and follow a plan when someone mentions self-harm. California makes large companies' customer service bots say they are not human, and lets customers ask for a person. A violation in Colorado can cost up to $20,000, the law firm Alston & Bird writes.
 
-<div class="why"><b>Why it matters</b><p>People get new rights against AI copies of themselves and against chatbots that pass as human. Companies that serve Danes, or users in the three US states, must follow the rules from tomorrow.</p></div>
+<div class="why"><b>Why it matters</b><p>People get new rights against AI copies of themselves and against chatbots that pass as human. From tomorrow, social media must act on Danish reports, and big model makers and chatbot operators must follow the US rules.</p></div>
 
 Sources: [kum.dk](https://kum.dk/aktuelt/nyheder/lov-om-beskyttelse-af-personlige-kendetegn-er-vedtaget) · <span class="tag tag-official">Official</span> · [atak.dk](https://www.atak.dk/artikler/deepfake-loven-er-vedtaget-det-kan-du-kraeve-hvis-du-bliver-efterlignet/) · <span class="tag tag-reported">Reported</span> · [dfs.ny.gov](https://www.dfs.ny.gov/digit/Frontier-Developers) · <span class="tag tag-official">Official</span> · [leg.colorado.gov](https://leg.colorado.gov/bills/hb26-1263) · <span class="tag tag-official">Official</span> · [alston.com](https://www.alston.com/en/insights/publications/2026/12/ai-automated-decision-making-chatbot-regulations) · <span class="tag tag-reported">Reported</span>
 {: .sources}
@@ -99,13 +98,13 @@ Sources: [the-decoder.com](https://the-decoder.com/alibaba-says-qwen-image-3-5-c
 ### Unsloth's local app now makes images, video and audio on your own PC {#unsloth-creative-studio}
 <p class="item-meta"><span class="signal signal-worth">Worth knowing</span><span class="track">Build</span><span class="track">General</span><span class="track">Europe</span><span class="track">1 min</span></p>
 
-<p class="short"><span>The short version</span>Unsloth's app for running AI models on your own computer added a Creative Studio on 30 December. It makes and edits images, video, music and voices in one place.</p>
+<p class="short"><span>The short version</span>Unsloth's desktop app, which runs AI models on the user's own computer, added a Creative Studio on 30 December. It makes and edits images, video, music and voices in one place.</p>
 
 The beta release brings models such as FLUX-3 and Qwen-Image-2.1 for pictures, LTX-2.5 for video, and Kokoro for speech. Unsloth says image generation also got much faster. Krea-2-Turbo now makes a picture in about 15 seconds on a 16 GB AMD graphics card on Linux, instead of 32 to 55 seconds. New installs on Windows and Linux leave out PyTorch, a large software library, until it is needed.
 
 The app now checks the chat templates that come with GGUF model files before it runs them. The speed figures are Unsloth's own, and each model keeps its own licence, so commercial use depends on the model.
 
-<div class="why"><b>Why it matters</b><p>Images, video and voice clips can now be made on an ordinary gaming PC, without a cloud service. The prompts and pictures stay on the user's own machine.</p></div>
+<div class="why"><b>Why it matters</b><p>Images, video and voice clips can now be made on a PC with a 16 GB graphics card, without a cloud service. The prompts and pictures stay on the user's own machine.</p></div>
 
 Source: [github.com/unslothai](https://github.com/unslothai/unsloth/releases/tag/v0.1.944-beta) · <span class="tag tag-official">Official</span>
 {: .sources}
