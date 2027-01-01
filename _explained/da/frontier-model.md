@@ -15,11 +15,11 @@ short: |
 ---
 En frontier-model er en af de dygtigste generelle AI-modeller på et givet tidspunkt. Ordet beskriver en placering, ikke en teknologi. En model er frontier, fordi få andre kan matche den lige nu.
 
-Frontier Model Forum er en organisation, som AI-firmaer betaler for. Den kalder en model frontier, når den slår de modeller, der har været i bred brug i mindst et år. Sammenligningen bruger en række almindelige tests og også tests af risikable evner.
+Frontier Model Forum er en brancheorganisation, som medlemsfirmaerne betaler for. Den kalder en model frontier, når den slår de modeller, der har været i bred brug i mindst et år. Sammenligningen bruger en række almindelige tests eller tests af risikable evner.
 
 > **Tænk på det sådan her:** Fronten er forreste række i et løb. Hvem der ligger der, skifter med få måneders mellemrum, og sidste års fører kan ende midt i feltet.
 
-Love har brug for en grænse, der er lettere at tjekke. New Yorks RAISE Act og lignende love i andre amerikanske delstater tæller den computerkraft, der blev brugt til at træne en model. En model trænet med mere end 10^26 beregninger er en frontier-model efter New Yorks lov. De strengeste regler gælder for "store frontier-udviklere". Det er firmaer med mere end 500 millioner dollar i årlig omsætning.
+Love har brug for en grænse, der er lettere at tjekke. New Yorks RAISE Act og lignende love i andre amerikanske delstater tæller den computerkraft, der blev brugt til at træne en model. En model trænet med mere end 10²⁶ beregninger er en frontier-model efter New Yorks lov. De strengeste regler gælder for "store frontier-udviklere". Det er firmaer med mere end 500 millioner dollar i årlig omsætning.
 
 De bedste modeller bliver hele tiden bedre, så en frontier-model i dag kan være helt almindelig om et år. Nyhederne skriver ofte, at en ny model "kommer med i fronten", når en test placerer den tæt på de førende.
 
