@@ -15,9 +15,9 @@ short: |
 ---
 Telemetry is the data an app or a service sends back to its maker about how it runs and how people use it. The word means "measuring from a distance".
 
-> **Think of it like this:** a car that reports its speed, fuel and warning lights to the garage while you drive. The garage spots faults early, but it also learns where you have been.
+> **Think of it like this:** a car that reports its position, speed and warning lights to the garage while you drive. The garage spots faults early, but it also learns where you have been.
 
-Software makers collect telemetry in three main forms, which the open standard OpenTelemetry calls signals. Logs record single events, such as "the app crashed". Metrics are measurements, such as how long a page took to load. Traces follow one request through all the parts of a system, so an engineer can see where it got slow or failed.
+Software makers collect telemetry in three main forms, which the open source project OpenTelemetry calls signals. Logs record single events, such as "the app crashed". Metrics are measurements, such as how long a page took to load. Traces follow one request through all the parts of a system, so an engineer can see where it got slow or failed.
 
 This data is useful. It shows which bugs hit the most people and which features nobody uses. Fraud checks use similar data to spot fake accounts.
 

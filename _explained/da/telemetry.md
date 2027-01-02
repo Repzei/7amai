@@ -15,9 +15,9 @@ short: |
 ---
 Telemetri er de data, en app eller en tjeneste sender hjem til sit firma om, hvordan den kører, og hvordan folk bruger den. Ordet betyder "måling på afstand".
 
-> **Tænk på det sådan her:** En bil, der sender sin fart, sit brændstof og sine advarselslamper til værkstedet, mens du kører. Værkstedet opdager fejl tidligt, men det får også at vide, hvor du har været.
+> **Tænk på det sådan her:** En bil, der sender sin position, sin fart og sine advarselslamper til værkstedet, mens du kører. Værkstedet opdager fejl tidligt, men det får også at vide, hvor du har været.
 
-Softwarefirmaer indsamler telemetri i tre hovedformer, som den åbne standard OpenTelemetry kalder signaler. Logs registrerer enkelte hændelser, fx "appen gik ned". Metrics er målinger, fx hvor lang tid en side tog om at indlæse. Traces følger én forespørgsel gennem alle dele af et system, så en udvikler kan se, hvor den gik langsomt eller fejlede.
+Softwarefirmaer indsamler telemetri i tre hovedformer, som open source-projektet OpenTelemetry kalder signaler. Logs registrerer enkelte hændelser, fx "appen gik ned". Metrics er målinger, fx hvor lang tid en side tog om at indlæse. Traces følger én forespørgsel gennem alle dele af et system, så en udvikler kan se, hvor den gik langsomt eller fejlede.
 
 Dataene er nyttige. De viser, hvilke fejl der rammer flest, og hvilke funktioner ingen bruger. Kontroller mod svindel bruger lignende data til at finde falske konti.
 
